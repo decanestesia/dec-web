@@ -97,7 +97,7 @@ function LBM(
   const womenAdj: Record<Race, number> = {
     mexican: -0.448,
     hispanic: -0.047,
-    black: -1.128,
+    black: 1.128,
     other: -0.384,
     white: 0,
   };

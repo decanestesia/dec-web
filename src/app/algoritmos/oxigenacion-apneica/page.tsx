@@ -13,7 +13,10 @@ import Link from "next/link";
 //    Ann Emerg Med 2012;59(3):165-175.
 //  - Patel A, Nouraei SAR. Transnasal Humidified Rapid-Insufflation
 //    Ventilatory Exchange (THRIVE). Anaesthesia 2015;70(3):323-329.
-//  - Frat JP, et al. (FLORALI). N Engl J Med 2015;372:2185-2196.
+//  - Frat JP, et al. (FLORALI-2). Lancet Respir Med 2019;7(4):303-312.
+//    PMID 30898520 · doi:10.1016/s2213-2600(19)30048-7
+//  - Gibbs KW, et al. (PREOXI). N Engl J Med 2024;390(23):2165-2177.
+//    PMID 38869091 · doi:10.1056/nejmoa2313680
 //  - Nimmagadda U, et al. Preoxygenation. Anesth Analg 2017;124:507-517.
 //  - Difficult Airway Society (DAS) 2015 intubation guidelines.
 // ============================================================
@@ -318,19 +321,23 @@ export default function OxigenacionApneicaPage() {
             ],
             [
               "VNI (BiPAP)",
-              "PS + PEEP 5-10 cmH₂O, FiO₂ 1.0",
+              "EPAP/PEEP ≥ 5 + IPAP ≥ 10 cmH₂O, FiO₂ 1.0",
               "Crítico hipoxémico que no preoxigena con mascarilla",
             ],
             [
               "HFNC alto flujo",
-              "30-60 L/min, FiO₂ 1.0",
+              "50-60 L/min, FiO₂ 1.0",
               "Alternativa; único sistema que continúa como oxigenación apneica sin recambiar interfaz",
             ],
           ]}
         />
         <Src>
-          Baillard C, et al. Am J Respir Crit Care Med 2006;174:171-177 (VNI en preoxigenación del
-          crítico). · Frat JP, et al. Lancet Respir Med 2019 (HFNC vs VNI, FLORALI-2). · Weingart-Levitan 2012.
+          Baillard C, et al. Am J Respir Crit Care Med 2006;174(2):171-7 · PMID 16627862 ·
+          doi:10.1164/rccm.200509-1507oc (VNI en preoxigenación del crítico; PEEP 5 + PS). · Gibbs KW, et al.
+          N Engl J Med 2024;390(23):2165-2177. PMID 38869091 · doi:10.1056/nejmoa2313680 (PREOXI: EPAP ≥ 5,
+          IPAP ≥ 10 cmH₂O, FiO₂ 1.0). · Frat JP, et al. Lancet Respir Med 2019;7(4):303-312 (FLORALI-2: VNI
+          PEEP 5 + PS; HFNC 60 L/min, FiO₂ 1.0). PMID 30898520 · doi:10.1016/s2213-2600(19)30048-7 ·
+          Weingart-Levitan 2012.
         </Src>
         <Callout variant="warn">
           La presión positiva puede insuflar aire al estómago y aumentar el riesgo de regurgitación en
@@ -542,7 +549,8 @@ export default function OxigenacionApneicaPage() {
           <li>Baillard C, et al. Noninvasive ventilation improves preoxygenation before intubation of hypoxic patients. Am J Respir Crit Care Med 2006;174(2):171-177.</li>
           <li>Benumof JL, Dagg R, Benumof R. Critical hemoglobin desaturation will occur before return to an unparalyzed state following 1 mg/kg succinylcholine. Anesthesiology 1997;87(4):979-982.</li>
           <li>Ramkumar V, Umesh G, Philip FA. Preoxygenation with 20° head-up tilt provides longer duration of non-hypoxic apnea. Anesth Analg 2011.</li>
-          <li>Frat JP, et al. High-flow oxygen through nasal cannula in acute hypoxemic respiratory failure (FLORALI). N Engl J Med 2015;372(23):2185-2196.</li>
+          <li>Frat JP, et al. Non-invasive ventilation versus high-flow nasal cannula oxygen therapy with apnoeic oxygenation for preoxygenation before intubation of patients with acute hypoxaemic respiratory failure: a randomised, multicentre, open-label trial (FLORALI-2). Lancet Respir Med 2019;7(4):303-312. PMID 30898520 · doi:10.1016/s2213-2600(19)30048-7</li>
+          <li>Gibbs KW, et al. (PREOXI). N Engl J Med 2024;390(23):2165-2177. PMID 38869091 · doi:10.1056/nejmoa2313680</li>
           <li>Difficult Airway Society (DAS) 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
         </ol>
       </Section>

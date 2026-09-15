@@ -269,12 +269,12 @@ export const SITUATIONS: Situation[] = [
       "Profundiza la anestesia (propofol); si persiste con desaturación, succinilcolina para romper el espasmo.",
     ],
     farmacos: [
-      { nombre: "Propofol (profundizar)", dosis: "bolo 0.5-1 mg/kg IV", slug: "propofol" },
+      { nombre: "Propofol (profundizar)", dosis: "bolo 0.5-0.8 mg/kg IV", slug: "propofol" },
       { nombre: "Succinilcolina (persistente)", dosis: "IV; también IM si no hay acceso IV", slug: "succinilcolina" },
     ],
     guiaHref: "/guias/broncoespasmo-laringoespasmo",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/broncoespasmo-laringoespasmo (Larson 1998, DAS 2015).",
+    fuente: "DEC · guía /guias/broncoespasmo-laringoespasmo (Larson 1998, Hobaika 2009; propofol 0.5-0.8 mg/kg de Afshan 2002 y Mokhtar 2018). Fuentes: Larson CP Jr. Anesthesiology 1998;89(5):1293-4. PMID 9822036 · doi:10.1097/00000542-199811000-00056 · Hobaika AB, et al. Rev Bras Anestesiol 2009;59(4):487-95. PMID 19669024 · doi:10.1590/s0034-70942009000400012 · Afshan G, et al. Paediatr Anaesth 2002;12(7):625-8. PMID 12358660 · doi:10.1046/j.1460-9592.2002.00937.x · Mokhtar AM, et al. Braz J Anesthesiol 2018;68(1):57-61. PMID 28754225 · doi:10.1016/j.bjan.2017.03.009",
   },
   {
     id: "broncoespasmo",
@@ -407,7 +407,7 @@ export const SITUATIONS: Situation[] = [
     resumen: "Suspender gatillo, dantroleno, enfriar, corregir; llamar a la línea MHAUS.",
     pasos: [
       "Suspende volátiles y succinilcolina; hiperventila con O₂ 100% a alto flujo; pide ayuda y el carro de HM.",
-      "Dantroleno en bolo, repetir hasta control (a menudo >10 mg/kg total); moviliza personal para reconstituir con agua estéril.",
+      "Dantroleno en bolo, repetir hasta control (la dosis máxima de 10 mg/kg puede tener que superarse; mediana total 5.9 mg/kg en el registro norteamericano de HM); moviliza personal para reconstituir con agua estéril.",
       "Enfriamiento activo si T > 39 °C; suspende al llegar a ≈ 38 °C.",
       "Corrige acidosis (bicarbonato), hiperkalemia (Ca²⁺, insulina-glucosa, salbutamol), arritmias (evitar BCC). Diuresis/CK/gases seriados. Llama a MHAUS; UCI ≥ 24 h.",
     ],
@@ -424,19 +424,19 @@ export const SITUATIONS: Situation[] = [
     titulo: "Metahemoglobinemia",
     sinonimos: ["metahemoglobinemia", "cianosis refractaria", "SpO2 fija 85", "azul de metileno", "methemoglobinemia", "prilocaina benzocaina cianosis"],
     categoria: "alergia-toxicidad",
-    resumen: "Cianosis y SpO₂ que no responde a O₂; azul de metileno (cuidado con G6PD/IMAO).",
+    resumen: "Cianosis y SpO₂ que no responde a O₂; azul de metileno (cuidado con G6PD y antidepresivos serotoninérgicos).",
     pasos: [
       "Sospecha ante cianosis con SpO₂ fija (~85%) que no sube con O₂ y gap de saturación; confirma con cooximetría (MetHb).",
       "Retira el agente causal (benzocaína/prilocaína tópica, dapsona, nitritos).",
       "O₂ 100%; azul de metileno como antídoto en casos sintomáticos/severos.",
-      "Precaución: en déficit de G6PD el azul de metileno es inefectivo/peligroso; evítalo con IMAO (riesgo serotoninérgico) — considera alternativas.",
+      "Precaución: en déficit de G6PD el azul de metileno es inefectivo/peligroso; con ISRS u otros antidepresivos serotoninérgicos puede precipitar síndrome serotoninérgico (el azul de metileno es un IMAO potente) — considera alternativas.",
     ],
     farmacos: [
       { nombre: "Azul de metileno", dosis: "1-2 mg/kg IV", slug: "azul-de-metileno" },
     ],
     guiaHref: "/guias/metahemoglobinemia",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/metahemoglobinemia (azul de metileno 1-2 mg/kg, trampas G6PD/IMAO).",
+    fuente: "DEC · guía /guias/metahemoglobinemia (azul de metileno 1-2 mg/kg, trampas G6PD/serotoninérgicos).",
   },
 
   // ---------------------------------------------------------- neuro
@@ -454,12 +454,12 @@ export const SITUATIONS: Situation[] = [
     ],
     farmacos: [
       { nombre: "Midazolam", dosis: "IV; 0.2 mg/kg IM si no hay acceso IV", slug: "midazolam" },
-      { nombre: "Levetiracetam (2.ª línea)", dosis: "60 mg/kg IV", slug: "levetiracetam" },
+      { nombre: "Levetiracetam (2.ª línea)", dosis: "60 mg/kg IV (máx 4500 mg)", slug: "levetiracetam" },
       { nombre: "Propofol (refractario)", dosis: "infusión anestésica con EEG", slug: "propofol" },
     ],
     guiaHref: "/guias/status-epilepticus",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/status-epilepticus (benzo → levetiracetam 60 mg/kg / fosfenitoína 20 mg PE/kg → infusión).",
+    fuente: "DEC · guía /guias/status-epilepticus (benzo → levetiracetam 60 mg/kg, máx 4500 mg / fosfenitoína 20 mg PE/kg, máx 1500 mg PE → infusión).",
   },
   {
     id: "despertar-intraoperatorio",
@@ -488,16 +488,17 @@ export const SITUATIONS: Situation[] = [
     pasos: [
       "Descarta y trata causas tratables PRIMERO: hipoxia, hipercapnia, hipotensión, hipoglucemia, dolor, globo vesical, hipotermia.",
       "Medidas no farmacológicas: entorno tranquilo, presencia de familiar (pediátrico), seguridad para evitar autolesión.",
-      "Si persiste con riesgo, dosis baja de dexmedetomidina o propofol.",
-      "Evalúa con CAM-ICU (adulto) / PAED (pediátrico); prevención en pacientes de riesgo.",
+      "Si persiste con riesgo de daño: en el niño, bolo de propofol (ver dosis); en el adulto, haloperidol a dosis baja en bolos (evítalo en Parkinson o demencia por cuerpos de Lewy; vigila el QTc).",
+      "Evalúa con CAM-ICU (adulto) / PAED (pediátrico); prevención en pacientes de riesgo (en niños: agonista α2 o bolo de propofol al despertar).",
     ],
     farmacos: [
-      { nombre: "Dexmedetomidina", dosis: "0.5 µg/kg IV", slug: "dexmedetomidina" },
-      { nombre: "Propofol", dosis: "0.5-1 mg/kg IV", slug: "propofol" },
+      { nombre: "Propofol (niño, rescate)", dosis: "0.5-1 mg/kg IV", slug: "propofol" },
+      { nombre: "Haloperidol (adulto, rescate)", dosis: "bolos de dosis baja; máx < 3 mg/día; anciano: inicio 0.125-0.25 mg", slug: "haloperidol" },
+      { nombre: "Dexmedetomidina (niño, profilaxis)", dosis: "profilaxis: 0.5 µg/kg IV ~5 min antes de terminar la cirugía; rescate: 0.5 µg/kg IV, dosis única (Han 2022)", slug: "dexmedetomidina" },
     ],
     guiaHref: "/guias/delirium-emergencia",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/delirium-emergencia (dexmedetomidina 0.5 µg/kg o propofol 0.5-1 mg/kg; CAM-ICU/PAED).",
+    fuente: "DEC · guía /guias/delirium-emergencia (causa orgánica primero; CAM/CAM-ICU y PAED; rescate: propofol en el niño, haloperidol a dosis baja en el adulto; profilaxis pediátrica con agonista α2 o propofol). Fuentes: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 · Han X, et al. Paediatr Anaesth 2022;32(3):446-451. PMID 34918443 · doi:10.1111/pan.14381 · Aldecoa C, et al. Eur J Anaesthesiol 2017;34(4):192-214. PMID 28187050 · doi:10.1097/eja.0000000000000594 · Mehrotra S. Indian J Anaesth 2019;63(9):763-770. PMID 31571690 · doi:10.4103/ija.ija_391_19 · Lee SJ, et al. Korean J Anesthesiol 2020;73(6):471-485. PMID 32209961 · doi:10.4097/kja.20097 · Hauber JA, et al. Anesth Analg 2015;121(5):1308-15. PMID 26332857 · doi:10.1213/ane.0000000000000931 · Dahmani S, et al. Br J Anaesth 2010;104(2):216-23. PMID 20047899 · doi:10.1093/bja/aep376",
   },
   {
     id: "sindrome-serotoninergico",
@@ -571,8 +572,8 @@ export const SITUATIONS: Situation[] = [
     categoria: "obstetricia",
     resumen: "Soporte ventilatorio y hemodinámico; el bloqueo cede solo con el tiempo.",
     pasos: [
-      "Reconoce: hipotensión y bradicardia progresivas, disnea, debilidad de manos/brazos, dificultad para hablar, apnea, pérdida de consciencia.",
-      "Vía aérea: O₂ 100%, ventila; intuba si apnea o pérdida de protección de la vía aérea.",
+      "Reconoce: disnea (casi constante), hormigueo o debilidad de manos/brazos, dificultad para hablar o deglutir, hipotensión y bradicardia (la hipotensión falta en cerca de la mitad de los casos), apnea (puede tardar de 1 min a 3 h), pérdida de consciencia.",
+      "Vía aérea: O₂ 100%, ventila; intuba si apnea o pérdida de protección de la vía aérea; si está consciente, sédala con cautela hemodinámica (se ha descrito consciencia durante la intubación).",
       "Soporte hemodinámico: fluidos, vasopresores; atropina para la bradicardia.",
       "Mantén el soporte hasta que el bloqueo regrese; tranquiliza a la paciente si está consciente.",
     ],
@@ -583,7 +584,7 @@ export const SITUATIONS: Situation[] = [
     ],
     guiaHref: "/guias/espinal-alta-total",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/espinal-alta-total (soporte ventilatorio, vasopresores).",
+    fuente: "DEC · guía /guias/espinal-alta-total (signos y curso clínico de Radwan 2024 y Beenakkers 2024; consciencia durante la intubación de Lucas 2026; soporte ventilatorio y hemodinámico; atropina y adrenalina del algoritmo de bradicardia de Moitra 2018, fig. 5, con el bloqueo espinal alto en el diferencial). Fuentes: Moitra VK, et al. Anesth Analg 2018;126(3):876-888. PMID 29135598 · doi:10.1213/ane.0000000000002596 · Lucas DN, et al. Anaesthesia 2026;81(1):24-30. PMID 40991953 · doi:10.1111/anae.16752 · Radwan MA, et al. Int J Obstet Anesth 2024;59:104208. PMID 38781779 · doi:10.1016/j.ijoa.2024.104208 · Beenakkers ICM, et al. Anesth Analg 2024;139(6):1165-1169. PMID 38294948 · doi:10.1213/ane.0000000000006866",
   },
 
   // ---------------------------------------------------------- postoperatorio / metabólico

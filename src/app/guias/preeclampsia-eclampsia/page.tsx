@@ -17,7 +17,10 @@ import Link from "next/link";
 //  - RCOG / NICE NG133. Hypertension in pregnancy: diagnosis and
 //    management. 2019 (act. 2023).
 //  - Magpie Trial Collaborative Group. Lancet 2002;359:1877-1890.
+//  - Diaz V, et al. Cochrane Database Syst Rev 2023 (regímenes de MgSO₄).
+//  - Bauer ME, et al. (consenso SOAP). Anesth Analg 2021;132(6):1531-1544.
 //  - Chestnut's Obstetric Anesthesia, 6.ª ed. — Hypertensive Disorders.
+// Espejo de PreeclampsiaGuideView.swift (iOS = fuente de verdad firmada).
 // ============================================================
 
 export const metadata: Metadata = {
@@ -256,7 +259,10 @@ export default function PreeclampsiaEclampsiaPage() {
         />
         <Src>
           ACOG Practice Bulletin No. 222. Gestational Hypertension and Preeclampsia. Obstet Gynecol
-          2020;135(6):e237-e260. · NICE NG133, 2019.
+          2020;135(6):e237-e260. PMID 32443079 · doi:10.1097/aog.0000000000003891 (cortes de la
+          tabla). NICE NG133, 2019. PMID 31498578 — usa otros umbrales de alarma (rec. 1.5.2):
+          creatinina ≥ 90 µmol/L (≈ 1 mg/dL), ALT &gt; 70 UI/L o 2× el límite superior, plaquetas
+          &lt; 150 000/µL.
         </Src>
         <Callout variant="warn">
           La proteinuria <b>no</b> es criterio de severidad ni predice el pronóstico por su magnitud:
@@ -287,36 +293,45 @@ export default function PreeclampsiaEclampsiaPage() {
               Esquema estándar IV
             </div>
             <div className="mono" style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.9 }}>
-              <b style={{ color: "var(--accent)" }}>Carga:</b> 4–6 g IV en 15–20 min
+              <b style={{ color: "var(--accent)" }}>Carga:</b> 4–6 g IV en 20–30 min (ACOG); 4 g IV en 5–15 min (NICE NG133)
               <br />
-              <b style={{ color: "var(--accent)" }}>Mantenimiento:</b> 1–2 g/h IV en infusión continua
+              <b style={{ color: "var(--accent)" }}>Mantenimiento:</b> 1–2 g/h IV en infusión continua (ACOG); 1 g/h (NICE NG133 / Magpie)
               <br />
               <b style={{ color: "var(--accent)" }}>Convulsión recurrente:</b> bolo de 2–4 g IV
               <br />
               <span style={{ color: "var(--text-2)", fontSize: "0.72rem" }}>
-                Duración habitual: mantener durante el parto y ≥ 24 h posparto (o ≥ 24 h tras la última
-                convulsión).
+                Duración habitual: mantener durante el parto y 24 h posparto (ACOG); en eclampsia, 24 h
+                tras la última convulsión (NICE NG133).
               </span>
             </div>
           </div>
         </div>
         <Src>
-          ACOG Practice Bulletin No. 222, Obstet Gynecol 2020. · Magpie Trial Collaborative Group.
-          Lancet 2002;359:1877-1890. · Altman D, et al. (Magpie). · Duley L, et al. Cochrane.
+          Esquema (4–6 g en 20–30 min; 1–2 g/h; 24 h posparto): ACOG Practice Bulletin No. 222,
+          Obstet Gynecol 2020. PMID 32443079 · doi:10.1097/aog.0000000000003891 · Mantenimiento 1
+          g/h: NICE NG133, 2019, rec. 1.8.4 (régimen del Collaborative Eclampsia Trial: 4 g IV en
+          5–15 min + 1 g/h × 24 h). PMID 31498578 · Eficacia: Magpie Trial Collaborative Group.
+          Lancet 2002;359:1877-1890. PMID 12057549 · doi:10.1016/s0140-6736(02)08778-0 · Altman D, et
+          al. (Magpie). · Duley L, et al. Cochrane Database Syst Rev 2010. PMID 21069663 ·
+          doi:10.1002/14651858.cd000025.pub2 — en Magpie el mantenimiento IV fue 1 g/h; la revisión
+          Cochrane aconseja no superar 1 g/h IV ni, normalmente, 24 h de tratamiento. · Diaz V, et al.
+          Cochrane Database Syst Rev 2023. PMID 37815037 · doi:10.1002/14651858.cd007388.pub3 —
+          ningún régimen ha demostrado ser superior a otro.
         </Src>
         <Table
           headers={["Parámetro", "Valor", "Nota"]}
           accentCol={1}
           rows={[
-            ["Dosis de carga", "4–6 g IV en 15–20 min", "Diluir; no administrar en bolo rápido"],
-            ["Mantenimiento", "1–2 g/h IV continua", "Ajustar según diuresis y niveles"],
+            ["Dosis de carga", "4–6 g IV en 20–30 min (ACOG) · 4 g IV en 5–15 min (NICE)", "Diluir; no administrar en bolo rápido"],
+            ["Mantenimiento", "1–2 g/h IV continua (ACOG) · 1 g/h (NICE)", "Ajustar según diuresis y niveles"],
             ["Convulsión recurrente", "Bolo 2–4 g IV", "Sobre el mantenimiento; lento"],
             ["Vía alternativa (sin acceso IV)", "IM 10 g inicial (5 g/nalga) + 5 g/4 h", "Régimen Pritchard; más dolorosa"],
             ["Rango terapéutico", "4–7 mEq/L (≈ 4.8–8.4 mg/dL)", "Vigilar clínica, no solo el nivel"],
           ]}
         />
         <Src>
-          ACOG PB 222, 2020. · Régimen IM de Pritchard (alternativa cuando no hay bomba/acceso IV).
+          ACOG PB 222, 2020. PMID 32443079 · doi:10.1097/aog.0000000000003891 · Régimen IM de
+          Pritchard (alternativa cuando no hay bomba/acceso IV).
         </Src>
         <Callout variant="warn">
           En <b>insuficiencia renal</b> (oliguria, creatinina elevada) el magnesio se acumula: se{" "}
@@ -345,8 +360,8 @@ export default function PreeclampsiaEclampsiaPage() {
           ]}
         />
         <Src>
-          Equivalencias orientativas (1 mmol = 2 mEq = 2.4 mg/dL). ACOG PB 222, 2020. · Chestnut&apos;s
-          Obstetric Anesthesia, 6.ª ed.
+          Equivalencias orientativas (1 mmol = 2 mEq = 2.4 mg/dL). ACOG PB 222, 2020. PMID 32443079 ·
+          doi:10.1097/aog.0000000000003891 · Chestnut&apos;s Obstetric Anesthesia, 6.ª ed.
         </Src>
         <Callout variant="danger">
           <b>Antídoto de la toxicidad por magnesio: gluconato de calcio 1 g IV</b> (10 mL de solución
@@ -394,7 +409,8 @@ export default function PreeclampsiaEclampsiaPage() {
         />
         <Src>
           ACOG Committee Opinion No. 767. Emergent Therapy for Acute-Onset, Severe Hypertension.
-          Obstet Gynecol 2019;133(2):e174-e180. · ACOG PB 222, 2020. · NICE NG133.
+          Obstet Gynecol 2019;133(2):e174-e180. PMID 30575639 · doi:10.1097/aog.0000000000003075 ·
+          ACOG PB 222, 2020. PMID 32443079 · doi:10.1097/aog.0000000000003891 · NICE NG133.
         </Src>
         <Callout variant="warn">
           <b>Labetalol:</b> evitar/usar con cautela en asma, bloqueo AV, bradicardia e insuficiencia
@@ -424,7 +440,7 @@ export default function PreeclampsiaEclampsiaPage() {
           headers={["Paso", "Acción"]}
           rows={[
             ["1 · Vía aérea y seguridad", "Decúbito lateral izquierdo, proteger de traumatismos, aspirar secreciones, O₂ suplementario, no forzar objetos en la boca"],
-            ["2 · Sulfato de magnesio", "Carga 4–6 g IV en 15–20 min si no lo recibía; si ya lo recibía y recurre: bolo 2–4 g IV"],
+            ["2 · Sulfato de magnesio", "Carga 4–6 g IV en 20–30 min si no lo recibía (ACOG; NICE NG133: 4 g IV en 5–15 min); si ya lo recibía y recurre: bolo 2–4 g IV en 5 min (ACOG) o en 5–15 min (NICE)"],
             ["3 · Control de HTA severa", "Labetalol / hidralazina / nifedipino según §04 si PA ≥ 160/110"],
             ["4 · Monitorización", "SpO₂, ECG, PA, diuresis; reflejos y FR bajo magnesio; monitorización fetal"],
             ["5 · Refractariedad", "Si convulsiones persisten pese al magnesio: considerar benzodiacepina (p. ej. diazepam/lorazepam) o levetiracetam y descartar otra causa (imagen)"],
@@ -432,7 +448,9 @@ export default function PreeclampsiaEclampsiaPage() {
           ]}
         />
         <Src>
-          ACOG PB 222, 2020. · RCOG / NICE NG133. · Chestnut&apos;s Obstetric Anesthesia, 6.ª ed.
+          ACOG PB 222, 2020. PMID 32443079 · doi:10.1097/aog.0000000000003891 · RCOG / NICE NG133,
+          2019, rec. 1.8.4 (régimen del Collaborative Eclampsia Trial). PMID 31498578 · Chestnut&apos;s
+          Obstetric Anesthesia, 6.ª ed.
         </Src>
         <Callout variant="danger">
           Una convulsión no es indicación de <b>cesárea inmediata</b> por sí sola. Primero estabilizar
@@ -455,7 +473,7 @@ export default function PreeclampsiaEclampsiaPage() {
           rows={[
             [
               "Umbral de plaquetas para neuroaxial",
-              "Generalmente seguro con plaquetas > 70 000–80 000 /µL y recuento estable, sin coagulopatía ni antiagregación/anticoagulación",
+              "Con plaquetas ≥ 70 000 /µL y sin otros factores de riesgo, el riesgo de hematoma espinal/epidural es probablemente muy bajo (SOAP 2021, incluye los trastornos hipertensivos del embarazo). Recuento estable, sin coagulopatía ni antiagregación/anticoagulación",
             ],
             [
               "Coagulación",
@@ -476,8 +494,10 @@ export default function PreeclampsiaEclampsiaPage() {
           ]}
         />
         <Src>
-          ACOG PB 222, 2020. · Chestnut&apos;s Obstetric Anesthesia, 6.ª ed. — Hypertensive Disorders.
-          · SOAP consensus / práctica obstétrica aceptada (umbral plaquetario 70–80 ×10⁹/L).
+          ACOG PB 222, 2020. PMID 32443079 · doi:10.1097/aog.0000000000003891 · Chestnut&apos;s
+          Obstetric Anesthesia, 6.ª ed. — Hypertensive Disorders. · Bauer ME, et al. Anesth Analg
+          2021;132(6):1531-1544 (consenso SOAP, umbral plaquetario ≥ 70 ×10⁹/L). PMID 33861047 ·
+          doi:10.1213/ane.0000000000005355
         </Src>
         <Callout variant="danger">
           <b>Respuesta hipertensiva a la laringoscopia.</b> Si se requiere anestesia general, la
@@ -501,8 +521,8 @@ export default function PreeclampsiaEclampsiaPage() {
           headers={["Parámetro", "Valor", "Fuente"]}
           accentCol={1}
           rows={[
-            ["MgSO₄ carga", "4–6 g IV en 15–20 min", "ACOG PB 222"],
-            ["MgSO₄ mantenimiento", "1–2 g/h IV", "ACOG PB 222"],
+            ["MgSO₄ carga", "4–6 g IV en 20–30 min (ACOG) · 4 g IV en 5–15 min (NICE)", "ACOG PB 222 · NICE NG133"],
+            ["MgSO₄ mantenimiento", "1–2 g/h IV (ACOG) · 1 g/h (NICE)", "ACOG PB 222 · NICE NG133"],
             ["MgSO₄ convulsión recurrente", "Bolo 2–4 g IV", "ACOG PB 222"],
             ["Rango terapéutico Mg", "4–7 mEq/L", "ACOG PB 222"],
             ["Antídoto toxicidad Mg", "Gluconato de calcio 1 g IV lento", "ACOG PB 222"],
@@ -510,7 +530,7 @@ export default function PreeclampsiaEclampsiaPage() {
             ["Labetalol IV", "20 mg → 40 → 80 mg c/10 min", "ACOG CO 767"],
             ["Hidralazina IV", "5–10 mg IV, repetir c/20 min", "ACOG CO 767"],
             ["Nifedipino VO", "10 mg VO, repetir c/20–30 min", "ACOG CO 767"],
-            ["Plaquetas para neuroaxial", "> 70 000–80 000 /µL, estable", "Chestnut / SOAP"],
+            ["Plaquetas para neuroaxial", "≥ 70 000 /µL sin otros factores de riesgo", "SOAP 2021"],
           ]}
         />
       </Section>
@@ -521,11 +541,11 @@ export default function PreeclampsiaEclampsiaPage() {
           className="mono"
           style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
-          <li>American College of Obstetricians and Gynecologists. Gestational Hypertension and Preeclampsia. ACOG Practice Bulletin No. 222. Obstet Gynecol 2020;135(6):e237-e260.</li>
-          <li>ACOG Committee Opinion No. 767. Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol 2019;133(2):e174-e180.</li>
-          <li>National Institute for Health and Care Excellence (RCOG/NICE). Hypertension in pregnancy: diagnosis and management. NICE Guideline NG133, 2019.</li>
-          <li>Magpie Trial Collaborative Group. Do women with pre-eclampsia, and their babies, benefit from magnesium sulphate? Lancet 2002;359(9321):1877-1890.</li>
-          <li>Duley L, Gülmezoglu AM, Henderson-Smart DJ, Chou D. Magnesium sulphate and other anticonvulsants for women with pre-eclampsia. Cochrane Database Syst Rev 2010;(11):CD000025.</li>
+          <li>American College of Obstetricians and Gynecologists. Gestational Hypertension and Preeclampsia. ACOG Practice Bulletin No. 222. Obstet Gynecol 2020;135(6):e237-e260. PMID 32443079 · doi:10.1097/aog.0000000000003891</li>
+          <li>ACOG Committee Opinion No. 767. Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol 2019;133(2):e174-e180. PMID 30575639 · doi:10.1097/aog.0000000000003075</li>
+          <li>National Institute for Health and Care Excellence (RCOG/NICE). Hypertension in pregnancy: diagnosis and management. NICE Guideline NG133, 2019. PMID 31498578</li>
+          <li>Magpie Trial Collaborative Group. Do women with pre-eclampsia, and their babies, benefit from magnesium sulphate? Lancet 2002;359(9321):1877-1890. PMID 12057549 · doi:10.1016/s0140-6736(02)08778-0</li>
+          <li>Duley L, Gülmezoglu AM, Henderson-Smart DJ, Chou D. Magnesium sulphate and other anticonvulsants for women with pre-eclampsia. Cochrane Database Syst Rev 2010;(11):CD000025. PMID 21069663 · doi:10.1002/14651858.cd000025.pub2</li>
           <li>Chestnut DH, et al. Chestnut&apos;s Obstetric Anesthesia: Principles and Practice, 6.ª ed. — Hypertensive Disorders.</li>
         </ol>
       </Section>

@@ -163,7 +163,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85, overflowWrap: "anywhere" }}
     >
       {children}
     </p>
@@ -350,8 +350,8 @@ export default function AnafilaxiaPage() {
             ],
             [
               "Antihistamínico H1",
-              "Difenhidramina 25–50 mg IV · o clorfenamina 10 mg IV",
-              "Adyuvante — alivia síntomas cutáneos; sin efecto sobre el colapso CV.",
+              "Adulto: difenhidramina 10–50 mg IV lenta (≤ 25 mg/min) · o clorfenamina 10 mg IV",
+              "Adyuvante, no prioritario — alivia síntomas cutáneos; sin efecto sobre el colapso CV. La ficha FDA de la difenhidramina la indica en anafilaxia solo como adyuvante de la adrenalina, tras controlar los síntomas agudos. La clorfenamina IV rápida puede causar hipotensión (WAO 2020).",
             ],
             [
               "Salbutamol",
@@ -372,7 +372,10 @@ export default function AnafilaxiaPage() {
         />
         <Src>
           Garvey LH, et al. AAGBI/BSACI. Anaesthesia 2021. · Cardona V, et al. (WAO). World Allergy Organ
-          J 2020;13(10):100472. · Kolawole H, et al. (ANZAAG/ANZCA). Anaesth Intensive Care 2017.
+          J 2020;13(10):100472. · Kolawole H, et al. (ANZAAG/ANZCA). Anaesth Intensive Care 2017. ·
+          Diphenhydramine hydrochloride injection, USP — ficha técnica FDA (Hikma), DailyMed, versión
+          del 03-abr-2025 (texto rev. 07/2023).
+          https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=829bbcbf-fb27-4484-aff6-a7e7467670af
         </Src>
         <Callout variant="warn">
           En el paciente <b>betabloqueado</b> la adrenalina puede ser menos eficaz: añadir{" "}
@@ -505,7 +508,11 @@ export default function AnafilaxiaPage() {
             ["Adrenalina — infusión", "0.05–0.2 mcg/kg/min", "AAGBI/ANZAAG"],
             ["Cristaloide", "10–20 mL/kg bolo rápido", "AAGBI/WAO"],
             ["Hidrocortisona", "200 mg IV", "AAGBI 2021"],
-            ["Difenhidramina / clorfenamina", "25–50 mg IV / 10 mg IV", "WAO/AAGBI"],
+            [
+              "Difenhidramina / clorfenamina",
+              "10–50 mg IV lenta (adulto) / 10 mg IV",
+              "FDA (difenhidramina) · NAP6 (clorfenamina)",
+            ],
             ["Glucagón (betabloqueado)", "1–2 mg IV", "AAGBI/WAO"],
             ["Triptasa seriada", "≈ 1–2 h y basal ≥ 24 h", "AAGBI/NAP6"],
           ]}
@@ -516,7 +523,7 @@ export default function AnafilaxiaPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0, overflowWrap: "anywhere" }}
         >
           <li>Harper NJN, Cook TM, Garcez T, et al. Anaesthesia, surgery, and life-threatening allergic reactions: management and outcomes in the 6th National Audit Project (NAP6). Br J Anaesth 2018;121(1):172-188.</li>
           <li>Harper NJN, Cook TM, Garcez T, et al. Epidemiology and clinical features of perioperative anaphylaxis (NAP6). Br J Anaesth 2018;121(1):159-171.</li>
@@ -525,6 +532,7 @@ export default function AnafilaxiaPage() {
           <li>Ring J, Messmer K. Incidence and severity of anaphylactoid reactions to colloid volume substitutes. Lancet 1977;1(8009):466-469.</li>
           <li>Cardona V, Ansotegui IJ, Ebisawa M, et al. World Allergy Organization anaphylaxis guidance 2020. World Allergy Organ J 2020;13(10):100472.</li>
           <li>Mertes PM, Volcheck GW, Garvey LH, et al. Epidemiology of perioperative anaphylaxis. Presse Med 2016;45(9):758-767.</li>
+          <li>Diphenhydramine hydrochloride injection, USP. Ficha técnica aprobada por la FDA (Hikma Pharmaceuticals USA). DailyMed, versión del 03-abr-2025 (texto rev. 07/2023). https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=829bbcbf-fb27-4484-aff6-a7e7467670af</li>
         </ol>
       </Section>
 

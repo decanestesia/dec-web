@@ -8,29 +8,38 @@
 // LÓGICA CLÍNICA (constantes/umbrales exactos de la especificación
 // y de literatura aceptada):
 //
-// SUGAMMADEX — solo aminoesteroideos (rocuronio, vecuronio):
-//   - Bloqueo moderado (reaparición de T2; TOF-count 1–2): 2 mg/kg.
-//   - Bloqueo profundo (PTC 1–2, sin T2):                   4 mg/kg.
-//   - Reversión inmediata ~3 min post-rocuronio 1.2 mg/kg:  16 mg/kg.
+// SUGAMMADEX — solo aminoesteroideos (rocuronio, vecuronio). Niveles ASA 2023:
+//   - Profundo (PTC ≥ 1, TOF-count 0):                      4 mg/kg (ficha: PTC 1–2).
+//   - Moderado con 1 respuesta (TOF-count 1, sin T2): la ficha FDA no lo cubre;
+//     ficha EMA: 4 mg/kg desde al menos PTC 1–2 hasta la reaparición de T2.
+//     Alternativa: esperar T2 → 2 mg/kg. Dosis menores → recurarización (ficha FDA 5.8).
+//   - Moderado (TOF-count 2–3), superficial (TOF-count 4, TOFR < 0.4) y
+//     mínimo (TOFR 0.4 a < 0.9):                            2 mg/kg (desde T2).
+//   - Reversión inmediata ~3 min post-rocuronio 1.2 mg/kg:  16 mg/kg
+//     (SOLO rocuronio; con vecuronio, ficha técnica: no estudiado).
+//   - Vecuronio + intenso (PTC 0): sin dosis publicada → esperar PTC 1–2 (4 mg/kg).
 //   Vial 200 mg/2 mL → 100 mg/mL.
 //
-// NEOSTIGMINA — cualquier no-despolarizante, SOLO si hay recuperación
-//   espontánea (TOF-count ≥ 2, idealmente 4 con fade):
+// NEOSTIGMINA — solo a profundidad mínima (TOF-count 4 sin fade, TOF-ratio 0.4
+//   a < 0.9). Monitor cuantitativo preferido (criterio DEC): la ausencia de fade
+//   al tacto no garantiza TOFR ≥ 0.4. Guía ASA 2023: alternativa en roc/vec,
+//   sugerida en atracurio/cisatracurio; sin monitor cuantitativo, esperar
+//   ≥ 10 min tras la neostigmina antes de extubar.
 //   - Dosis 0.03–0.07 mg/kg (máx 5 mg total).
 //   - Requiere anticolinérgico: glicopirrolato 0.2 mg por cada 1 mg de
 //     neostigmina (o atropina).
-//   - NO revierte bloqueo profundo/intenso (inefectiva; sin colinesterasa
-//     que inhibir cuando no hay recuperación de la placa motora).
+//   - NO revierte bloqueo profundo/intenso (inefectiva).
 //
 // FUENTES (Vancouver breve):
-//  - Ficha técnica/prospecto Bridion (sugammadex), Merck/EMA-FDA:
-//    2 mg/kg (moderado, reaparición T2), 4 mg/kg (profundo, PTC 1–2),
-//    16 mg/kg (reversión inmediata post-rocuronio 1.2 mg/kg).
-//  - Thilen SR, Weigel WA, Todd MM, et al. 2023 ASA Practice Guidelines
-//    for Monitoring and Antagonism of Neuromuscular Blockade.
-//    Anesthesiology. 2023;138(1):13-41.
+//  - Ficha técnica/prospecto Bridion (sugammadex), Merck/EMA-FDA.
+//  - Thilen SR, et al. 2023 ASA Practice Guidelines for Monitoring and
+//    Antagonism of Neuromuscular Blockade. Anesthesiology. 2023;138(1):13-41. PMID 36520073 · doi:10.1097/aln.0000000000004379
 //  - Brull SJ, Kopman AF. Current Status of Neuromuscular Reversal and
-//    Monitoring. Anesthesiology. 2017;126(1):173-190.
+//    Monitoring. Anesthesiology. 2017;126(1):173-190. PMID 27820709 · doi:10.1097/aln.0000000000001409
+//  - Thilen SR, Liang T, Kruse TN, et al. Anesth Analg 2023;136(6):1143-1153. PMID 37205804 · doi:10.1213/ane.0000000000006510
+//  - Duvaldestin P, et al. Anesth Analg 2010;110(1):74-82. PMID 19933538 · doi:10.1213/ane.0b013e3181c3be3c
+//  - Lemmens HJ, et al. BMC Anesthesiol 2010;10:15. PMID 20809967 · doi:10.1186/1471-2253-10-15
+//  - Frerk C, et al. Br J Anaesth 2015;115(6):827-48. PMID 26556848 · doi:10.1093/bja/aev371
 //  - Miller's Anesthesia, 9.ª ed. (farmacología de reversión).
 //
 // Dosis/umbrales de literatura aceptada. NO inventados.
@@ -92,15 +101,21 @@ const RELAXANTS: RelaxantDef[] = [
 // ------------------------------------------------------------
 // Profundidad del bloqueo (picker)
 // ------------------------------------------------------------
-type DepthKey = "intenso" | "profundo" | "moderado" | "superficial";
+type DepthKey =
+  | "intenso"
+  | "profundo"
+  | "moderado_t1"
+  | "moderado"
+  | "superficial"
+  | "minimo";
 
 interface DepthDef {
   key: DepthKey;
   label: string;
   monitor: string; // descriptor del monitoreo
   // dosis de sugammadex (mg/kg) para aminoesteroideos en esta profundidad;
-  // null = no hay recomendación estándar de dosis fija (usar 16 mg/kg rescate,
-  // manejado aparte) — aquí "intenso" usa 16 mg/kg de reversión inmediata.
+  // "intenso" = 16 mg/kg de reversión inmediata, SOLO rocuronio (vecuronio + PTC 0
+  // no tiene dosis publicada: se maneja aparte en buildRecommendation).
   sugammadexMgKg: number;
   // ¿la neostigmina es apropiada en esta profundidad?
   neostigmineOk: boolean;
@@ -117,21 +132,36 @@ const DEPTHS: DepthDef[] = [
   {
     key: "profundo",
     label: "Profundo",
-    monitor: "PTC 1–2, sin T2",
+    monitor: "PTC ≥ 1, TOF-count 0",
+    sugammadexMgKg: 4,
+    neostigmineOk: false,
+  },
+  {
+    key: "moderado_t1",
+    label: "Moderado (1 respuesta)",
+    monitor: "TOF-count 1 — solo T1, T2 aún ausente",
     sugammadexMgKg: 4,
     neostigmineOk: false,
   },
   {
     key: "moderado",
     label: "Moderado",
-    monitor: "reaparición de T2 (TOF-count 1–2)",
+    monitor: "TOF-count 2–3 (T2 presente)",
     sugammadexMgKg: 2,
     neostigmineOk: false,
   },
   {
     key: "superficial",
     label: "Superficial",
-    monitor: "TOF-count 4 con fade (TOF-ratio < 0.9)",
+    monitor: "TOF-count 4, TOF-ratio < 0.4",
+    sugammadexMgKg: 2,
+    neostigmineOk: false,
+  },
+  {
+    key: "minimo",
+    label: "Mínimo",
+    monitor:
+      "TOF-count 4 sin fade, TOF-ratio 0.4 a < 0.9 (preferible monitor cuantitativo)",
     sugammadexMgKg: 2,
     neostigmineOk: true,
   },
@@ -172,6 +202,24 @@ function buildRecommendation(
   // Sin peso válido no calculamos dosis, pero sí la conducta cualitativa.
   const w = weight !== null && weight > 0 ? weight : null;
 
+  // ---- Vecuronio + bloqueo intenso (PTC 0): la ficha no publica dosis ----
+  // Bridion (FDA SPL §2.2): 16 mg/kg solo para rocuronio; con vecuronio, eficacia
+  // no estudiada. Con vecuronio, la primera dosis de ficha es a PTC 1–2 (4 mg/kg).
+  // No se calcula ninguna dosis en este escenario.
+  if (relaxant.key === "vecuronio" && depth.key === "intenso") {
+    return {
+      reverser: "ninguno",
+      headline: "Sin dosis publicada a PTC 0 — esperar a PTC 1–2 (4 mg/kg)",
+      color: "var(--amber)",
+      severity: "warn",
+      doseLine: null,
+      volumeLine: null,
+      anticholinergicLine: null,
+      detail:
+        "Vecuronio con bloqueo intenso (PTC 0): la ficha técnica de sugammadex no publica dosis para esta profundidad tras vecuronio. Los 16 mg/kg son solo para rocuronio (reversión ~3 min tras dosis única de 1.2 mg/kg); con vecuronio, su eficacia no se ha estudiado. Conducta: mantener ventilación/sedación y medir el PTC; al alcanzar PTC 1–2 sin respuesta al TOF, la dosis de ficha es 4 mg/kg. La neostigmina es inefectiva a esta profundidad. Si no se puede intubar ni oxigenar, rige el algoritmo de vía aérea difícil (DAS 2015); la ficha no publica dosis de sugammadex para esta situación tras vecuronio.",
+    };
+  }
+
   // ---- Aminoesteroideos (rocuronio / vecuronio) → sugammadex ----
   if (relaxant.aminosteroid) {
     const mgKg = depth.sugammadexMgKg;
@@ -180,16 +228,20 @@ function buildRecommendation(
 
     const immediate = depth.key === "intenso";
     const headline = immediate
-      ? "Sugammadex 16 mg/kg (reversión inmediata)"
+      ? "Sugammadex 16 mg/kg — solo rocuronio (reversión inmediata)"
       : `Sugammadex ${mgKg} mg/kg`;
 
     const detail = immediate
-      ? "Bloqueo intenso (PTC 0) tras dosis de intubación de rocuronio (~1.2 mg/kg): usar 16 mg/kg para reversión inmediata (p. ej. escenario no-intubo-no-ventilo). Sugammadex encapsula el rocuronio/vecuronio; no requiere anticolinérgico."
+      ? "Reversión inmediata (bloqueo intenso, PTC 0): la ficha técnica recomienda 16 mg/kg SOLO tras rocuronio, si hay necesidad clínica de revertir ~3 min después de una dosis única de 1.2 mg/kg (p. ej. escenario no-intubo-no-ventilo). Con vecuronio, la eficacia de 16 mg/kg no se ha estudiado: la ficha solo publica dosis a partir de PTC 1–2 (4 mg/kg) o de la reaparición de T2 (2 mg/kg). Sugammadex no requiere anticolinérgico."
       : depth.key === "profundo"
-      ? "Bloqueo profundo (PTC 1–2, sin T2): 4 mg/kg de sugammadex. No requiere anticolinérgico. La neostigmina es inefectiva a esta profundidad."
+      ? "Bloqueo profundo (PTC ≥ 1, TOF-count 0): 4 mg/kg de sugammadex (ficha: recuperación hasta PTC 1–2 sin respuesta al TOF). No requiere anticolinérgico. La neostigmina es inefectiva a esta profundidad."
+      : depth.key === "moderado_t1"
+      ? "Solo T1 (TOF-count 1, T2 aún ausente): la ficha FDA publica 4 mg/kg con PTC 1–2 sin respuesta al TOF y 2 mg/kg a partir de la reaparición de T2, así que no cubre TOF-count 1. La ficha EMA recomienda 4 mg/kg si la recuperación alcanzó al menos PTC 1–2 y 2 mg/kg desde la reaparición de T2: TOF-count 1 cae en el tramo de 4 mg/kg. Dosis menores que las recomendadas aumentan el riesgo de recurarización (ficha FDA, 5.8). Alternativa: esperar la reaparición de T2 y usar 2 mg/kg. No requiere anticolinérgico."
       : depth.key === "moderado"
-      ? "Bloqueo moderado (reaparición de T2, TOF-count 1–2): 2 mg/kg de sugammadex. No requiere anticolinérgico."
-      : "Bloqueo superficial (TOF-count 4 con fade): 2 mg/kg de sugammadex garantiza reversión completa (TOF-ratio ≥ 0.9). Alternativa: neostigmina + anticolinérgico si se dispone de monitoreo objetivo.";
+      ? "Bloqueo moderado (TOF-count 2–3, T2 presente): 2 mg/kg de sugammadex. No requiere anticolinérgico."
+      : depth.key === "superficial"
+      ? "Bloqueo superficial (TOF-count 4, TOF-ratio < 0.4): 2 mg/kg de sugammadex. La guía ASA 2023 recomienda sugammadex sobre neostigmina en bloqueo profundo, moderado y superficial por aminoesteroideos. No requiere anticolinérgico."
+      : "Profundidad mínima (TOF-count 4 sin fade, TOF-ratio 0.4 a < 0.9; preferible medirlo con monitor cuantitativo): 2 mg/kg de sugammadex. Alternativa razonable según la guía ASA 2023: neostigmina + anticolinérgico, manteniendo el monitoreo cuantitativo hasta TOF-ratio ≥ 0.9; sin monitor cuantitativo, la guía sugiere esperar al menos 10 min tras la neostigmina antes de extubar.";
 
     return {
       reverser: "sugammadex",
@@ -222,11 +274,11 @@ function buildRecommendation(
       doseLine: null,
       volumeLine: null,
       anticholinergicLine: null,
-      detail: `${relaxant.label} es benzilisoquinolínico: el sugammadex NO lo revierte. La neostigmina es inefectiva con bloqueo ${depth.label.toLowerCase()} (${depth.monitor}). Conducta: mantener ventilación/sedación y esperar la recuperación espontánea hasta TOF-count ≥ 2 (idealmente 4) antes de administrar neostigmina.`,
+      detail: `${relaxant.label} es benzilisoquinolínico: el sugammadex NO lo revierte. Con bloqueo ${depth.label.toLowerCase()} (${depth.monitor}) la neostigmina no está indicada: para atracurio/cisatracurio la guía ASA 2023 la sugiere a profundidad mínima (TOF-count 4 sin fade, TOF-ratio 0.4 a < 0.9), y es inefectiva en bloqueo profundo/intenso. Conducta: mantener ventilación/sedación y esperar la recuperación espontánea hasta profundidad mínima antes de administrar neostigmina. Preferible confirmarla con monitor cuantitativo (TOF-ratio ≥ 0.4): la ausencia de fade al tacto no lo garantiza.`,
     };
   }
 
-  // Benzilisoquinolínico con bloqueo superficial (TOF-count 4) → neostigmina.
+  // Benzilisoquinolínico a profundidad mínima (TOF-ratio 0.4 a < 0.9) → neostigmina.
   const lowMg = w !== null ? round1(w * NEOSTIGMINE_MG_KG_MIN) : null;
   const highMgRaw = w !== null ? w * NEOSTIGMINE_MG_KG_MAX : null;
   const highMg = highMgRaw !== null ? round1(Math.min(highMgRaw, NEOSTIGMINE_MAX_MG)) : null;
@@ -260,7 +312,7 @@ function buildRecommendation(
       glyco !== null
         ? `Glicopirrolato ≈ ${glyco} mg ( 0.2 mg por cada 1 mg de neostigmina ), o atropina ≈0.4 mg por cada 1 mg de neostigmina`
         : "Glicopirrolato 0.2 mg por cada 1 mg de neostigmina, o atropina",
-    detail: `${relaxant.label} solo se revierte con neostigmina. Administrar únicamente con recuperación espontánea presente (TOF-count 4 con fade). Coadministrar anticolinérgico para bloquear los efectos muscarínicos (bradicardia, secreciones). Vigilar recurarización y confirmar TOF-ratio ≥ 0.9 antes de extubar.`,
+    detail: `${relaxant.label} solo se revierte con neostigmina. Administrar a profundidad mínima (TOF-count 4 sin fade, TOF-ratio 0.4 a < 0.9). Preferible medirlo con monitor cuantitativo: la ausencia de fade al tacto no garantiza TOF-ratio ≥ 0.4. Coadministrar anticolinérgico para bloquear los efectos muscarínicos (bradicardia, secreciones). Con monitor cuantitativo, confirmar TOF-ratio ≥ 0.9 antes de extubar; sin él, la guía ASA 2023 sugiere esperar al menos 10 min tras la neostigmina antes de extubar. Vigilar recurarización.`,
   };
 }
 
@@ -644,7 +696,7 @@ export default function ReversionNMClient() {
                 background: "var(--bg-1)",
               }}
             >
-              {"// no revertir con neostigmina en bloqueo profundo/intenso: es inefectiva"}
+              {"// no revertir con neostigmina antes de la profundidad mínima (TOF-ratio ≥ 0.4) — en bloqueo profundo/intenso es inefectiva"}
               <br />
               {"// sugammadex no aplica a benzilisoquinolínicos — mantener soporte y esperar"}
             </div>
@@ -695,11 +747,24 @@ export default function ReversionNMClient() {
               </thead>
               <tbody>
                 {[
-                  { d: "Moderado", m: "reaparición T2 (TOF 1–2)", dose: "2 mg/kg" },
-                  { d: "Profundo", m: "PTC 1–2, sin T2", dose: "4 mg/kg" },
+                  {
+                    d: "Moderado a mínimo",
+                    m: "desde la reaparición de T2 (TOF-count ≥ 2)",
+                    dose: "2 mg/kg",
+                  },
+                  {
+                    d: "TOF-count 1 (solo T1)",
+                    m: "ficha EMA: desde al menos PTC 1–2 hasta T2 (la FDA no lo cubre); alternativa: esperar T2 → 2 mg/kg",
+                    dose: "4 mg/kg",
+                  },
+                  {
+                    d: "Profundo",
+                    m: "PTC ≥ 1, TOF-count 0 (ficha: PTC 1–2)",
+                    dose: "4 mg/kg",
+                  },
                   {
                     d: "Reversión inmediata",
-                    m: "PTC 0, ~3 min post-roc 1.2 mg/kg",
+                    m: "solo rocuronio: ~3 min tras dosis única de 1.2 mg/kg (vecuronio: no estudiado)",
                     dose: "16 mg/kg",
                   },
                 ].map((row) => (
@@ -764,9 +829,14 @@ export default function ReversionNMClient() {
               <strong>5 mg</strong> totales).
             </li>
             <li style={{ marginBottom: "0.4rem" }}>
-              Solo con <strong>recuperación espontánea</strong> presente
-              (TOF-count ≥ 2, idealmente 4 con fade). <strong>No revierte</strong>{" "}
-              bloqueo profundo/intenso: es inefectiva.
+              Solo con <strong>recuperación espontánea avanzada</strong>: la guía
+              ASA 2023 la sugiere a <strong>profundidad mínima</strong> (TOF-count 4
+              sin fade, TOF-ratio 0.4 a &lt; 0.9), como alternativa al sugammadex en
+              roc/vec y como reversor en atracurio/cisatracurio. Preferible medirla
+              con <strong>monitor cuantitativo</strong>: la ausencia de fade al tacto
+              no garantiza TOF-ratio ≥ 0.4. Sin monitor cuantitativo, esperar al
+              menos 10 min tras la neostigmina antes de extubar.{" "}
+              <strong>No revierte</strong> bloqueo profundo/intenso: es inefectiva.
             </li>
             <li style={{ marginBottom: "0" }}>
               Siempre con <strong>anticolinérgico</strong>: glicopirrolato 0.2 mg
@@ -827,16 +897,41 @@ export default function ReversionNMClient() {
         }}
       >
         <div style={{ color: "var(--text-2)", marginBottom: "0.3rem" }}>Fuentes</div>
-        Ficha técnica/prospecto de sugammadex (Bridion), Merck — EMA/FDA:
-        2 mg/kg (moderado, reaparición de T2), 4 mg/kg (profundo, PTC 1–2),
-        16 mg/kg (reversión inmediata post-rocuronio 1.2 mg/kg).
+        Ficha técnica/prospecto de sugammadex (Bridion), Merck — EMA (4.2) / FDA
+        (2.2, 5.8): 2 mg/kg desde la reaparición de T2; 4 mg/kg con PTC 1–2 (EMA:
+        desde al menos PTC 1–2 hasta T2; FDA: sin respuesta al TOF); 16 mg/kg solo
+        rocuronio: reversión inmediata ~3 min tras dosis única de 1.2 mg/kg (con
+        vecuronio no estudiado). Dosis menores que las recomendadas aumentan el
+        riesgo de recurarización (FDA 5.8).
         <br />
         Thilen SR, Weigel WA, Todd MM, et al. 2023 ASA Practice Guidelines for
         Monitoring and Antagonism of Neuromuscular Blockade. Anesthesiology.
-        2023;138(1):13-41.
+        2023;138(1):13-41. PMID 36520073 · doi:10.1097/aln.0000000000004379
         <br />
         Brull SJ, Kopman AF. Current Status of Neuromuscular Reversal and
-        Monitoring. Anesthesiology. 2017;126(1):173-190.
+        Monitoring. Anesthesiology. 2017;126(1):173-190. PMID 27820709 ·
+        doi:10.1097/aln.0000000000001409
+        <br />
+        Thilen SR, Liang T, Kruse TN, et al. Evaluation of a Protocol for the
+        Management of Maintenance and Reversal of Rocuronium Block Using
+        Neostigmine or Sugammadex. Anesth Analg 2023;136(6):1143-1153. PMID
+        37205804 · doi:10.1213/ane.0000000000006510
+        <br />
+        Duvaldestin P, Kuizenga K, Saldien V, et al. A randomized, dose-response
+        study of sugammadex given for the reversal of deep rocuronium- or
+        vecuronium-induced neuromuscular blockade under sevoflurane anesthesia.
+        Anesth Analg 2010;110(1):74-82. PMID 19933538 ·
+        doi:10.1213/ane.0b013e3181c3be3c
+        <br />
+        Lemmens HJ, El-Orbany MI, Berry J, et al. Reversal of profound
+        vecuronium-induced neuromuscular block under sevoflurane anesthesia:
+        sugammadex versus neostigmine. BMC Anesthesiol 2010;10:15. PMID 20809967 ·
+        doi:10.1186/1471-2253-10-15
+        <br />
+        Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015
+        guidelines for management of unanticipated difficult intubation in
+        adults. Br J Anaesth 2015;115(6):827-48. PMID 26556848 ·
+        doi:10.1093/bja/aev371
       </div>
 
       {/* Disclaimer con humor negro */}

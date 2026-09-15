@@ -82,11 +82,12 @@ interface Inputs {
   po2: number | null;
   fio2: number | null;
   naCorrected: number | null;
-  caCorrected: number | null;
+  naCorrectedHillier: number | null;
   anionGap: number | null;
   anionGapCorrected: number | null;
   deltaRatio: number | null;
   osmolarity: number | null;
+  tonicity: number | null;
   pfRatio: number | null;
 }
 
@@ -145,7 +146,7 @@ function sodiumFinding(inp: Inputs): Finding | null {
 
   const displayValue =
     inp.naCorrected != null
-      ? `${f1(v)} mEq/L (corregido)`
+      ? `${f1(v)} mEq/L (corregido, Katz)`
       : `${f1(v)} mEq/L`;
 
   if (v < 120) {
@@ -327,18 +328,20 @@ function calciumFinding(inp: Inputs): Finding | null {
   if (inp.caIon != null) {
     value = inp.caIon;
     label = `Ca ionizado: ${f2(inp.caIon)} mmol/L`;
-  } else if (inp.caCorrected != null) {
-    value = inp.caCorrected;
-    label = `Ca corregido: ${f2(inp.caCorrected)} mg/dL`;
   } else if (inp.caTotal != null) {
     value = inp.caTotal;
-    label = `Ca total: ${f2(inp.caTotal)} mg/dL`;
+    label = `Ca total (sin corregir): ${f2(inp.caTotal)} mg/dL`;
   } else {
     return null;
   }
 
   if (value == null) return null;
   const v = value;
+
+  // Sin Ca ionizado se clasifica el Ca total sin corregir: pedir Ca ionizado.
+  const caNote = useIonized
+    ? ""
+    : " Clasificado con Ca total sin corregir por albúmina; si no refleja el estado del calcio (albúmina o pH alterados), medir Ca ionizado.";
 
   const isLow = useIonized ? v < 1.15 : v < 8.5;
   const isHigh = useIonized ? v > 1.35 : v > 10.5;
@@ -352,7 +355,8 @@ function calciumFinding(inp: Inputs): Finding | null {
       severity: "critical",
       value: label,
       interpretation:
-        "Riesgo de crisis hipercalcémica, arritmias, coma. Causas: malignidad, hiperparatiroidismo primario.",
+        "Riesgo de crisis hipercalcémica, arritmias, coma. Causas: malignidad, hiperparatiroidismo primario." +
+        caNote,
       management:
         "EMERGENCIA: SSN 0.9% 200-300 mL/h + furosemida tras euvolemia. Calcitonina 4 UI/kg SC c/12h. Bifosfonato (zoledronato 4 mg IV o pamidronato 60-90 mg IV). Considerar denosumab. Diálisis si refractario.",
     };
@@ -363,7 +367,8 @@ function calciumFinding(inp: Inputs): Finding | null {
       severity: "severe",
       value: label,
       interpretation:
-        "Síntomas: poliuria, deshidratación, alteración mental, arritmias. Suspender fármacos calcificantes y vit D.",
+        "Síntomas: poliuria, deshidratación, alteración mental, arritmias. Suspender fármacos calcificantes y vit D." +
+        caNote,
       management:
         "Hidratación con SSN 200 mL/h. Furosemida solo tras corregir volemia. Bifosfonatos IV. Calcitonina como medida temprana.",
     };
@@ -374,7 +379,8 @@ function calciumFinding(inp: Inputs): Finding | null {
       severity: "moderate",
       value: label,
       interpretation:
-        "Investigar causa: hiperparatiroidismo, malignidad, sarcoidosis, intoxicación por vit D, inmovilización prolongada.",
+        "Investigar causa: hiperparatiroidismo, malignidad, sarcoidosis, intoxicación por vit D, inmovilización prolongada." +
+        caNote,
       management:
         "Hidratación con SSN. Suspender fármacos hipercalcemiantes. Tratamiento etiológico.",
     };
@@ -385,7 +391,8 @@ function calciumFinding(inp: Inputs): Finding | null {
       severity: "severe",
       value: label,
       interpretation:
-        "Riesgo de tetania, laringoespasmo, convulsiones, prolongación QT, arritmias. Signos de Chvostek y Trousseau positivos.",
+        "Riesgo de tetania, laringoespasmo, convulsiones, prolongación QT, arritmias. Signos de Chvostek y Trousseau positivos." +
+        caNote,
       management:
         "Gluconato de Ca 10% 1-2 g IV en 10 min, seguido de infusión de mantenimiento (0.5-1.5 mg/kg/h Ca elemental). Corregir Mg asociado. Vit D si hipoparatiroidismo.",
     };
@@ -396,7 +403,8 @@ function calciumFinding(inp: Inputs): Finding | null {
       severity: "mild",
       value: label,
       interpretation:
-        "Causas: hipoalbuminemia, hipoparatiroidismo, déficit de vit D, IRC, hiperfosfatemia, transfusión masiva.",
+        "Causas: hipoalbuminemia, hipoparatiroidismo, déficit de vit D, IRC, hiperfosfatemia, transfusión masiva." +
+        caNote,
       management:
         "Si sintomática: gluconato de Ca IV. Si asintomática: Ca VO 1-3 g/d + vit D. Investigar y tratar causa.",
     };
@@ -405,7 +413,7 @@ function calciumFinding(inp: Inputs): Finding | null {
     title: "Calcio normal",
     severity: "normal",
     value: label,
-    interpretation: "Dentro del rango fisiológico.",
+    interpretation: "Dentro del rango fisiológico." + caNote,
     management: "—",
   };
 }
@@ -638,7 +646,7 @@ function glucoseFinding(inp: Inputs): Finding | null {
       severity: "severe",
       value: `${f0(v)} mg/dL`,
       interpretation:
-        "Sospechar CAD si pH <7.3 y/o HCO3<15. Sospechar EHH si osmolaridad >320.",
+        "Sospechar CAD si pH <7.3 y/o HCO₃⁻ <18 con cetosis. Sospechar EHH si glucosa ≥600 con osm efectiva >300 u osm total >320 (ADA/EASD 2024).",
       management:
         "Hidratación IV. Insulina IV en infusión. Vigilar K. Investigar precipitante (sepsis, IAM, mala adherencia).",
     };
@@ -866,45 +874,65 @@ function oxygenationFinding(inp: Inputs): Finding | null {
 
 // MARK: - Osmolaridad
 // port de ElectrolytesView.swift:722-750
+// Con Na, glucosa y BUN: osmolaridad calculada. Si falta SOLO el BUN: tonicidad
+// (osm efectiva). Cada hallazgo dice qué fórmula y qué fuente se usaron (punto 11).
 function osmolarityFinding(inp: Inputs): Finding | null {
-  const osm = inp.osmolarity;
+  const isTon = inp.osmolarity == null;
+  const osm = inp.osmolarity ?? inp.tonicity;
   if (osm == null) return null;
+  const value = isTon
+    ? `${f0(osm)} mOsm/L (tonicidad)`
+    : `${f0(osm)} mOsm/L (calculada)`;
+  const how = isTon
+    ? " Calculado automáticamente como tonicidad (osmolalidad efectiva) = 2 Na⁺ + glucosa/18, porque falta el BUN; rango 275-295 de Rasouli 2016. No sustituye a la osmolalidad medida."
+    : " Calculado automáticamente como osmolaridad = 2 Na⁺ + glucosa/18 + BUN/2.8 (Worthley 1987; Rasouli 2016). No sustituye a la osmolalidad medida.";
   if (osm < 275) {
     return {
-      title: "Hipoosmolaridad",
+      title: isTon ? "Hipotonicidad" : "Hipoosmolaridad",
       severity: "moderate",
-      value: `${f0(osm)} mOsm/L`,
+      value,
       interpretation:
-        "Generalmente refleja hiponatremia hipotónica. Riesgo de edema cerebral si descenso rápido.",
+        "Generalmente refleja hiponatremia hipotónica. Riesgo de edema cerebral si descenso rápido." +
+        how,
       management: "Restricción hídrica. Tratar causa. Reponer Na lentamente.",
     };
   }
-  if (osm > 320) {
+  // EHH, consenso ADA/EASD 2024 (fig. 2b): osm efectiva >300 u osm total >320, con glucosa ≥600.
+  const hhsTon = isTon && inp.gluc != null && inp.gluc >= 600 && osm > 300;
+  if (osm > 320 || hhsTon) {
     return {
-      title: "Hiperosmolaridad grave",
+      title: isTon ? "Hipertonicidad grave" : "Hiperosmolaridad grave",
       severity: "severe",
-      value: `${f0(osm)} mOsm/L`,
+      value,
       interpretation:
-        "Sospechar EHH (osm >320 + gluc >600), hipernatremia grave o intoxicación (etanol, metanol, etilenglicol → calcular gap osmolar).",
+        (hhsTon
+          ? "Osmolalidad efectiva >300 mOsm/kg con glucosa ≥600 mg/dL: cumple el criterio de hiperosmolaridad del EHH (ADA/EASD 2024). Para el gap osmolar hacen falta el BUN y la osmolalidad medida."
+          : isTon
+            ? "Tonicidad >320 sin glucosa ≥600: sospechar hipernatremia grave. Para el gap osmolar hacen falta el BUN y la osmolalidad medida."
+            : "Sospechar EHH (osm total >320 con glucosa ≥600 mg/dL: criterio ADA/EASD 2024), hipernatremia grave o intoxicación (etanol, metanol, etilenglicol → calcular gap osmolar).") +
+        how,
       management:
         "Hidratación con SSN inicialmente, luego hipotónica. Insulina si hiperglucemia. Antídoto específico si intoxicación.",
     };
   }
   if (osm > 295) {
     return {
-      title: "Hiperosmolaridad",
+      title: isTon ? "Hipertonicidad" : "Hiperosmolaridad",
       severity: "moderate",
-      value: `${f0(osm)} mOsm/L`,
+      value,
       interpretation:
-        "Causas: hipernatremia, hiperglucemia, uremia, intoxicaciones.",
+        (isTon
+          ? "Causas: hipernatremia, hiperglucemia (la urea no cuenta en la tonicidad)."
+          : "Causas: hipernatremia, hiperglucemia, uremia, intoxicaciones.") +
+        how,
       management: "Tratar causa subyacente. Hidratación según volemia.",
     };
   }
   return {
-    title: "Osmolaridad normal",
+    title: isTon ? "Tonicidad normal" : "Osmolaridad normal",
     severity: "normal",
-    value: `${f0(osm)} mOsm/L`,
-    interpretation: "Dentro del rango (285-295 mOsm/L).",
+    value,
+    interpretation: "Dentro del rango de referencia usado (275-295 mOsm/L)." + how,
     management: "—",
   };
 }
@@ -951,18 +979,19 @@ function buildInputs(v: {
   const po2 = parseDouble(v.po2Text);
   const fio2 = parseDouble(v.fio2Text);
 
-  // naCorrected — port de ElectrolytesView.swift:81-85
+  // naCorrected — Katz 1973: 1.6 mEq/L por cada 100 mg/dL sobre 100.
+  // Es el valor que se usa para clasificar la natremia (paridad iOS).
   let naCorrected: number | null = null;
+  // Hillier 1999: 2.4 mEq/L por 100 mg/dL como mejor estimación GLOBAL
+  // (relación no lineal). Solo se muestra; no clasifica.
+  let naCorrectedHillier: number | null = null;
   if (na != null && gluc != null && gluc > 100) {
-    const factor = gluc > 400 ? 2.4 : 1.6;
-    naCorrected = na + (factor * (gluc - 100)) / 100;
+    naCorrected = na + (1.6 * (gluc - 100)) / 100;
+    naCorrectedHillier = na + (2.4 * (gluc - 100)) / 100;
   }
 
-  // caCorrected — port de ElectrolytesView.swift:87-90
-  let caCorrected: number | null = null;
-  if (caTotal != null && alb != null) {
-    caCorrected = caTotal + 0.8 * (4 - alb);
-  }
+  // Ca²⁺: NO se corrige por albúmina (Lian 2018, Pekar 2020). Se clasifica el
+  // ionizado si existe; si no, el Ca total sin corregir, pidiendo Ca ionizado.
 
   // anionGap — port de ElectrolytesView.swift:92-95
   let anionGap: number | null = null;
@@ -989,10 +1018,18 @@ function buildInputs(v: {
     }
   }
 
-  // osmolarity — port de ElectrolytesView.swift:111-114
+  // Osmolaridad calculada: solo con los tres términos (Worthley 1987; Rasouli 2016).
+  // Un término vacío NO vale 0: daría hiposmolaridades falsas (Na 135 solo = 270).
   let osmolarity: number | null = null;
-  if (na != null) {
-    osmolarity = 2 * na + (gluc ?? 0) / 18.0 + (bun ?? 0) / 2.8;
+  if (na != null && gluc != null && bun != null) {
+    osmolarity = 2 * na + gluc / 18.0 + bun / 2.8;
+  }
+
+  // Tonicidad (osmolalidad efectiva, 2 Na⁺ + glucosa/18) cuando falta SOLO el BUN:
+  // la urea no cuenta en la tonicidad; rango 275-295 de Rasouli 2016 (firma del médico, punto 11).
+  let tonicity: number | null = null;
+  if (na != null && gluc != null && bun == null) {
+    tonicity = 2 * na + gluc / 18.0;
   }
 
   // pfRatio — port de ElectrolytesView.swift:116-119
@@ -1020,11 +1057,12 @@ function buildInputs(v: {
     po2,
     fio2,
     naCorrected,
-    caCorrected,
+    naCorrectedHillier,
     anionGap,
     anionGapCorrected,
     deltaRatio,
     osmolarity,
+    tonicity,
     pfRatio,
   };
 }
@@ -1338,8 +1376,8 @@ export default function ElectrolitosPage() {
   const showCalcs =
     inp.anionGap != null ||
     inp.naCorrected != null ||
-    inp.caCorrected != null ||
-    inp.osmolarity != null;
+    inp.osmolarity != null ||
+    inp.tonicity != null;
 
   const clearAll = () => setS(EMPTY);
 
@@ -1540,16 +1578,16 @@ export default function ElectrolitosPage() {
           >
             {inp.naCorrected != null && (
               <CalcResultRow
-                title="Na+ corr."
+                title="Na⁺ corregido (Katz, 1.6)"
                 value={f1(inp.naCorrected)}
                 unit="mEq/L"
               />
             )}
-            {inp.caCorrected != null && (
+            {inp.naCorrectedHillier != null && (
               <CalcResultRow
-                title="Ca corr."
-                value={f2(inp.caCorrected)}
-                unit="mg/dL"
+                title="Na⁺ corregido (Hillier, 2.4 global)"
+                value={f1(inp.naCorrectedHillier)}
+                unit="mEq/L"
               />
             )}
             {inp.anionGap != null && (
@@ -1571,8 +1609,15 @@ export default function ElectrolitosPage() {
             )}
             {inp.osmolarity != null && (
               <CalcResultRow
-                title="Osm"
+                title="Osm (2 Na⁺ + glu/18 + BUN/2.8)"
                 value={f0(inp.osmolarity)}
+                unit="mOsm/L"
+              />
+            )}
+            {inp.tonicity != null && (
+              <CalcResultRow
+                title="Tonicidad (2 Na⁺ + glu/18, sin BUN)"
+                value={f0(inp.tonicity)}
                 unit="mOsm/L"
               />
             )}

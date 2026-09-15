@@ -200,9 +200,9 @@ function analyzeCtExtem(v: number): ViscoFinding {
 function analyzeCtIntem(v: number, heptem: number | null): ViscoFinding {
   if (heptem !== null) {
     const hep = heptem;
-    const diff = v - hep;
     const ratio = hep > 0 ? v / hep : 0;
-    if (diff > 30 || ratio > 1.25) {
+    // Görlinger 2019, PMID 31096732, Fig. 3A (citando a Ichikawa 2014, PMID 24508375): CT-INTEM/CT-HEPTEM ≥ 1.25
+    if (ratio >= 1.25) {
       return {
         title: "Efecto heparina detectado",
         severity: "action",
@@ -210,7 +210,7 @@ function analyzeCtIntem(v: number, heptem: number | null): ViscoFinding {
         interpretation:
           "CT-INTEM prolongado que se corrige con HEPTEM. Confirma efecto de heparina residual.",
         management:
-          "Protamina IV: 1 mg por cada 100 U de heparina en las últimas 2-3h.",
+          "Si sangrado grave: protamina IV 1 mg por cada 100 UI de heparina no fraccionada administrada en las 2-3 h previas (ESA). Evitar la sobredosis de protamina: aumenta sangrado, transfusión y reintervención tras cirugía cardiaca (Görlinger).",
       };
     }
     return {
@@ -236,18 +236,18 @@ function analyzeCtIntem(v: number, heptem: number | null): ViscoFinding {
 // analyzeA10Extem — port de RotemTegView.swift:240-293
 function analyzeA10Extem(aex: number, fib: number | null): ViscoFinding {
   if (aex < 30) {
-    if (fib !== null && fib < 7) {
+    if (fib !== null && fib < 10) {
       return {
         title: "Hipofibrinogenemia con coágulo débil",
         severity: "urgent",
         value: `A10-EXTEM ${fmt(aex)} / FIBTEM ${fmt(fib)} mm`,
         interpretation:
-          "Déficit grave de fibrinógeno como causa del coágulo débil.",
+          "Déficit de fibrinógeno funcional como causa del coágulo débil (A10 FIBTEM <10 mm ≈ fibrinógeno <2 g/L, Görlinger).",
         management:
-          "Concentrado de fibrinógeno 25-50 mg/kg (3-4 g en adulto). Alt: crioprecipitado 1 U/10 kg.",
+          "Concentrado de fibrinógeno 25-50 mg/kg (≈2-4 g por 80 kg). Alt: crioprecipitado 10-20 U de donante único por 80 kg (10 U ≈ 2 g de fibrinógeno).",
       };
     }
-    if (fib !== null && fib >= 7) {
+    if (fib !== null && fib >= 10) {
       return {
         title: "Trombocitopenia/disfunción plaquetaria",
         severity: "urgent",
@@ -274,7 +274,7 @@ function analyzeA10Extem(aex: number, fib: number | null): ViscoFinding {
       value: `${fmt(aex)} mm (VN 43-65)`,
       interpretation: "Coágulo de firmeza subóptima.",
       management:
-        "Si FIBTEM <10: fibrinógeno 25 mg/kg. Si FIBTEM >10: plaquetas 1 U/10 kg.",
+        "Si FIBTEM <10: fibrinógeno 25 mg/kg. Si FIBTEM ≥10: plaquetas 1 U/10 kg.",
     };
   }
   if (aex < 43) {
@@ -297,15 +297,15 @@ function analyzeA10Extem(aex: number, fib: number | null): ViscoFinding {
 
 // analyzeFibtemAlone — port de RotemTegView.swift:295-312
 function analyzeFibtemAlone(v: number): ViscoFinding {
-  if (v < 7) {
+  if (v < 10) {
     return {
       title: "FIBTEM bajo (hipofibrinogenemia)",
       severity: "urgent",
-      value: `A10 ${fmt(v)} mm (VN 7-24)`,
+      value: `A10 ${fmt(v)} mm (umbral en sangrado <10; VN 7-23)`,
       interpretation:
-        "Déficit de fibrinógeno funcional. Equivale a fibrinógeno <150 mg/dL.",
+        "Fibrinógeno funcional bajo para un paciente que sangra: A10 FIBTEM <10 mm (A5 <9 mm) corresponde a fibrinógeno plasmático <2 g/L, umbral de reposición de los algoritmos cardiovascular y de trauma (Görlinger).",
       management:
-        "Concentrado de fibrinógeno 25-50 mg/kg O crioprecipitado 1 U/10 kg.",
+        "Si sangrado: concentrado de fibrinógeno 25-50 mg/kg O crioprecipitado 10-20 U de donante único por 80 kg (10 U ≈ 2 g).",
     };
   }
   return {
@@ -348,7 +348,7 @@ function analyzeLi30(v: number, aptem: number | null): ViscoFinding {
       interpretation:
         "Lisis acelerada que se inhibe en APTEM. Hiperfibrinolisis primaria.",
       management:
-        "Ácido tranexámico 1 g IV bolo (15-25 mg/kg) + 1 g en infusión 8 h. URGENTE.",
+        "Ácido tranexámico 1 g IV en 10 min + 1 g en infusión de 8 h (CRASH-2). En cirugía cardiovascular, Görlinger: 15-25 mg/kg en bolo único. URGENTE.",
     };
   }
   return {
@@ -356,7 +356,7 @@ function analyzeLi30(v: number, aptem: number | null): ViscoFinding {
     severity: "urgent",
     value: `LI30-EXTEM ${fmt(v)}% (VN >=85)`,
     interpretation: "Lisis acelerada del coágulo.",
-    management: "Ácido tranexámico 1 g IV bolo + 1 g en 8 h.",
+    management: "Ácido tranexámico 1 g IV en 10 min + 1 g en infusión de 8 h (CRASH-2).",
   };
 }
 
@@ -390,7 +390,9 @@ function computeRotemFindings(d: RotemInputs): ViscoFinding[] {
     // temprana). No suprimir la alerta de hipofibrinogenemia — es la terapia
     // diana prioritaria (Görlinger; European Guideline Major Bleeding 6ª ed).
     // Evitar duplicar el hallazgo cuando A10-EXTEM<30 ya lo emitió con FIBTEM.
-    if (a10_fib !== null && a10_fib < 7 && a10_ex >= 30) {
+    // Corte único A10 FIBTEM <10 mm (Görlinger), igual que analyzeFibtemAlone.
+    // NOTA paridad: esta regla es solo web; iOS no la tiene.
+    if (a10_fib !== null && a10_fib < 10 && a10_ex >= 30) {
       findings.push(analyzeFibtemAlone(a10_fib));
     }
   } else if (a10_fib !== null) {
@@ -412,7 +414,7 @@ function computeRotemFindings(d: RotemInputs): ViscoFinding[] {
       value: `${fmt(ml_ex)}% (VN <15)`,
       interpretation:
         "Máxima lisis del coágulo elevada, indicativa de hiperfibrinolisis.",
-      management: "Ácido tranexámico 1 g IV bolo + 1 g en 8 h.",
+      management: "Ácido tranexámico 1 g IV en 10 min + 1 g en infusión de 8 h (CRASH-2).",
     });
   }
 
@@ -436,7 +438,7 @@ function analyzeR(v: number, rckh: number | null): ViscoFinding {
         value: `R ${fmt(v)} / R-CKH ${fmt(rckh)} min`,
         interpretation:
           "R que se corrige con heparinasa. Efecto heparina residual.",
-        management: "Protamina IV: 1 mg por cada 100 U de heparina.",
+        management: "Si sangrado grave: protamina IV 1 mg por cada 100 UI de heparina no fraccionada administrada en las 2-3 h previas (ESA). Evitar la sobredosis de protamina: aumenta sangrado, transfusión y reintervención tras cirugía cardiaca (Görlinger).",
       };
     }
     return {
@@ -485,7 +487,7 @@ function analyzeAlpha(v: number): ViscoFinding | null {
       interpretation:
         "Hipofibrinogenemia. Polimerización de fibrinógeno reducida.",
       management:
-        "Crioprecipitado 1 U/10 kg O fibrinógeno 25-50 mg/kg.",
+        "Crioprecipitado 10-20 U de donante único por 80 kg (10 U ≈ 2 g) O fibrinógeno 25-50 mg/kg.",
     };
   }
   if (v < 55) {
@@ -511,7 +513,7 @@ function analyzeMA(v: number, maff: number | null): ViscoFinding {
         interpretation:
           "Déficit de fibrinógeno como causa del coágulo débil.",
         management:
-          "Concentrado de fibrinógeno 25-50 mg/kg O crioprecipitado 1 U/10 kg.",
+          "Concentrado de fibrinógeno 25-50 mg/kg O crioprecipitado 10-20 U de donante único por 80 kg (10 U ≈ 2 g).",
       };
     }
     if (maff !== null && maff >= 14) {
@@ -582,7 +584,7 @@ function computeTegFindings(d: TegInputs): ViscoFinding[] {
       value: `${fmt(kV)} min (VN 1-3)`,
       interpretation:
         "Cinética lenta del coágulo. Déficit de fibrinógeno o plaquetas.",
-      management: "Crioprecipitado 1 U/10 kg O fibrinógeno 25-50 mg/kg.",
+      management: "Crioprecipitado 10-20 U de donante único por 80 kg (10 U ≈ 2 g) O fibrinógeno 25-50 mg/kg.",
     });
   }
 
@@ -605,7 +607,7 @@ function computeTegFindings(d: TegInputs): ViscoFinding[] {
       value: `${fmt(ly30)}% (VN 0-8)`,
       interpretation:
         "Lisis acelerada del coágulo. Frecuente en trauma, hepatopatía, obstetricia.",
-      management: "Ácido tranexámico 1 g IV bolo + 1 g en infusión 8 h.",
+      management: "Ácido tranexámico 1 g IV en 10 min + 1 g en infusión de 8 h (CRASH-2).",
     });
   }
 
@@ -677,7 +679,7 @@ const ROTEM_SECTIONS: SectionDef[] = [
     title: "FIBTEM",
     fields: [
       { label: "A5", placeholder: ">=7", key: "a5Fibtem" },
-      { label: "A10", placeholder: "7-24", key: "a10Fibtem" },
+      { label: "A10", placeholder: "7-23", key: "a10Fibtem" },
       { label: "MCF", placeholder: "9-25", key: "mcfFibtem" },
     ],
   },
@@ -714,6 +716,17 @@ const TEG_SECTIONS: SectionDef[] = [
       { label: "MA-CKH", placeholder: "51-69", key: "maCkh" },
     ],
   },
+];
+
+// Fuentes — port literal de RotemTegView.swift (Section "Fuentes", App Review 1.4.1)
+const ROTEM_TEG_SOURCES: string[] = [
+  "Rangos de referencia ROTEM delta en adultos (CT, CFT, ángulo, A10, MCF-EXTEM y ML; orientativos): Drotarova M, et al. Diagnostics (Basel) 2023;13(20). PMID 37892040 · doi:10.3390/diagnostics13203219 · PMC10606358",
+  "Rangos de referencia ROTEM multicéntricos (INTEM MCF 52-72 mm, FIBTEM MCF 9-25 mm): Lang T, et al. Blood Coagul Fibrinolysis 2005;16(4):301-10. PMID 15870552 · doi:10.1097/01.mbc.0000169225.31173.19",
+  "Algoritmos de manejo guiados por ROTEM y equivalencia fibrinógeno-crioprecipitado (10 U ≈ 2 g; tabla 2): Görlinger K, et al. Korean J Anesthesiol 2019;72(4):297-322. PMID 31096732 · doi:10.4097/kja.19169 · PMC6676023",
+  "Protamina (1 mg/100 UI de HNF), fibrinógeno, plaquetas y umbrales viscoelásticos en sangrado perioperatorio (guía ESA): Kozek-Langenecker SA, et al. Eur J Anaesthesiol 2017;34(6):332-395. PMID 28459785 · doi:10.1097/eja.0000000000000630",
+  "Fibrinógeno inicial 3-4 g = 15-20 U de crioprecipitado (guía europea de hemorragia en trauma, 6.ª ed.): Rossaint R, et al. Crit Care 2023;27(1):80. PMID 36859355 · doi:10.1186/s13054-023-04327-7 · PMC9977110",
+  "Ácido tranexámico 1 g en 10 min + 1 g en 8 h (CRASH-2): CRASH-2 collaborators (Shakur H, et al.). Lancet 2010;376(9734):23-32. PMID 20554319 · doi:10.1016/s0140-6736(10)60835-5",
+  "Parámetros de TEG (R, K, α, MA, LY30): Whiting D, et al. Am J Hematol 2014;89(2):228-32. PMID 24123050 · doi:10.1002/ajh.23599",
 ];
 
 type ViscoSystem = "rotem" | "teg";
@@ -981,6 +994,32 @@ export default function RotemTegPage() {
           limpiar campos
         </button>
       )}
+
+      {/* Fuentes — port RotemTegView.swift (Section "Fuentes") */}
+      <div className="panel" style={{ marginTop: "1.5rem" }}>
+        <div className="panel-header">
+          <span className="dot" /> fuentes
+        </div>
+        <div className="panel-body">
+          <ol
+            className="mono"
+            style={{
+              color: "var(--text-2)",
+              fontSize: "0.62rem",
+              lineHeight: 1.75,
+              paddingLeft: "1.2rem",
+              margin: 0,
+              display: "grid",
+              gap: "0.35rem",
+              overflowWrap: "anywhere",
+            }}
+          >
+            {ROTEM_TEG_SOURCES.map((src) => (
+              <li key={src}>{src}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
 
       {/* Disclaimer con humor negro */}
       <p

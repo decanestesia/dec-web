@@ -20,6 +20,10 @@ import Link from "next/link";
 //  - Cote CJ, Lerman J, Anderson BJ. A Practice of Anesthesia for
 //    Infants and Children, 6.ª ed.
 //  - Gropper MA, et al. Miller's Anesthesia, 9.ª ed. — Pediatric Anesthesia.
+//  - Lima LC, et al. (SBA). Braz J Anesthesiol 2024;74(1):744478. PMID 38147975
+//  - Garcia-Marcinkiewicz AG, et al. (PeDI). Anesth Analg 2020;131(2):469-479. PMID 31567318
+//  - Disma N, et al. (ESAIC/BJA). Eur J Anaesthesiol 2024;41(1):3-23. PMID 38018248
+//    (§03 VAD anticipada; Black 2015 y Weiss 2010 = solo VAD NO anticipada)
 // ============================================================
 
 export const metadata: Metadata = {
@@ -378,8 +382,18 @@ export default function ViaAereaDificilPediatricaPage() {
           <li>Confirmar tubo con capnografía; solo entonces considerar relajante si se requiere.</li>
         </ol>
         <Src>
-          Black AE, et al. (APA/DAS-PIA) 2015;25:346-362. · APAGBI Paediatric Difficult Airway
-          Guidelines. · Weiss M, Engelhardt T. Paediatr Anaesth 2010.
+          Lima LC, et al. (SBA, VAD pediátrica). Braz J Anesthesiol 2024;74(1):744478. PMID 38147975
+          · doi:10.1016/j.bjane.2023.12.002 (VAD anticipada bajo anestesia general o sedación, con O₂
+          en todas las fases; la respiración espontánea es una opción, sobre todo si se planea
+          fibrobroncoscopia; la anestesia insuficiente es causa mayor de laringoespasmo; admite BNM en
+          la VAD sospechada) · Garcia-Marcinkiewicz AG, et al. (PeDI). Anesth Analg
+          2020;131(2):469-479. PMID 31567318 · doi:10.1213/ane.0000000000004393 (registro
+          retrospectivo, 1289 intubaciones difíciles anticipadas: más complicaciones no graves con
+          ventilación espontánea que con la controlada, OR 2.07; los autores apuntan a plano
+          anestésico insuficiente) · Disma N, et al. (ESAIC/BJA, neonatos y lactantes). Eur J
+          Anaesthesiol 2024;41(1):3-23. PMID 38018248 · doi:10.1097/eja.0000000000001928 (BNM antes de
+          intubar cuando no hace falta la respiración espontánea, 1C) · Black 2015 (APA/DAS-PIA) y
+          Weiss 2010 tratan solo la VAD NO anticipada → ver §04.
         </Src>
         <Callout variant="danger">
           En VAD anticipada, <b>no administrar bloqueante neuromuscular ni abolir la ventilación
@@ -541,13 +555,16 @@ export default function ViaAereaDificilPediatricaPage() {
           style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Black AE, Flynn PER, Smith HL, Thomas ML, Wilkinson KA; APA/DAS. Development of a guideline for the management of the unanticipated difficult airway in paediatric practice. Paediatr Anaesth 2015;25(4):346-362.</li>
-          <li>Association of Paediatric Anaesthetists of Great Britain and Ireland (APAGBI). Paediatric Difficult Airway Guidelines (unanticipated / anticipated / CICO).</li>
+          <li>Association of Paediatric Anaesthetists of Great Britain and Ireland (APAGBI). Paediatric Difficult Airway Guidelines (VAD no anticipada, niños 1-8 años).</li>
           <li>Cook TM, Woodall N, Frerk C; Fourth National Audit Project (NAP4). Major complications of airway management in the UK. Br J Anaesth 2011;106(5):617-631.</li>
           <li>Weiss M, Engelhardt T. Proposal for the management of the unexpected difficult pediatric airway. Paediatr Anaesth 2010;20(5):454-464.</li>
           <li>Humphreys S, Lee-Archer P, Reyne G, et al. Transnasal humidified rapid-insufflation ventilatory exchange (THRIVE) in children: apnoeic oxygenation. Br J Anaesth 2017;118(2):232-238.</li>
           <li>Khine HH, Corddry DH, Kettrick RG, et al. Comparison of cuffed and uncuffed endotracheal tubes in young children. Anesthesiology 1997;86(3):627-631.</li>
           <li>Coté CJ, Lerman J, Anderson BJ. A Practice of Anesthesia for Infants and Children, 6.ª ed. Elsevier; cap. Pediatric Airway.</li>
           <li>Gropper MA, et al. Miller&apos;s Anesthesia, 9.ª ed. — Pediatric Anesthesia / Airway Management.</li>
+          <li>Lima LC, Cumino DO, et al. Recommendations from the Brazilian Society of Anesthesiology (SBA) for difficult airway management in pediatric care. Braz J Anesthesiol 2024;74(1):744478. PMID 38147975 · doi:10.1016/j.bjane.2023.12.002</li>
+          <li>Garcia-Marcinkiewicz AG, Adams HD, Gurnaney H, et al.; PeDI Collaborative. A retrospective analysis of neuromuscular blocking drug use and ventilation technique on complications in the Pediatric Difficult Intubation Registry using propensity score matching. Anesth Analg 2020;131(2):469-479. PMID 31567318 · doi:10.1213/ane.0000000000004393</li>
+          <li>Disma N, Asai T, et al. Airway management in neonates and infants: European Society of Anaesthesiology and Intensive Care and British Journal of Anaesthesia joint guidelines. Eur J Anaesthesiol 2024;41(1):3-23. PMID 38018248 · doi:10.1097/eja.0000000000001928</li>
         </ol>
       </Section>
 

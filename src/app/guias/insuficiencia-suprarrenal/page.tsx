@@ -15,6 +15,8 @@ import Link from "next/link";
 //  - Bornstein SR, et al. Diagnosis and Treatment of Primary Adrenal
 //    Insufficiency: An Endocrine Society Clinical Practice Guideline.
 //    J Clin Endocrinol Metab 2016;101(2):364-389.
+//  - Beuschlein F, et al. ESE/Endocrine Society Joint Guideline: Glucocorticoid-induced
+//    Adrenal Insufficiency. J Clin Endocrinol Metab 2024;109(7):1657-1683. PMID 38724043 · doi:10.1210/clinem/dgae250
 //  - Rushworth RL, Torpy DJ, Falhammar H. Adrenal Crisis. N Engl J Med
 //    2019;381(9):852-861.
 //  - Liu MM, Reidy AB, Saatee S, Collard CD. Perioperative Steroid
@@ -333,45 +335,57 @@ export default function InsuficienciaSuprarrenalPage() {
       <Section n="02" title="Esteroides de estrés perioperatorios por magnitud quirúrgica">
         <P>
           En el paciente con supresión del eje hipotálamo-hipófiso-suprarrenal, la respuesta de
-          cortisol a la cirugía puede ser insuficiente. La suplementación se dosifica según la{" "}
-          <b>magnitud del estrés quirúrgico</b>, sumada a la dosis habitual de corticoide del
-          paciente (que <b>no debe suspenderse</b>).
+          cortisol a la cirugía puede ser insuficiente. La cobertura depende del{" "}
+          <b>tipo de anestesia</b> y de la <b>magnitud del procedimiento</b>. El corticoide habitual
+          del paciente <b>no debe suspenderse</b>: con anestesia local sola se mantiene por vía oral
+          (llevado a hidrocortisona 40 mg/día o prednisona 10 mg/día si toma menos); con anestesia
+          general o regional, la hidrocortisona IV lo sustituye mientras no tolere vía oral.
         </P>
         <Table
           headers={["Magnitud quirúrgica", "Ejemplos", "Suplemento de hidrocortisona"]}
           accentCol={2}
           rows={[
             [
-              "Menor",
-              "Cirugía superficial, hernia, procedimientos con anestesia local, endoscopia breve",
-              "Dosis habitual del paciente, o añadir ≈ 25 mg de hidrocortisona en la inducción",
+              "Menor · solo anestesia local",
+              "Procedimiento con anestesia local sola, sin sedación ni anestesia general o regional",
+              "Vía oral. Si la dosis diaria es menor que hidrocortisona 40 mg (o prednisona 10 mg), o no toma corticoide a diario, llevarla a ese nivel el día del procedimiento (p. ej. hidrocortisona 20 mg 1 h antes, 10 mg 6 h después y 10 mg 6 h más tarde; o prednisona 10 mg 1 h antes). Si ya es igual o mayor, mantener la dosis habitual, salvo signos de inestabilidad hemodinámica (entonces, vía parenteral). Si queda mal tras el procedimiento, mantener la dosis aumentada hasta que esté estable",
             ],
             [
-              "Moderada",
-              "Cirugía abierta abdominal baja, ortopédica, vascular periférica",
-              "50–75 mg/24 h (dosis habitual + hidrocortisona), 1–2 días con descenso rápido",
+              "Superficial o intermedia · anestesia general o regional",
+              "Cirugía superficial, hernia, endoscopia bajo anestesia, ortopédica, abdominal baja, vascular periférica",
+              "Hidrocortisona 100 mg IV en la inducción → 200 mg/24 h en infusión continua (o 50 mg IV c/6 h); al reanudar la vía oral, dosis aumentada 48 h (AAGBI: el doble de la dosis habitual) y luego dosis habitual",
             ],
             [
               "Mayor",
               "Cirugía cardíaca, torácica, esofágica, hepatobiliar mayor, sepsis quirúrgica",
-              "100–150 mg/24 h por 2–3 días, con descenso rápido a la dosis habitual",
+              "Hidrocortisona 100 mg IV en la inducción → 200 mg/24 h en infusión continua (o 50 mg c/6 h IV/IM) mientras no tolere vía oral; luego doble de la dosis oral habitual 48 h (hasta 1 semana si la evolución es complicada) y regreso a la dosis habitual",
             ],
           ]}
         />
         <Src>
-          Woodcock T, et al. AAGBI/Assoc of Anaesthetists. Anaesthesia 2020;75(5):654-663. · Liu MM,
-          et al. Perioperative Steroid Management. Anesthesiology 2017;127(1):166-172.
+          Woodcock T, et al. AAGBI/Assoc of Anaesthetists. Anaesthesia 2020;75(5):654-663. PMID
+          32017012 · doi:10.1111/anae.14963 · Beuschlein F, et al. ESE/Endocrine Society. J Clin
+          Endocrinol Metab 2024;109(7):1657-1683. PMID 38724043 · doi:10.1210/clinem/dgae250 ·
+          Bornstein SR, et al. Endocrine Society. J Clin Endocrinol Metab 2016;101(2):364-389. PMID
+          26760044 · doi:10.1210/jc.2015-1710 · Liu MM, et al. Perioperative Steroid Management.
+          Anesthesiology 2017;127(1):166-172. PMID 28452806 · doi:10.1097/aln.0000000000001659
         </Src>
         <Callout variant="ok">
-          Regla operativa: <b>continúa siempre la dosis habitual</b> del paciente el día de la
-          cirugía y <b>añade</b> el suplemento según magnitud. Tras cirugía mayor, desciende
-          rápido: 100–150 mg/24 h por 2–3 días y luego volver a la dosis de base. No hace falta un
-          descenso escalonado prolongado si la dosis de base se reanuda.
+          Regla operativa: <b>no suspendas el corticoide</b> del paciente el día de la cirugía. Con
+          anestesia local sola se mantiene por vía oral, llevado a hidrocortisona 40 mg/día (o
+          prednisona 10 mg/día) si toma menos; con anestesia general o regional, la hidrocortisona
+          IV lo sustituye mientras no tolere vía oral. Tras cirugía mayor: hidrocortisona 200 mg/24 h
+          IV mientras no tolere vía oral; después, el doble de la dosis oral habitual durante 48 h
+          (hasta una semana si la cirugía es más compleja o complicada) y luego volver a la dosis de
+          base. No hace falta un descenso escalonado prolongado si la dosis de base se reanuda.
         </Callout>
         <Callout variant="warn">
-          En la cirugía menor muchos pacientes solo necesitan su dosis habitual. Sobredosificar de
-          rutina expone a hiperglucemia, mala cicatrización e infección sin beneficio demostrado.
-          Ajusta a la magnitud real del procedimiento.
+          Con anestesia local sola, el paciente que ya toma hidrocortisona ≥ 40 mg/día (o prednisona
+          ≥ 10 mg/día) no necesita aumento, salvo signos de inestabilidad hemodinámica. La sedación
+          sin anestesia general ni regional no es «solo anestesia local» y ninguna de las dos guías
+          la clasifica de forma explícita en adultos. Cualquier procedimiento con anestesia general o
+          regional lleva cobertura parenteral, sea cual sea su magnitud. Ante la duda, cubrir: un
+          curso corto de glucocorticoide no deja consecuencias adversas a largo plazo.
         </Callout>
       </Section>
 
@@ -380,8 +394,12 @@ export default function InsuficienciaSuprarrenalPage() {
         <P>
           El riesgo de insuficiencia suprarrenal perioperatoria depende de la dosis, la duración y
           la vía del corticoide. El punto clave para el anestesiólogo:{" "}
-          <b>corticoides crónicos equivalentes a &gt; 5 mg/día de prednisona durante &gt; 3 semanas</b>{" "}
-          deben considerarse con eje potencialmente suprimido y requieren cobertura perioperatoria.
+          <b>
+            corticoides crónicos equivalentes a ≥ 5 mg/día de prednisolona durante ≥ 4 semanas (1
+            mes)
+          </b>
+          , por cualquier vía (oral, inhalada, intranasal, intraarticular o tópica), deben
+          considerarse con eje potencialmente suprimido y requieren cobertura perioperatoria.
         </P>
         <Table
           headers={["Categoría", "Exposición a corticoide", "Conducta"]}
@@ -389,7 +407,7 @@ export default function InsuficienciaSuprarrenalPage() {
           rows={[
             [
               "Alto riesgo",
-              "> 5 mg/día de prednisona (o equivalente) durante > 3 semanas; Addison / panhipopituitarismo; dosis altas recientes",
+              "≥ 5 mg/día de prednisolona (o equivalente) durante ≥ 4 semanas, por cualquier vía; Addison / panhipopituitarismo; dosis altas recientes",
               "Asumir eje suprimido → dar esteroides de estrés según magnitud (§02)",
             ],
             [
@@ -399,7 +417,7 @@ export default function InsuficienciaSuprarrenalPage() {
             ],
             [
               "Bajo riesgo",
-              "< 5 mg/día de prednisona, cualquier duración; cursos < 3 semanas; corticoide puntual",
+              "< 5 mg/día de prednisona, cualquier duración; corticoide puntual",
               "Eje típicamente intacto → dosis habitual, sin suplemento de estrés",
             ],
           ]}
@@ -453,10 +471,22 @@ export default function InsuficienciaSuprarrenalPage() {
           rows={[
             ["Crisis · bolo inicial", "Hidrocortisona 100 mg IV", "N Engl J Med 2019"],
             ["Crisis · mantenimiento", "200 mg/24 h (infusión) o 50 mg IV c/6 h", "Endocrine Society 2016"],
-            ["Cirugía menor", "Dosis habitual, o +25 mg hidrocortisona", "AAGBI 2020"],
-            ["Cirugía moderada", "50–75 mg/24 h, 1–2 días", "AAGBI 2020"],
-            ["Cirugía mayor", "100–150 mg/24 h × 2–3 días, descenso rápido", "AAGBI 2020"],
-            ["Umbral de riesgo", "> 5 mg/día prednisona por > 3 semanas", "AAGBI 2020"],
+            [
+              "Solo anestesia local",
+              "VO: subir a hidrocortisona 40 mg/día (prednisona 10 mg) si toma menos; si no, dosis habitual",
+              "ESE/Endocrine Society 2024",
+            ],
+            [
+              "Cirugía superficial/intermedia",
+              "100 mg IV inducción → 200 mg/24 h; luego oral aumentada 48 h (AAGBI: doble)",
+              "AAGBI 2020 · ESE/Endocrine Society 2024",
+            ],
+            [
+              "Cirugía mayor",
+              "100 mg IV inducción → 200 mg/24 h; luego oral doble 48 h",
+              "AAGBI 2020 · Endocrine Society 2016",
+            ],
+            ["Umbral de riesgo", "≥ 5 mg/día prednisolona ≥ 4 semanas (cualquier vía)", "AAGBI 2020"],
             ["Equivalencia hidrocortisona", "20 mg = 5 mg prednisona = 0.75 mg dexametasona", "Stoelting"],
           ]}
         />
@@ -485,6 +515,12 @@ export default function InsuficienciaSuprarrenalPage() {
             2016;101(2):364-389.
           </li>
           <li>
+            Beuschlein F, Else T, Bancos I, et al. European Society of Endocrinology and Endocrine
+            Society Joint Clinical Guideline: Diagnosis and Therapy of Glucocorticoid-induced Adrenal
+            Insufficiency. J Clin Endocrinol Metab 2024;109(7):1657-1683. PMID 38724043 ·
+            doi:10.1210/clinem/dgae250
+          </li>
+          <li>
             Rushworth RL, Torpy DJ, Falhammar H. Adrenal Crisis. N Engl J Med 2019;381(9):852-861.
           </li>
           <li>
@@ -506,7 +542,7 @@ export default function InsuficienciaSuprarrenalPage() {
           className="mono"
           style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
         >
-          {"// dosis y umbrales de literatura aceptada (AAGBI 2020 · Endocrine Society 2016 · Stoelting)"}
+          {"// dosis y umbrales de literatura aceptada (AAGBI 2020 · ESE/Endocrine Society 2024 · Endocrine Society 2016 · Stoelting)"}
           <br />
           {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />

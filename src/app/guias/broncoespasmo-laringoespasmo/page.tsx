@@ -18,6 +18,14 @@ import Link from "next/link";
 //    2011;114(5):1200-1210.
 //  - Looseley A. Management of bronchospasm during general
 //    anaesthesia. Update in Anaesthesia 2011;27:17-21.
+//  - Kundra P, et al. AIDAA 2025 extubation guidelines (tabla 1: lidocaína IV).
+//    Indian J Anaesth 2025;69(11):1187-1207. PMID 41293145 · doi:10.4103/ija.ija_766_25
+//  - Mihara T, et al. Anaesthesia 2014;69(12):1388-96. PMID 24992191 · doi:10.1111/anae.12788
+//  - Koo CH, et al. J Clin Med 2018;7(10):353. PMID 30322192 · doi:10.3390/jcm7100353
+//  - von Ungern-Sternberg BS, et al. Lancet 2010;376(9743):773-83. PMID 20816545
+//  - Olsson GL, et al. Acta Anaesthesiol Scand 1984;28(5):567-75. PMID 6496018
+//  - Afshan G, et al. Paediatr Anaesth 2002;12(7):625-8. PMID 12358660 (propofol 0.5–0.8 mg/kg)
+//  - Mokhtar AM, et al. Braz J Anesthesiol 2018;68(1):57-61. PMID 28754225 (propofol)
 //  - Miller's Anesthesia 9.ª ed. — Airway management / complications.
 //  - Stoelting's Pharmacology & Physiology in Anesthetic Practice.
 //  - GINA (Global Initiative for Asthma) 2023 — acute asthma.
@@ -301,7 +309,7 @@ export default function BroncoespasmoLaringoespasmoPage() {
               Combina jaw-thrust doloroso + presión sobre el nervio.
             </>,
             <>
-              <b>Profundizar la anestesia:</b> <b>propofol 0.5–1 mg/kg IV</b> en bolo. Rompe muchos laringoespasmos
+              <b>Profundizar la anestesia:</b> <b>propofol 0.5–0.8 mg/kg IV</b> en bolo. Rompe muchos laringoespasmos
               sin necesidad de relajante, abortando el reflejo por profundización.
             </>,
             <>
@@ -322,15 +330,19 @@ export default function BroncoespasmoLaringoespasmoPage() {
             ["Oxígeno", "FiO₂ 100%", "Base de todo el algoritmo"],
             ["Presión positiva", "CPAP ≈ 10–20 cmH₂O", "Mascarilla sellada + cánula orofaríngea"],
             ["Maniobra de Larson", "Presión bilateral en escotadura laríngea", "+ subluxación mandibular (jaw thrust)"],
-            ["Propofol", "0.5–1 mg/kg IV", "Profundiza; primera línea farmacológica"],
+            ["Propofol", "0.5–0.8 mg/kg IV", "Profundiza; primera línea farmacológica"],
             ["Succinilcolina IV", "0.1–0.5 mg/kg IV", "Dosis baja relaja la glotis"],
             ["Succinilcolina IM", "4 mg/kg IM (máx ~200 mg; inicio ~1.5–2 min)", "Si NO hay vía venosa"],
             ["Atropina", "0.01–0.02 mg/kg IV (niño); 0.5 mg IV (adulto)", "Si bradicardia; premedicar en niño"],
           ]}
         />
         <Src>
-          Larson CP Jr. Anesthesiology 1998;89(5):1293-1294 (maniobra de Larson). · Gavel G, Walker RWM. Contin Educ
-          Anaesth Crit Care Pain 2014;14(2):47-51. · Miller&apos;s Anesthesia 9.ª ed.; Stoelting&apos;s Pharmacology.
+          Larson CP Jr. Anesthesiology 1998;89(5):1293-1294 · PMID 9822036 · doi:10.1097/00000542-199811000-00056
+          (maniobra de Larson). · Propofol 0.5–0.8 mg/kg en el laringoespasmo: Afshan G, et al. Paediatr Anaesth
+          2002;12(7):625-8. PMID 12358660 · doi:10.1046/j.1460-9592.2002.00937.x · Mokhtar AM, et al. Braz J
+          Anesthesiol 2018;68(1):57-61. PMID 28754225 · doi:10.1016/j.bjan.2017.03.009 · Gavel G, Walker RWM. Contin
+          Educ Anaesth Crit Care Pain 2014;14(2):47-51. doi:10.1093/bjaceaccp/mkt031 · Miller&apos;s Anesthesia 9.ª
+          ed.; Stoelting&apos;s Pharmacology.
         </Src>
         <Callout variant="danger">
           En laringoespasmo con cierre completo y desaturación que no cede, <b>no demorar la succinilcolina</b>.
@@ -450,17 +462,33 @@ export default function BroncoespasmoLaringoespasmoPage() {
         <Table
           headers={["Estrategia", "Detalle"]}
           rows={[
-            ["Extubar en el momento correcto", "Despierto y con reflejos, o profundo y estable — nunca en plano intermedio superficial"],
-            ["Plano adecuado en manipulación", "Profundizar antes de aspirar/instrumentar; lidocaína IV 1–1.5 mg/kg puede atenuar reflejos"],
+            [
+              "Extubar en el momento correcto",
+              "Despierto y con reflejos, o profundo y estable — nunca en plano intermedio superficial. En niños (metaanálisis de ECA), profundo frente a despierto: sin diferencia en laringoespasmo; menos tos, más obstrucción de vía aérea",
+            ],
+            [
+              "Plano adecuado en manipulación",
+              "Profundizar antes de aspirar/instrumentar; lidocaína IV 1–1.5 mg/kg en bolo ~90 s antes de extubar puede atenuar la reactividad de la vía aérea",
+            ],
             ["Optimizar el asmático/EPOC", "Broncodilatadores perioperatorios, valorar corticoide, cirugía diferida si crisis activa"],
             ["Evitar histamino-liberadores", "En atópicos/asmáticos: cautela con atracurio, morfina, tiopental"],
             ["Aspirar antes de despertar", "Retirar secreciones/sangre con el paciente aún profundo"],
-            ["Anticipar en niños", "Mayor incidencia de laringoespasmo; premedicar bradicardia con atropina si procede"],
+            [
+              "Anticipar en niños",
+              "Más frecuente en niños, sobre todo con asma, infección respiratoria, antecedente respiratorio (sibilancias, tos seca nocturna, eczema; RR 4.1), lactantes de 1–3 meses y complicación anestésica previa. Infección de vías altas actual o <2 semanas: más eventos respiratorios",
+            ],
           ]}
         />
         <Src>
-          Gavel G, Walker RWM. Contin Educ Anaesth Crit Care Pain 2014;14:47. · Looseley A. Update in Anaesthesia
-          2011;27:17. · Frerk C, et al. (DAS 2015). Br J Anaesth 2015;115(6):827-848.
+          Gavel G, Walker RWM. Contin Educ Anaesth Crit Care Pain 2014;14:47. doi:10.1093/bjaceaccp/mkt031 · Koo CH,
+          et al. J Clin Med 2018;7(10):353. PMID 30322192 · doi:10.3390/jcm7100353 · von Ungern-Sternberg BS, et al.
+          Lancet 2010;376(9743):773-83. PMID 20816545 · doi:10.1016/s0140-6736(10)61193-2 · Olsson GL, et al. Acta
+          Anaesthesiol Scand 1984;28(5):567-75. PMID 6496018 · doi:10.1111/j.1399-6576.1984.tb02121.x · Looseley A.
+          Update in Anaesthesia 2011;27:17.
+          https://resources.wfsahq.org/uia/volume-27-1/management-of-bronchospasm-during-general-anaesthesia/ ·
+          Kundra P, et al. (AIDAA 2025, tabla 1: lidocaína IV). Indian J Anaesth 2025;69(11):1187-1207. PMID 41293145
+          · doi:10.4103/ija.ija_766_25 · Mihara T, et al. Anaesthesia 2014;69(12):1388-96. PMID 24992191 ·
+          doi:10.1111/anae.12788
         </Src>
       </Section>
 
@@ -470,7 +498,7 @@ export default function BroncoespasmoLaringoespasmoPage() {
           headers={["Escenario", "Fármaco / maniobra", "Dosis"]}
           accentCol={2}
           rows={[
-            ["Laringoespasmo", "Propofol (profundizar)", "0.5–1 mg/kg IV"],
+            ["Laringoespasmo", "Propofol (profundizar)", "0.5–0.8 mg/kg IV"],
             ["Laringoespasmo", "Presión positiva 100% O₂", "CPAP ≈ 10–20 cmH₂O"],
             ["Laringoespasmo", "Maniobra de Larson", "Presión en escotadura laríngea + jaw thrust"],
             ["Laringoespasmo", "Succinilcolina IV", "0.1–0.5 mg/kg IV"],
@@ -496,9 +524,16 @@ export default function BroncoespasmoLaringoespasmoPage() {
           <li>Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
           <li>Dewachter P, Mouton-Faivre C, Emala CW, Beloucif S. Case scenario: bronchospasm during anesthetic induction. Anesthesiology 2011;114(5):1200-1210.</li>
           <li>Looseley A. Management of bronchospasm during general anaesthesia. Update in Anaesthesia 2011;27:17-21.</li>
+          <li>Kundra P, Shah AP, et al. All India Difficult Airway Association 2025 guidelines for extubation of the “at-risk” airway. Indian J Anaesth 2025;69(11):1187-1207. PMID 41293145 · doi:10.4103/ija.ija_766_25</li>
+          <li>Mihara T, Uchimoto K, Morita S, Goto T. The efficacy of lidocaine to prevent laryngospasm in children: a systematic review and meta-analysis. Anaesthesia 2014;69(12):1388-96. PMID 24992191 · doi:10.1111/anae.12788</li>
           <li>Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2023 — Acute exacerbations.</li>
           <li>Gropper MA, et al. Miller&apos;s Anesthesia, 9.ª ed. — Airway management and perioperative complications.</li>
           <li>Flood P, Rathmell JP, Shafer S. Stoelting&apos;s Pharmacology &amp; Physiology in Anesthetic Practice, 5.ª ed. (succinilcolina, β₂-agonistas).</li>
+          <li>Afshan G, et al. Paediatr Anaesth 2002;12(7):625-8. PMID 12358660 · doi:10.1046/j.1460-9592.2002.00937.x</li>
+          <li>Mokhtar AM, et al. Braz J Anesthesiol 2018;68(1):57-61. PMID 28754225 · doi:10.1016/j.bjan.2017.03.009</li>
+          <li>Koo CH, Lee SY, Chung SH, Ryu JH. Deep vs. awake extubation and LMA removal in terms of airway complications in pediatric patients undergoing anesthesia: a systemic review and meta-analysis. J Clin Med 2018;7(10):353. PMID 30322192 · doi:10.3390/jcm7100353</li>
+          <li>von Ungern-Sternberg BS, et al. Risk assessment for respiratory complications in paediatric anaesthesia: a prospective cohort study. Lancet 2010;376(9743):773-83. PMID 20816545 · doi:10.1016/s0140-6736(10)61193-2</li>
+          <li>Olsson GL, Hallen B. Laryngospasm during anaesthesia. A computer-aided incidence study in 136,929 patients. Acta Anaesthesiol Scand 1984;28(5):567-75. PMID 6496018 · doi:10.1111/j.1399-6576.1984.tb02121.x</li>
         </ol>
       </Section>
 

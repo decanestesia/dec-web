@@ -46,38 +46,38 @@ function parseDouble(text: string): number | null {
 type InputMode = "weight" | "age";
 
 // ------------------------------------------------------------
-// Estimación pediátrica de peso a partir de la edad — APLS
+// Estimación pediátrica de peso a partir de la edad — APLS 6.ª ed.
+// por tramos (1–5 a / 6–12 a):
 //   1–5 a:  (edad + 4) × 2
-//   6–12 a: (edad × 3) + 7   [fórmula APLS actualizada]
-// Alternativa clásica frecuentemente citada: 2 × edad + 8 (Argall).
-// Devolvemos ambas para transparencia; se USA la APLS por defecto.
+//   6–12 a: (edad × 3) + 7
+// Se retiró la fórmula única 1–10 a de APLS 3.ª ed., (edad + 4) × 2:
+// repetía el tramo 1–5 a y entre 6 y 10 a el peso real supera la
+// estimación un 18.6–36.7 % (Luscombe 2007, tabla 2).
 // Lactantes < 1 a y adolescentes > 12 a: la estimación no aplica →
 // exigir peso real (báscula o cinta de Broselow).
 // ------------------------------------------------------------
 interface WeightEstimate {
   apls: number | null; // fórmula APLS por rango
   aplsFormula: string;
-  argall: number | null; // 2·edad + 8 (clásica, 1–10 a)
 }
 function estimateWeight(ageYears: number): WeightEstimate {
   let apls: number | null = null;
   let aplsFormula = "";
   if (ageYears >= 1 && ageYears <= 5) {
+    // Firmado: se mantiene el tramo APLS 2011 2 × edad + 8 frente a 3 × edad + 7 (Luscombe 2007, PMID 17213259).
+    // A 2–5 a coincide con la mediana OMS 2006 (PMID 16817681); fórmula APLS UK revisada: Flannigan 2014 (PMID 24727134).
     apls = (ageYears + 4) * 2;
     aplsFormula = "(edad + 4) × 2";
   } else if (ageYears > 5 && ageYears <= 12) {
     apls = ageYears * 3 + 7;
     aplsFormula = "(edad × 3) + 7";
   }
-  // Argall / clásica 2·edad + 8, tradicionalmente 1–10 años
-  const argall =
-    ageYears >= 1 && ageYears <= 10 ? 2 * ageYears + 8 : null;
-  return { apls, aplsFormula, argall };
+  return { apls, aplsFormula };
 }
 
 // ------------------------------------------------------------
-// TET pediátrico — fórmula de Cole modificada (edad ≥ 1 a útil,
-// clásica para ≥ 2 a). sin balón: edad/4 + 4; con balón: edad/4 + 3.5.
+// TET pediátrico — fórmula de Cole modificada (edad ≥ 2 a).
+// sin balón: edad/4 + 4; con balón: edad/4 + 3.5. < 2 a → tabla por edad.
 // Se calcula sólo si hay EDAD; el peso solo no da el diámetro.
 // ------------------------------------------------------------
 interface TubeSize {
@@ -85,7 +85,7 @@ interface TubeSize {
   cuffed: number;
 }
 function tetSize(ageYears: number): TubeSize | null {
-  if (ageYears < 1) return null; // neonato/lactante < 1 a → tabla por edad
+  if (ageYears < 2) return null; // < 2 a → tabla por edad (Cole da tubos mayores)
   return {
     uncuffed: ageYears / 4 + 4,
     cuffed: ageYears / 4 + 3.5,
@@ -589,14 +589,6 @@ export default function EmergenciaPediatricaClient() {
                       }}
                     >
                       {`// APLS ${est.aplsFormula} = ${r1(est.apls)} kg`}
-                      {est.argall !== null ? (
-                        <>
-                          <br />
-                          {`// alternativa clásica (2·edad + 8) = ${r1(
-                            est.argall
-                          )} kg — se usa la APLS`}
-                        </>
-                      ) : null}
                     </div>
                   );
                 })()
@@ -782,8 +774,8 @@ export default function EmergenciaPediatricaClient() {
                 >
                   {mode === "weight"
                     ? "El diámetro del TET se calcula por EDAD. Cambia a modo «Edad → peso» para obtenerlo, o usa la tabla de referencia abajo."
-                    : ageInput !== null && ageInput < 1
-                    ? "< 1 año: usar tabla por edad (neonato 3.0–3.5; 6 m 3.5; 1 a 4.0 sin balón). La fórmula de Cole no aplica."
+                    : ageInput !== null && ageInput < 2
+                    ? "< 2 años: usa la tabla por edad (1 a: 4.0 mm sin balón / 3.5 mm con balón)"
                     : "Ingresa la edad para calcular el TET."}
                 </div>
               )}
@@ -932,8 +924,8 @@ export default function EmergenciaPediatricaClient() {
               ["Cardioversión sinc.", "0.5–1 J/kg → 2 J/kg", "dosis adulto"],
               ["Bolo de fluidos", "10–20 mL/kg cristaloide", "reevaluar c/bolo"],
               ["Glucosa", "0.25–0.5 g/kg (D10 2.5–5 mL/kg)", "—"],
-              ["TET sin balón (DI)", "edad/4 + 4 (mm)", "—"],
-              ["TET con balón (DI)", "edad/4 + 3.5 (mm)", "—"],
+              ["TET sin balón (DI)", "edad/4 + 4 (mm) · ≥ 2 a", "—"],
+              ["TET con balón (DI)", "edad/4 + 3.5 (mm) · ≥ 2 a", "—"],
             ]}
           />
         </div>
@@ -946,12 +938,12 @@ export default function EmergenciaPediatricaClient() {
         </div>
         <div className="panel-body" style={{ padding: 0 }}>
           <RefTable
-            headers={["Edad", "DI sin balón (mm)", "Profundidad oral (cm)"]}
+            headers={["Edad", "DI (mm)", "Profundidad oral (cm)"]}
             rows={[
-              ["Prematuro < 1 kg", "2.5", "6–7"],
-              ["Neonato término", "3.0–3.5", "9–10"],
-              ["6 meses", "3.5", "10–11"],
-              ["1 año", "4.0", "11–12"],
+              ["Prematuro < 1 kg", "2.5 sin balón", "6–7"],
+              ["Neonato término", "3.0–3.5 sin balón", "9–10"],
+              ["6 meses", "3.5 sin balón", "10–11"],
+              ["1 año", "4.0 sin balón · 3.5 con balón", "11–12"],
             ]}
           />
         </div>
@@ -965,7 +957,7 @@ export default function EmergenciaPediatricaClient() {
             lineHeight: 1.6,
           }}
         >
-          {"// por debajo de 1–2 años la fórmula de Cole subestima; usa la tabla"}
+          {"// por debajo de 2 años la fórmula de Cole da tubos mayores que los de esta tabla; usa la tabla"}
         </div>
       </div>
 
@@ -1044,7 +1036,7 @@ export default function EmergenciaPediatricaClient() {
       </div>
 
       {/* Fuentes */}
-      <p
+      <div
         className="mono"
         style={{
           color: "var(--text-3)",
@@ -1053,13 +1045,30 @@ export default function EmergenciaPediatricaClient() {
           marginBottom: "1rem",
         }}
       >
-        Fuentes: Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric Basic
-        and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC.
-        Circulation. 2020;142(16_suppl_2):S469-S523. · Advanced Paediatric Life
-        Support (APLS/ALSG). 6.ª ed. Wiley-Blackwell; 2016. · Khine HH, et al.
-        Anesthesiology. 1997;86:627-631. · Cole PV (fórmula de TET modificada). ·
-        Gropper MA, et al. Miller&apos;s Anesthesia. 9.ª ed. Elsevier; 2020.
-      </p>
+        <p style={{ margin: "0 0 0.5rem" }}>
+          Fuentes: Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric
+          Basic and Advanced Life Support: 2020 AHA Guidelines for CPR and ECC.
+          Circulation. 2020;142(16_suppl_2):S469-S523. PMID 33081526 ·
+          doi:10.1161/cir.0000000000000901 · Advanced Paediatric Life Support
+          (APLS/ALSG). 6.ª ed. Wiley-Blackwell; 2016. · Khine HH, et al.
+          Anesthesiology. 1997;86:627-631. PMID 9066329 ·
+          doi:10.1097/00000542-199703000-00015 · Cole PV (fórmula de TET
+          modificada). · Gropper MA, et al. Miller&apos;s Anesthesia. 9.ª ed.
+          Elsevier; 2020.
+        </p>
+        {[
+          "Peso por edad (17 244 niños de 1–10 años): (edad + 4) × 2 subestimó el peso (media 18.8 %); (edad × 3) + 7 fue la más exacta y se propone como fórmula única para 1–10 años. Los tramos 1–5 / 6–12 años no son de este estudio: Luscombe M, et al. Arch Dis Child 2007;92(5):412-5. PMID 17213259 · doi:10.1136/adc.2006.107284",
+          "Tramos APLS revisados, 2 × edad + 8 (1–5 a; igual a (edad + 4) × 2) y 3 × edad + 7 (6–12 a): en 10 081 niños de UCI pediátrica, 2 × edad + 8 fue exacta al año y subestimó 2.8–4.9 % a los 2–5 a; 3 × edad + 7 sobrestimó 8.6–20.7 % a los 6–11 a: Flannigan C, et al. Resuscitation 2014;85(7):927-31. PMID 24727134 · doi:10.1016/j.resuscitation.2014.03.313",
+          "Mediana de peso OMS 2006 a los 2, 3, 4 y 5 años: 12.2/11.5, 14.3/13.9, 16.3/16.1 y 18.3/18.2 kg (niño/niña); 2 × edad + 8 queda a menos de 5 % de ella y 3 × edad + 7, entre 7 y 21 % por encima: WHO Multicentre Growth Reference Study Group. Acta Paediatr Suppl 2006;450:76-85. PMID 16817681 · doi:10.1111/j.1651-2227.2006.tb02378.x",
+          "TET sin balón, edad/4 + 4: Cole F. AMA J Dis Child 1957;94(6):672-3. PMID 13478300 · doi:10.1001/archpedi.1957.04030070084009",
+          "TET con balón, edad/4 + 3.5: Duracher C, et al. Paediatr Anaesth 2008;18(2):113-8. PMID 18184241 · doi:10.1111/j.1460-9592.2007.02382.x · la fórmula de partida de Khine es edad/4 + 3: Khine HH, et al. Anesthesiology 1997;86(3):627-31. PMID 9066329 · doi:10.1097/00000542-199703000-00015",
+          "TET por edad: tamaño por tramo de edad derivado de Cole (sin balón) y Motoyama (con balón), tabla 1; 1 a < 2 a: 4 mm sin balón / 3.5 mm con balón: Klabusayová E, et al. Children (Basel) 2022;9(10). PMID 36291426 · doi:10.3390/children9101490",
+        ].map((s) => (
+          <p key={s} style={{ margin: "0 0 0.35rem" }}>
+            · {s}
+          </p>
+        ))}
+      </div>
 
       {/* Disclaimer con humor negro */}
       <p

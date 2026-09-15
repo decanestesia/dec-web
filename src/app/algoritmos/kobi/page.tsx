@@ -10,6 +10,8 @@ import Link from "next/link";
 //  - Merelman AH, Perlmutter MC, Strayer RJ. Alternatives to
 //    Rapid Sequence Intubation: Contemporary Airway Management with
 //    Ketamine. West J Emerg Med 2019;20(3):466-471.
+//  - KETALAR (ketamina HCl), ficha técnica FDA (Par Health USA), DailyMed
+//    §2.2 Maintenance of Anesthesia (pauta de mantenimiento, extrapolada).
 //  - Driver BE, Prekker ME, et al. (contexto DSI/ketamina, vía aérea
 //    de urgencias). Ann Emerg Med / Acad Emerg Med.
 //  - Weingart SD, Levitan RM. Preoxygenation and Prevention of
@@ -425,14 +427,24 @@ export default function KobiPage() {
             ],
             [
               "Mantenimiento (si se prolonga)",
-              "Repetir 0.5–1 mg/kg IV según respuesta",
-              "Redosificar para mantener disociación durante la instrumentación",
+              "Incrementos de ½ a la dosis completa de inducción IV, según respuesta",
+              "Pauta de la ficha técnica FDA para el mantenimiento de la anestesia general, extrapolada a KOBI: Merelman 2019 no da una pauta de redosificación. Se refiere a la dosis de inducción que recibió el paciente (ya reducida si hay shock). Administrar en 30–60 s vigilando la ventilación. Los movimientos sin propósito o la rigidez no indican por sí solos que falte ketamina (tener el paralítico listo).",
             ],
           ]}
         />
         <Src>
-          Merelman AH, Perlmutter MC, Strayer RJ. West J Emerg Med 2019;20(3):466-471. ·
-          Stoelting&apos;s Pharmacology &amp; Physiology in Anesthetic Practice.
+          Merelman AH, Perlmutter MC, Strayer RJ. West J Emerg Med 2019;20(3):466-471.
+          PMID 31123547 · doi:10.5811/westjem.2019.4.42753 · KETALAR (ketamina HCl)
+          inyectable, ficha técnica FDA (Par Health USA), DailyMed §2.2 (mantenimiento){" "}
+          <a
+            href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e8f864-8b8a-4e7e-8439-e510d3107063"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "inherit", wordBreak: "break-all" }}
+          >
+            https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e8f864-8b8a-4e7e-8439-e510d3107063
+          </a>{" "}
+          · Stoelting&apos;s Pharmacology &amp; Physiology in Anesthetic Practice.
         </Src>
         <Callout variant="info">
           <b>Titular, no empujar todo de golpe.</b> Administrar en incrementos y
@@ -632,6 +644,20 @@ export default function KobiPage() {
             Merelman AH, Perlmutter MC, Strayer RJ. Alternatives to Rapid Sequence
             Intubation: Contemporary Airway Management with Ketamine. West J Emerg Med
             2019;20(3):466-471.
+          </li>
+          <li>
+            KETALAR (ketamine hydrochloride) injection, for intravenous or
+            intramuscular use. Ficha técnica FDA (Prescribing Information). Par
+            Health USA; DailyMed, versión publicada 26-mar-2026, §2.2 Maintenance of
+            Anesthesia.{" "}
+            <a
+              href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e8f864-8b8a-4e7e-8439-e510d3107063"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "inherit", wordBreak: "break-all" }}
+            >
+              https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e8f864-8b8a-4e7e-8439-e510d3107063
+            </a>
           </li>
           <li>
             Weingart SD, Trueger NS, Wong N, et al. Delayed Sequence Intubation: A

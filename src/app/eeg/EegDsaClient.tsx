@@ -180,18 +180,23 @@ const SIGNATURES: DrugSignature[] = [
   {
     key: "oxido-nitroso",
     name: "Óxido nitroso (N₂O)",
-    short: "lenta-delta de alto voltaje a alta concentración",
+    short: "beta-gamma habitual; lenta-delta transitoria al pasar a N₂O con flujo alto",
     accent: "var(--cyan)",
     peaks: [
-      { fc: 1.2, sigma: 1.6, amp: 1.0 }, // lenta-delta de alto voltaje
+      // Transición a N₂O >70% con flujo alto (Purdon 2015, fig. 13): lenta-delta
+      // TRANSITORIA (~4 min, casi sin potencia >5 Hz) que da paso a la beta-gamma
+      // habitual del N₂O. earlyFast/lateSlow se reutilizan solo como rampas
+      // decreciente/creciente, no por su nombre.
+      { fc: 1.2, sigma: 1.6, amp: 1.0, temporal: earlyFast }, // lenta-delta transitoria (se disipa)
+      { fc: 26, sigma: 4.5, amp: 0.85, temporal: lateSlow }, // beta-gamma (aparece después)
     ],
     pattern:
-      "A altas concentraciones (retirada de otros agentes) produce potencia lenta-delta de alto voltaje con descenso marcado de las frecuencias altas; no genera el patrón alfa típico de los hipnóticos GABAérgicos. Como coadyuvante a bajas concentraciones su firma es sutil.",
+      "Su firma habitual es un aumento de las oscilaciones beta y gamma, posiblemente con menor potencia lenta-delta; no produce el patrón lenta + alfa de los halogenados. Al cambiar de un halogenado o de propofol a N₂O a alta concentración (>70%) con flujo total alto aparece de forma TRANSITORIA una lenta-delta de gran amplitud con casi pérdida de la potencia por encima de 5 Hz (~4 min en el caso descrito), que después evoluciona a beta-gamma. El espectrograma ilustra esa secuencia: lenta-delta transitoria que después da paso a beta-gamma.",
     bands:
-      "Domina lenta-delta (0–4 Hz) de alto voltaje; caída de beta/gamma. Sin alfa frontal característico.",
+      "Habitual: beta-gamma aumentada (posible descenso de lenta-delta). Transición a N₂O >70% con flujo alto: lenta-delta dominante, casi sin potencia >5 Hz, durante ~4 min. Sin alfa frontal característico.",
     depth:
-      "Su firma no encaja en los modelos alfa-delta; los monitores de profundidad pueden comportarse de forma atípica. Considerar el N₂O como coadyuvante y valorar la profundidad por el agente hipnótico principal.",
-    bandChips: ["delta"],
+      "A dosis clínicas su actividad rápida (beta-gamma) tiende a elevar los índices de profundidad (BIS y similares), lo que puede hacer dudar de la inconsciencia. No es lo bastante potente para producir anestesia general por sí solo: considerarlo coadyuvante y valorar la profundidad por el agente hipnótico principal.",
+    bandChips: ["delta", "beta", "gamma"],
   },
   {
     key: "opioides",

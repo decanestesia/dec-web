@@ -132,22 +132,24 @@ export default function SalinoHipertonicoPage() {
     if (r === null || cTarget === null) return [];
     const f: ClinicalFinding[] = [];
 
-    // Osmolaridad → vía de administración  (swift:87-99)
-    if (r.osmolarity >= 900) {
+    // Vía por concentración de la mezcla (ENLS 2015): ≥7.5 % por CVC; por debajo,
+    // periférica en vena de gran calibre vigilando infiltración. Sin datos del
+    // paciente (1.4.2). (swift:87-101)
+    if (cTarget >= 7.5) {
       f.push({
         id: "osm",
-        title: "CVC obligatorio",
+        title: "Vía central (CVC)",
         icon: "exclamationmark.octagon.fill",
         color: "red",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. >900 mOsm/L causa flebitis severa por vía periférica.`,
+        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS: bolos de ≥7.5 % por catéter venoso central. En el código cerebral no se retrasan solo por no tener aún acceso central.`,
       });
-    } else if (r.osmolarity >= 600) {
+    } else if (cTarget > 3) {
       f.push({
         id: "osm",
-        title: "Vía central recomendada",
+        title: "Periférica aceptable, central preferible",
         icon: "exclamationmark.triangle.fill",
         color: "orange",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. Si periférica: vena de gran calibre, infusión lenta.`,
+        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS admite vía periférica por debajo de 7.5 %: vena de gran calibre y vigilar infiltración. En el metaanálisis de Huang los estudios usan 2-3 % o 23.4 %, no esta concentración.`,
       });
     } else {
       f.push({
@@ -155,11 +157,11 @@ export default function SalinoHipertonicoPage() {
         title: "Apta para vía periférica",
         icon: "checkmark.circle.fill",
         color: "green",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L.`,
+        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. Vena de gran calibre y vigilar infiltración (ENLS). Metaanálisis, casi todo con 3 %: flebitis 2.3 %, infiltración 2.1 %, trombosis 0.8 %, en su mayoría leves.`,
       });
     }
 
-    // Concentración objetivo → indicación clínica  (swift:101-110)
+    // Concentración objetivo → indicación clínica  (swift:103-112)
     if (cTarget >= 20) {
       f.push({
         id: "conc",
@@ -176,7 +178,7 @@ export default function SalinoHipertonicoPage() {
         icon: "stethoscope",
         color: "blue",
         content:
-          "HIC, edema cerebral, hiponatremia sintomática severa. CVC. Bolos 100-250 mL en 10-20 min.",
+          "HIC y edema cerebral. CVC si ≥7.5 % (ENLS). Cook 2020 no fija volumen ni ritmo de bolo para estas concentraciones. Hiponatremia: usar la pauta de NaCl 3 %.",
       });
     } else if (cTarget >= 2) {
       f.push({
@@ -185,7 +187,7 @@ export default function SalinoHipertonicoPage() {
         icon: "stethoscope",
         color: "blue",
         content:
-          "• HIC: 250 mL en 10-20 min, repetir según PIC.\n• Hiponatremia sintomática: 100-150 mL en 10 min, repetir hasta 3 dosis.\n• Reanimación pequeño volumen en TCE.",
+          "• HIC/edema cerebral: bolos guiados por síntomas en vez de un Na⁺ objetivo (HSA; en hemorragia intraparenquimatosa, cualquiera de las dos). Cook 2020 no fija volumen ni ritmo.\n• Hiponatremia sintomática: 100-150 mL en 10 min, repetir hasta 3 dosis.",
       });
     }
 
@@ -487,6 +489,42 @@ export default function SalinoHipertonicoPage() {
           </span>
         </div>
       )}
+
+      {/* Fuentes (swift:197-206 · App Review 1.4.1) */}
+      <div
+        className="mono"
+        style={{
+          color: "var(--text-3)",
+          fontSize: "0.6rem",
+          lineHeight: 1.8,
+          marginTop: "1.25rem",
+        }}
+      >
+        <div style={{ color: "var(--text-2)", marginBottom: "0.3rem" }}>Fuentes</div>
+        Hiponatremia sintomática (bolos de NaCl 3 %) y límite de corrección de Na⁺: Verbalis
+        JG, et al. Am J Med 2013;126(10 Suppl 1):S1-42. PMID 24074529 ·
+        doi:10.1016/j.amjmed.2013.07.006
+        <br />
+        Guía europea de hiponatremia: Spasovski G, et al. Eur J Endocrinol
+        2014;170(3):G1-47. PMID 24569125 · doi:10.1530/eje-13-1020
+        <br />
+        Terapia hiperosmolar en hipertensión intracraneal y edema cerebral: Cook AM, et al.
+        Neurocrit Care 2020;32(3):647-666. PMID 32227294 · doi:10.1007/s12028-020-00959-7
+        <br />
+        NaCl 23.4 % en herniación transtentorial: Koenig MA, et al. Neurology
+        2008;70(13):1023-9. PMID 18272864 · doi:10.1212/01.wnl.0000304042.05557.60
+        <br />
+        Vía por concentración (≥7.5 % por CVC; por debajo, periférica en vena de gran calibre
+        vigilando infiltración): Stevens RD, et al. Neurocrit Care 2015;23 Suppl 2(Suppl
+        2):S76-82. PMID 26438459 · doi:10.1007/s12028-015-0168-z
+        <br />
+        Seguridad del salino hipertónico por vía periférica (metaanálisis, 13 estudios, casi
+        todos con 3 %): Huang SS, et al. Front Med (Lausanne) 2025;12:1704530. PMID 41306508 ·
+        doi:10.3389/fmed.2025.1704530
+        <br />
+        Osmolaridad de la mezcla = 2 × mEq/L de NaCl: cálculo de la preparación, sin datos del
+        paciente.
+      </div>
 
       {/* Botón limpiar (swift:195-197 ClearFieldsButton) */}
       <div style={{ marginTop: "1.25rem" }}>

@@ -14,7 +14,9 @@ import Link from "next/link";
 //  - Ely EW, et al. CAM-ICU. JAMA 2001;286(21):2703-2710.
 //  - Sikich N, Lerman J. PAED scale. Anesthesiology 2004;100(5):1138-1145.
 //  - Devlin JW, et al. PADIS Guidelines. Crit Care Med 2018;46(9):e825-e873.
-//  - Vlisides P, Avidan M. Postoperative delirium. Anesthesiology 2016;125(6):1229-1241.
+//  - Vlisides P, Avidan M. Recent advances in preventing and managing
+//    postoperative delirium. F1000Res 2019;8:F1000 Faculty Rev-607.
+//    PMID 31105934 · doi:10.12688/f1000research.16780.1
 // ============================================================
 
 export const metadata: Metadata = {
@@ -372,8 +374,11 @@ export default function DeliriumEmergenciaPage() {
         }}
       >
         Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · Ely EW, et al. JAMA 2001;286:2703 (CAM-ICU) · Sikich N,
-        Lerman J. Anesthesiology 2004;100:1138 (PAED).
+        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Ely EW, et al. JAMA 2001;286:2703 · PMID 11730446 ·
+        doi:10.1001/jama.286.21.2703 (CAM-ICU) · Sikich N, Lerman J.
+        Anesthesiology 2004;100:1138 · PMID 15114210 ·
+        doi:10.1097/00000542-200405000-00015 (PAED).
       </p>
 
       {/* ==================== CAM-ICU ==================== */}
@@ -427,9 +432,11 @@ export default function DeliriumEmergenciaPage() {
         }}
       >
         Ref: Ely EW, et al. Delirium in mechanically ventilated patients
-        (CAM-ICU). JAMA 2001;286(21):2703-2710 · Devlin JW, et al. PADIS
-        Guidelines. Crit Care Med 2018;46:e825. La ESAIC recomienda cribado
-        rutinario del DPO con una herramienta validada.
+        (CAM-ICU). JAMA 2001;286(21):2703-2710 · PMID 11730446 ·
+        doi:10.1001/jama.286.21.2703 · Devlin JW, et al. PADIS Guidelines. Crit
+        Care Med 2018;46:e825. PMID 30113379 · doi:10.1097/ccm.0000000000003299
+        La ESAIC recomienda cribado rutinario del DPO con una herramienta
+        validada.
       </p>
 
       {/* ==================== PAED ==================== */}
@@ -469,7 +476,8 @@ export default function DeliriumEmergenciaPage() {
         }}
       >
         Ref: Sikich N, Lerman J. Development and psychometric evaluation of the
-        PAED scale. Anesthesiology 2004;100(5):1138-1145.
+        PAED scale. Anesthesiology 2004;100(5):1138-1145. PMID 15114210 ·
+        doi:10.1097/00000542-200405000-00015
       </p>
 
       <Callout variant="warn">
@@ -522,9 +530,11 @@ export default function DeliriumEmergenciaPage() {
         }}
       >
         Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · Vlisides P, Avidan M. Anesthesiology 2016 · Dahmani S,
-        et al. Br J Anaesth 2010;104:216 (metaanálisis emergence delirium
-        pediátrico).
+        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Vlisides P, Avidan M. F1000Res 2019;8:F1000 Faculty Rev-607 · PMID
+        31105934 · doi:10.12688/f1000research.16780.1 · Dahmani S, et al. Br J
+        Anaesth 2010;104:216 · PMID 20047899 · doi:10.1093/bja/aep376
+        (metaanálisis emergence delirium pediátrico).
       </p>
 
       {/* ==================== PREVENCIÓN ==================== */}
@@ -551,7 +561,7 @@ export default function DeliriumEmergenciaPage() {
             ],
             [
               "Profundidad guiada por EEG",
-              "Monitor de profundidad (BIS/EEG procesado) para evitar anestesia excesivamente profunda; en ancianos reduce DPO.",
+              "Monitor de profundidad (BIS/EEG procesado) para evitar anestesia excesivamente profunda (recomendación ESAIC 2017). Efecto sobre el DPO inconsistente: CODA y SuDoCo lo redujeron; ENGAGES no (guiado por EEG 26.0 % vs habitual 23.0 %; P = 0.22); metaanálisis de 4 ensayos OR 0.76 (IC 95 % 0.55–1.06).",
               "Adulto (esp. mayor).",
             ],
             [
@@ -586,9 +596,14 @@ export default function DeliriumEmergenciaPage() {
           opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · Inouye SK, et al.
-        (HELP) N Engl J Med 1999;340:669 · Su X, et al. Dexmedetomidina profiláctica
-        y delirium postop. Lancet 2016;388:1893.
+        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · PMID 28187050 ·
+        doi:10.1097/eja.0000000000000594 · Inouye SK, et al. (HELP) N Engl J Med
+        1999;340:669 · PMID 10053175 · doi:10.1056/nejm199903043400901 · Su X, et
+        al. Dexmedetomidina profiláctica y delirium postop. Lancet 2016;388:1893.
+        PMID 27542303 · doi:10.1016/s0140-6736(16)30580-3 · Vlisides P, Avidan M.
+        F1000Res 2019;8:F1000 Faculty Rev-607 · PMID 31105934 ·
+        doi:10.12688/f1000research.16780.1 (anestesia guiada por EEG: CODA,
+        SuDoCo, ENGAGES y metaanálisis).
       </p>
 
       {/* ==================== MANEJO AGUDO ==================== */}
@@ -649,7 +664,8 @@ export default function DeliriumEmergenciaPage() {
           opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · Práctica de recuperación
+        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · PMID 28187050 ·
+        doi:10.1097/eja.0000000000000594 · Práctica de recuperación
         postanestésica (PACU) — descartar hipoxia/dolor/globo vesical antes de
         sedación farmacológica.
       </p>
@@ -674,7 +690,7 @@ export default function DeliriumEmergenciaPage() {
         rows={[
           ["Perfusión (adulto)", "0.2–0.7 µg/kg/h IV, titular a efecto (rango hasta ~1.4)"],
           ["Bolo de carga (opcional)", "0.5–1 µg/kg IV en 10 min (vigilar bradicardia/hipotensión)"],
-          ["Emergence delirium (niño)", "Rescate 0.5 µg/kg IV; profilaxis intraop ~0.3–0.5 µg/kg"],
+          ["Emergence delirium (niño)", "Rescate 0.5 µg/kg IV, dosis única (Han 2022, ECA unicéntrico, n=53, en delirium establecido, PAED ≥15); profilaxis intraop ~0.3–0.5 µg/kg"],
           ["Ventaja", "No es benzodiacepina; ↓ incidencia de DPO y de emergence delirium"],
           ["Precaución", "Bradicardia e hipotensión; evitar carga rápida"],
         ]}
@@ -696,9 +712,9 @@ export default function DeliriumEmergenciaPage() {
       <DrugCard
         code="PROP"
         name="Propofol"
-        subtitle="Anestésico IV · útil para abortar la agitación pediátrica del despertar"
+        subtitle="Anestésico IV · previene la agitación pediátrica del despertar con volátiles; también se usa para abortarla"
         rows={[
-          ["Emergence delirium (niño)", "Bolo 0.5–1 mg/kg IV para abortar el episodio agudo"],
+          ["Emergence delirium (niño)", "Bolo 1 mg/kg IV para abortar el episodio agudo (Han 2022: menos eficaz que dexmedetomidina 0.5 µg/kg; 70 % respondió a la primera dosis)"],
           ["Profilaxis (niño)", "~1 mg/kg IV al final de la cirugía tras sevoflurano"],
           ["Ventaja", "Rápido; reduce la agitación del despertar con volátiles"],
           ["Precaución", "Depresión respiratoria e hipotensión; requiere monitorización"],
@@ -715,10 +731,17 @@ export default function DeliriumEmergenciaPage() {
         }}
       >
         Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · Devlin JW, et al. PADIS. Crit Care Med 2018;46:e825
-        (haloperidol no previene delirium) · Dahmani S, et al. Br J Anaesth
-        2010;104:216 (propofol/dexmedetomidina en emergence delirium) · Ficha
-        técnica de dexmedetomidina.
+        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Devlin JW, et al. PADIS. Crit Care Med 2018;46:e825 · PMID 30113379 ·
+        doi:10.1097/ccm.0000000000003299 (haloperidol no previene delirium) ·
+        Dahmani S, et al. Br J Anaesth 2010;104:216 · PMID 20047899 ·
+        doi:10.1093/bja/aep376 (profilaxis de la agitación al despertar:
+        propofol OR 0.21, agonistas α₂ OR 0.23; no evalúa el tratamiento del
+        episodio establecido) · Han X, et al. Paediatr Anaesth
+        2022;32(3):446-451 · PMID 34918443 · doi:10.1111/pan.14381 (ECA
+        unicéntrico, n=53: rescate del emergence delirium establecido,
+        dexmedetomidina 0.5 µg/kg vs propofol 1 mg/kg) · Ficha técnica de
+        dexmedetomidina.
       </p>
 
       <Callout variant="danger">
@@ -764,7 +787,7 @@ export default function DeliriumEmergenciaPage() {
             ],
             [
               "Rescate del episodio",
-              "Dexmedetomidina 0.5 µg/kg IV o propofol 0.5–1 mg/kg IV; casi siempre autolimitado (< 30 min).",
+              "Dexmedetomidina 0.5 µg/kg IV, dosis única, o propofol 1 mg/kg IV en bolo único (Han 2022, ECA unicéntrico, n=53, PAED ≥15: respuesta con una dosis 100 % vs 70 %); casi siempre autolimitado (< 30 min).",
             ],
           ],
         }}
@@ -780,8 +803,12 @@ export default function DeliriumEmergenciaPage() {
       >
         Ref: Dahmani S, et al. Pharmacological prevention of sevoflurane- and
         desflurane-related emergence agitation in children: meta-analysis. Br J
-        Anaesth 2010;104(2):216-223 · Sikich N, Lerman J. Anesthesiology
-        2004;100:1138 (PAED).
+        Anaesth 2010;104(2):216-223 · PMID 20047899 · doi:10.1093/bja/aep376
+        (profilaxis; no evalúa el rescate) · Han X, et al. Paediatr Anaesth
+        2022;32(3):446-451 · PMID 34918443 · doi:10.1111/pan.14381 (rescate del
+        episodio establecido) · Sikich N, Lerman J. Anesthesiology
+        2004;100:1138 · PMID 15114210 · doi:10.1097/00000542-200405000-00015
+        (PAED).
       </p>
 
       {/* ==================== FUENTES ==================== */}
@@ -796,14 +823,15 @@ export default function DeliriumEmergenciaPage() {
           lineHeight: 1.9,
         }}
       >
-        <li>Aldecoa C, Bettelli G, Bilotta F, et al. European Society of Anaesthesiology (ESA, hoy ESAIC) evidence-based and consensus-based guideline on postoperative delirium. Eur J Anaesthesiol 2017;34(4):192-214.</li>
-        <li>Ely EW, Inouye SK, Bernard GR, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. JAMA 2001;286(21):2703-2710.</li>
-        <li>Sikich N, Lerman J. Development and psychometric evaluation of the Pediatric Anesthesia Emergence Delirium (PAED) scale. Anesthesiology 2004;100(5):1138-1145.</li>
-        <li>Devlin JW, Skrobik Y, Gélinas C, et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption (PADIS). Crit Care Med 2018;46(9):e825-e873.</li>
-        <li>Dahmani S, Stany I, Brasher C, et al. Pharmacological prevention of sevoflurane- and desflurane-related emergence agitation in children: meta-analysis. Br J Anaesth 2010;104(2):216-223.</li>
-        <li>Su X, Meng ZT, Wu XH, et al. Dexmedetomidine for prevention of delirium in elderly patients after non-cardiac surgery. Lancet 2016;388(10054):1893-1902.</li>
-        <li>Inouye SK, Bogardus ST, Charpentier PA, et al. A multicomponent intervention to prevent delirium in hospitalized older patients (HELP). N Engl J Med 1999;340(9):669-676.</li>
-        <li>Vlisides P, Avidan M. Recent Advances in Preventing and Managing Postoperative Delirium. Anesthesiology 2016;125(6):1229-1241.</li>
+        <li>Aldecoa C, Bettelli G, Bilotta F, et al. European Society of Anaesthesiology (ESA, hoy ESAIC) evidence-based and consensus-based guideline on postoperative delirium. Eur J Anaesthesiol 2017;34(4):192-214. PMID 28187050 · doi:10.1097/eja.0000000000000594</li>
+        <li>Ely EW, Inouye SK, Bernard GR, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. JAMA 2001;286(21):2703-2710. PMID 11730446 · doi:10.1001/jama.286.21.2703</li>
+        <li>Sikich N, Lerman J. Development and psychometric evaluation of the Pediatric Anesthesia Emergence Delirium (PAED) scale. Anesthesiology 2004;100(5):1138-1145. PMID 15114210 · doi:10.1097/00000542-200405000-00015</li>
+        <li>Devlin JW, Skrobik Y, Gélinas C, et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption (PADIS). Crit Care Med 2018;46(9):e825-e873. PMID 30113379 · doi:10.1097/ccm.0000000000003299</li>
+        <li>Dahmani S, Stany I, Brasher C, et al. Pharmacological prevention of sevoflurane- and desflurane-related emergence agitation in children: meta-analysis. Br J Anaesth 2010;104(2):216-223. PMID 20047899 · doi:10.1093/bja/aep376</li>
+        <li>Su X, Meng ZT, Wu XH, et al. Dexmedetomidine for prevention of delirium in elderly patients after non-cardiac surgery. Lancet 2016;388(10054):1893-1902. PMID 27542303 · doi:10.1016/s0140-6736(16)30580-3</li>
+        <li>Inouye SK, Bogardus ST, Charpentier PA, et al. A multicomponent intervention to prevent delirium in hospitalized older patients (HELP). N Engl J Med 1999;340(9):669-676. PMID 10053175 · doi:10.1056/nejm199903043400901</li>
+        <li>Vlisides P, Avidan M. Recent Advances in Preventing and Managing Postoperative Delirium. F1000Res 2019;8:F1000 Faculty Rev-607. PMID 31105934 · doi:10.12688/f1000research.16780.1</li>
+        <li>Han X, Sun X, Liu X, Wang Q. Single bolus dexmedetomidine versus propofol for treatment of pediatric emergence delirium following general anesthesia. Paediatr Anaesth 2022;32(3):446-451. PMID 34918443 · doi:10.1111/pan.14381</li>
       </ul>
 
       {/* Disclaimer con humor negro */}

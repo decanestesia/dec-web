@@ -327,7 +327,7 @@ export default function TransfusionPage() {
             [
               "PRBC",
               "Hb < 8 g/dL",
-              "Cardiopatía preexistente, cirugía cardíaca/ortopédica, síntomas de anemia.",
+              "Cardiopatía preexistente, cirugía ortopédica, síntomas de anemia. Cirugía cardíaca: umbral < 7.5 g/dL (AABB 2023).",
             ],
             [
               "PRBC",
@@ -347,7 +347,7 @@ export default function TransfusionPage() {
             [
               "Plaquetas",
               "< 50 ×10⁹/L",
-              "Sangrado activo, cirugía mayor, punción lumbar, neuroeje.",
+              "Sangrado activo, cirugía mayor electiva no neuroaxial, punción lumbar diagnóstica electiva. No aplica a neuroeje: las guías de transfusión citadas no fijan umbral neuroaxial. Solo obstetricia (SOAP 2021): con ≥ 70 ×10⁹/L el riesgo de hematoma espinal/epidural es probablemente muy bajo en trombocitopenia gestacional, PTI o trastorno hipertensivo del embarazo (etiología conocida) sin otros factores de riesgo; es un umbral de riesgo para decidir el bloqueo, no de transfusión.",
             ],
             [
               "Plaquetas",
@@ -376,9 +376,13 @@ export default function TransfusionPage() {
           opacity: 0.7,
         }}
       >
-        Ref: AABB Clinical Practice Guidelines (Carson JL, et al. JAMA 2023;330:1892) ·
-        ASA Practice Guidelines for Perioperative Blood Management, Anesthesiology
-        2015;122:241 · Kaufman RM, et al. Ann Intern Med 2015 (plaquetas).
+        Ref: AABB Clinical Practice Guidelines (Carson JL, et al. JAMA 2023;330:1892 ·
+        PMID 37824153 · doi:10.1001/jama.2023.12914) · ASA Practice Guidelines for
+        Perioperative Blood Management, Anesthesiology 2015;122:241 · PMID 25545654 ·
+        doi:10.1097/aln.0000000000000463 · Kaufman RM, et al. Ann Intern Med 2015
+        (plaquetas). PMID 25383671 · doi:10.7326/m14-1589 · Bauer ME, et al. Anesth Analg 2021;132(6):1531-1544 (SOAP, neuroeje
+        obstétrico). PMID 33861047 · doi:10.1213/ane.0000000000005355 ·
+        PMC13109829.
       </p>
 
       <Callout variant="warn">
@@ -610,7 +614,7 @@ export default function TransfusionPage() {
             ["Ratio empírico", "PRBC : FFP : Plaquetas ≈ 1 : 1 : 1"],
             [
               "Base",
-              "PROPPR (Holcomb JA, et al. JAMA 2015): 1:1:1 vs 1:1:2 — más hemostasia a las 24 h con 1:1:1",
+              "PROPPR (Holcomb JB, et al. JAMA 2015): 1:1:1 vs 1:1:2 — más hemostasia a las 24 h con 1:1:1",
             ],
             ["Ácido tranexámico", "1 g IV en 10 min + 1 g en 8 h (CRASH-2 / MATTERs; < 3 h del trauma)"],
             ["Fibrinógeno objetivo", "> 1.5–2.0 g/L (crio o fibrinógeno concentrado)"],
@@ -739,7 +743,8 @@ export default function TransfusionPage() {
       >
         Ref: AABB Technical Manual 20.ª ed. · Sistemas nacionales de
         hemovigilancia (SHOT, UK; Hemovigilancia FDA) · ASA Practice Guidelines
-        for Perioperative Blood Management, Anesthesiology 2015;122:241.
+        for Perioperative Blood Management, Anesthesiology 2015;122:241. PMID
+        25545654 · doi:10.1097/aln.0000000000000463
       </p>
 
       {/* ==================== FUENTES ==================== */}
@@ -754,12 +759,13 @@ export default function TransfusionPage() {
           lineHeight: 1.9,
         }}
       >
-        <li>Carson JL, et al. Red Blood Cell Transfusion: 2023 AABB International Guidelines. JAMA 2023;330(19):1892.</li>
-        <li>Carson JL, et al. Clinical trials evaluating red blood cell transfusion thresholds. JAMA 2016;316:2025.</li>
-        <li>Kaufman RM, et al. Platelet transfusion: AABB clinical practice guideline. Ann Intern Med 2015;162:205.</li>
-        <li>ASA Task Force. Practice Guidelines for Perioperative Blood Management. Anesthesiology 2015;122:241.</li>
-        <li>Holcomb JB, et al. (PROPPR). 1:1:1 vs 1:1:2 transfusion ratios in trauma. JAMA 2015;313:471.</li>
-        <li>CRASH-2 Collaborators. Tranexamic acid in trauma. Lancet 2010;376:23.</li>
+        <li>Carson JL, et al. Red Blood Cell Transfusion: 2023 AABB International Guidelines. JAMA 2023;330(19):1892. PMID 37824153 · doi:10.1001/jama.2023.12914</li>
+        <li>Carson JL, et al. Clinical trials evaluating red blood cell transfusion thresholds. JAMA 2016;316:2025. PMID 27732721 · doi:10.1001/jama.2016.9185</li>
+        <li>Kaufman RM, et al. Platelet transfusion: AABB clinical practice guideline. Ann Intern Med 2015;162:205. PMID 25383671 · doi:10.7326/m14-1589</li>
+        <li>ASA Task Force. Practice Guidelines for Perioperative Blood Management. Anesthesiology 2015;122:241. PMID 25545654 · doi:10.1097/aln.0000000000000463</li>
+        <li>Bauer ME, et al. The Society for Obstetric Anesthesia and Perinatology Interdisciplinary Consensus Statement on Neuraxial Procedures in Obstetric Patients With Thrombocytopenia. Anesth Analg 2021;132(6):1531-1544. PMID 33861047 · doi:10.1213/ane.0000000000005355 · PMC13109829.</li>
+        <li>Holcomb JB, et al. (PROPPR). 1:1:1 vs 1:1:2 transfusion ratios in trauma. JAMA 2015;313:471. PMID 25647203 · doi:10.1001/jama.2015.12</li>
+        <li>CRASH-2 Collaborators. Tranexamic acid in trauma. Lancet 2010;376:23. PMID 20554319 · doi:10.1016/s0140-6736(10)60835-5</li>
         <li>Gropper MA, et al. Miller&apos;s Anesthesia, 9.ª ed. — Blood Therapy &amp; Transfusion.</li>
         <li>AABB Technical Manual, 20.ª ed. · Circular of Information for Blood Components.</li>
       </ul>

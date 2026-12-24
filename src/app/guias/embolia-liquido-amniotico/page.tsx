@@ -21,7 +21,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Embolia de líquido amniótico — diagnóstico y manejo · DEC",
+  title: "Embolia de líquido amniótico — diagnóstico y manejo",
   description:
     "Referencia perioperatoria de embolia de líquido amniótico (AFE): colapso cardiovascular, hipoxia y CID periparto. Diagnóstico clínico de exclusión, RCP con desplazamiento uterino izquierdo, cesárea perimortem < 5 min, soporte hemodinámico del fallo de VD, manejo de CID (transfusión masiva, fibrinógeno, TXA) y protocolo A-OK. SMFM, registro AFE, AHA.",
   openGraph: {
@@ -56,8 +56,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -84,9 +84,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -105,7 +103,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -140,7 +138,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -152,7 +150,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -162,7 +160,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -175,30 +173,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function EmboliaLiquidoAmnioticoPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat embolia-liquido-amniotico.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Embolia de líquido amniótico
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           colapso CV · hipoxia · CID periparto · diagnóstico de exclusión · RCP · cesárea perimortem · A-OK
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// no da tiempo a confirmar el diagnóstico; da tiempo a reanimar y sacar al bebé"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">SMFM 2016</span>
           <span className="tag tag-muted">Registro AFE</span>
           <span className="tag tag-muted">AHA 2015</span>
@@ -330,8 +321,8 @@ export default function EmboliaLiquidoAmnioticoPage() {
           2015;132(18):1747-1773. · SMFM 2016.
         </Src>
         <Callout variant="danger">
-          <b>Cesárea perimortem (histerotomía de reanimación):</b> decidir a los <b>~4 minutos</b> de
-          paro sin RCE, con la meta de <b>extracción fetal antes de los 5 minutos</b>. Se realiza{" "}
+          <b>Cesárea perimortem (histerotomía de reanimación):</b> prepararla <b>desde el inicio del paro</b>,
+          sin esperar a los 4 minutos, con la meta de <b>extracción fetal antes de los 5 minutos</b>. Se realiza{" "}
           <b>in situ</b>, sin trasladar y sin esperar quirófano. Descomprime la aorto-cava, mejora el
           retorno venoso y el gasto materno — es una maniobra de reanimación <b>materna</b>, no solo
           fetal.
@@ -395,7 +386,7 @@ export default function EmboliaLiquidoAmnioticoPage() {
           Considerar <b>soporte mecánico (ECMO veno-arterial)</b> de forma precoz en el colapso
           refractario si el centro dispone de él: es puente de rescate mientras cede la hipertensión
           pulmonar.{" "}
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             SMFM 2016 (considerar ECMO/rescate).
           </span>
         </Callout>
@@ -530,7 +521,7 @@ export default function EmboliaLiquidoAmnioticoPage() {
           headers={["Ítem", "Valor", "Fuente"]}
           accentCol={1}
           rows={[
-            ["Cesárea perimortem", "Decidir a ~4 min de paro, feto fuera < 5 min", "AHA 2015"],
+            ["Cesárea perimortem", "Preparar desde el inicio del paro; feto fuera < 5 min", "AHA 2015"],
             ["Desplazamiento uterino", "Manual a la izquierda si útero ≥ ombligo", "AHA 2015"],
             ["Adrenalina (paro)", "1 mg IV c/3–5 min", "ACLS / AHA"],
             ["Noradrenalina", "0.05–0.5 µg/kg/min", "SMFM 2016"],
@@ -550,10 +541,11 @@ export default function EmboliaLiquidoAmnioticoPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Pacheco LD, Saade G, Hankins GDV, Clark SL; Society for Maternal-Fetal Medicine. Amniotic fluid embolism: diagnosis and management. SMFM Clinical Guideline No. 9. Am J Obstet Gynecol 2016;215(2):B16-B24.</li>
           <li>Clark SL, Romero R, Dildy GA, et al. Proposed diagnostic criteria for the case definition of amniotic fluid embolism in research studies (AFE Registry / AFE Foundation). Am J Obstet Gynecol 2016;215(4):408-412.</li>
+          <li>Cao D, Arens AM, Chow SL, et al. Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S578-S672. PMID 41122889 · doi:10.1161/cir.0000000000001380</li>
           <li>Jeejeebhoy FM, Zelop CM, Lipman S, et al. Cardiac Arrest in Pregnancy: A Scientific Statement From the American Heart Association. Circulation 2015;132(18):1747-1773.</li>
           <li>Rezai S, Hughes AC, Larsen TB, et al. Atropine, Ondansetron, and Ketorolac (&quot;A-OK&quot;): Novel Combination Therapy for Amniotic Fluid Embolism. Case Rep Obstet Gynecol 2017;2017:8458375.</li>
           <li>WOMAN Trial Collaborators. Effect of early tranexamic acid administration on mortality in women with post-partum haemorrhage (WOMAN): randomised, double-blind, placebo-controlled trial. Lancet 2017;389(10084):2105-2116.</li>
@@ -567,19 +559,19 @@ export default function EmboliaLiquidoAmnioticoPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y umbrales de literatura aceptada (SMFM 2016 · registro AFE · AHA 2015 · WOMAN 2017)"}
+          {"Dosis y umbrales de literatura aceptada (SMFM 2016 · registro AFE · AHA 2015 · WOMAN 2017)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// diagnóstico de exclusión: mientras dudas, reanima; el diagnóstico se confirma después (a veces en la autopsia)"}
+          {"Diagnóstico de exclusión: mientras dudas, reanima; el diagnóstico se confirma después"}
           <br />
-          {"// el reloj de la cesárea perimortem corre desde el paro, no desde que llegas al quirófano"}
+          El reloj de la cesárea perimortem corre desde el paro, no desde que llegas al quirófano
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

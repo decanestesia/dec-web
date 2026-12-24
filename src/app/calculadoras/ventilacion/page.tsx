@@ -27,6 +27,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Tipos
@@ -58,13 +59,14 @@ const ADULT_AGE = 12;
 // IBW adulto — Devine (1974)
 //   Hombre 50.0 + 2.3·(pulgadas sobre 60)
 //   Mujer  45.5 + 2.3·(pulgadas sobre 60)
-// Sólo válido para talla > 152.4 cm (60 pulgadas). Por debajo,
-// Devine no aplica y devolvemos null (se usa peso real / juicio).
+// Por debajo de 152.4 cm (60 pulgadas) se prolonga la misma recta, como en la
+// tabla de peso predicho de ARDSNet (desde 122 cm). Caer al peso real daría
+// volúmenes corrientes altos justo en el adulto bajo. < 122 cm → null.
 // ------------------------------------------------------------
 function ibwDevine(sex: Sex, heightCm: number): number | null {
   const inches = heightCm / 2.54;
   const over60 = inches - 60;
-  if (over60 <= 0) return null; // talla < 152.4 cm: fórmula no aplicable
+  if (heightCm < 122) return null; // fuera de la tabla de ARDSNet
   const base = sex === "male" ? 50.0 : 45.5;
   return base + 2.3 * over60;
 }
@@ -359,11 +361,9 @@ export default function VentilacionPage() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -373,9 +373,6 @@ export default function VentilacionPage() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./ventilacion.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Ventilación &amp; Vía aérea
         </h1>
@@ -383,37 +380,32 @@ export default function VentilacionPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           Vt protector · ventilación minuto · TET · profundidad · LMA · hoja ·
           adulto y pediátrico
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el ventilador no negocia; tú titulas hasta que la gasometría deje de gritar"}
-          </span>
         </p>
       </div>
 
       {/* ==================== DATOS DEL PACIENTE ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> DATOS DEL PACIENTE
+          <span className="dot" /> Datos del paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <p
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               margin: 0,
               lineHeight: 1.6,
             }}
           >
-            usa el paciente activo (barra superior) — editar aquí lo actualiza en
+            Usa el paciente activo (barra superior) — editar aquí lo actualiza en
             todas las calculadoras. Vt protector adulto usa el PESO IDEAL (IBW)
             del paciente.
           </p>
@@ -429,7 +421,7 @@ export default function VentilacionPage() {
               <label className="mono" style={labelStyle}>
                 Edad (años)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -468,7 +460,7 @@ export default function VentilacionPage() {
                     className="mono"
                     style={{
                       padding: "0.5rem 0.25rem",
-                      fontSize: "0.65rem",
+                      fontSize: "0.82rem",
                       cursor: "pointer",
                       border: "none",
                       background: s === sex ? "var(--accent)" : "var(--bg-1)",
@@ -490,7 +482,7 @@ export default function VentilacionPage() {
                   — IBW adulto
                 </span>
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -512,7 +504,7 @@ export default function VentilacionPage() {
                   — LMA / Vt pediátrico
                 </span>
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -545,9 +537,8 @@ export default function VentilacionPage() {
                 ? "rgba(6,182,212,0.08)"
                 : "var(--accent-glow)",
               color: outputs.isPed ? "var(--cyan)" : "var(--accent)",
-              fontSize: "0.7rem",
+              fontSize: "0.82rem",
               fontWeight: 600,
-              letterSpacing: "0.05em",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -555,7 +546,7 @@ export default function VentilacionPage() {
             }}
           >
             <span>
-              {outputs.isPed ? "MODO PEDIÁTRICO" : "MODO ADULTO"}
+              {outputs.isPed ? "Modo pediátrico" : "Modo adulto"}
               <span
                 style={{
                   color: "var(--text-3)",
@@ -578,7 +569,7 @@ export default function VentilacionPage() {
           {/* ---------- VENTILACIÓN ---------- */}
           <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> PARÁMETROS VENTILATORIOS
+              <span className="dot" /> Parámetros ventilatorios
             </div>
             <div
               className="panel-body"
@@ -603,14 +594,14 @@ export default function VentilacionPage() {
                   >
                     <span
                       className="mono"
-                      style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+                      style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
                     >
                       Vt protector
                     </span>
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.55rem",
+                        fontSize: "0.78rem",
                         padding: "0.1rem 0.4rem",
                         background: "var(--accent-glow)",
                         color: "var(--accent)",
@@ -627,7 +618,7 @@ export default function VentilacionPage() {
                       style={{
                         color: "var(--accent)",
                         fontWeight: 700,
-                        fontSize: "0.95rem",
+                        fontSize: "1rem",
                         whiteSpace: "nowrap",
                       }}
                     >
@@ -637,7 +628,7 @@ export default function VentilacionPage() {
                       className="mono"
                       style={{
                         color: "var(--text-2)",
-                        fontSize: "0.75rem",
+                        fontSize: "0.9rem",
                         whiteSpace: "nowrap",
                       }}
                     >
@@ -648,7 +639,7 @@ export default function VentilacionPage() {
                     className="mono"
                     style={{
                       color: "var(--text-3)",
-                      fontSize: "0.55rem",
+                      fontSize: "0.78rem",
                       marginTop: "-0.35rem",
                     }}
                   >
@@ -674,7 +665,7 @@ export default function VentilacionPage() {
                         className="mono"
                         style={{
                           color: "var(--text-3)",
-                          fontSize: "0.55rem",
+                          fontSize: "0.78rem",
                           marginTop: "-0.35rem",
                         }}
                       >
@@ -687,11 +678,11 @@ export default function VentilacionPage() {
               ) : (
                 <div
                   className="mono"
-                  style={{ color: "var(--text-3)", fontSize: "0.65rem" }}
+                  style={{ color: "var(--text-3)", fontSize: "0.82rem" }}
                 >
                   {outputs.isPed
                     ? "Ingresa peso (o edad ≥ 1 a) para Vt/VM pediátrico."
-                    : "Ingresa talla > 152 cm para IBW/Devine, o peso real."}
+                    : "Ingresa la talla (≥ 122 cm) para el peso ideal, o el peso real."}
                 </div>
               )}
             </div>
@@ -700,7 +691,7 @@ export default function VentilacionPage() {
           {/* ---------- VÍA AÉREA ---------- */}
           <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> VÍA AÉREA
+              <span className="dot" /> Vía aérea
             </div>
             <div
               className="panel-body"
@@ -740,7 +731,7 @@ export default function VentilacionPage() {
               {outputs.isPed && !outputs.tubePed && (
                 <div
                   className="mono"
-                  style={{ color: "var(--amber)", fontSize: "0.62rem" }}
+                  style={{ color: "var(--amber)", fontSize: "0.78rem" }}
                 >
                   &lt; 2 años: usar tabla por edad/peso (neonato 2.5–3.0; 6 m
                   3.5; 1 a 4.0 sin balón). Fórmula de Cole no aplica.
@@ -784,7 +775,7 @@ export default function VentilacionPage() {
                     className="mono"
                     style={{
                       color: "var(--text-3)",
-                      fontSize: "0.55rem",
+                      fontSize: "0.78rem",
                       marginTop: "-0.35rem",
                     }}
                   >
@@ -795,7 +786,7 @@ export default function VentilacionPage() {
               ) : (
                 <div
                   className="mono"
-                  style={{ color: "var(--text-3)", fontSize: "0.62rem" }}
+                  style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
                 >
                   LMA: ingresa peso para seleccionar tamaño.
                 </div>
@@ -813,7 +804,7 @@ export default function VentilacionPage() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -821,8 +812,8 @@ export default function VentilacionPage() {
         >
           Ingresa la edad para calcular (talla y peso afinan el resto).
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// ingresa la edad para ajustar los parámetros por rango etario"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Ingresa la edad para ajustar los parámetros por rango etario"}
           </span>
         </div>
       )}
@@ -834,19 +825,19 @@ export default function VentilacionPage() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
       {/* ==================== REFERENCIA ==================== */}
       <div className="panel" style={{ marginBottom: "1.5rem" }}>
         <div className="panel-header">
-          <span className="dot" /> REFERENCIA RÁPIDA
+          <span className="dot" /> Referencia rápida
         </div>
         <div className="panel-body">
           <h2
             style={{
-              fontSize: "0.95rem",
+              fontSize: "1rem",
               fontWeight: 700,
               color: "var(--text-0)",
               margin: "0.25rem 0 0.75rem",
@@ -866,7 +857,7 @@ export default function VentilacionPage() {
 
           <h2
             style={{
-              fontSize: "0.95rem",
+              fontSize: "1rem",
               fontWeight: 700,
               color: "var(--text-0)",
               margin: "1.5rem 0 0.75rem",
@@ -881,7 +872,7 @@ export default function VentilacionPage() {
 
           <h2
             style={{
-              fontSize: "0.95rem",
+              fontSize: "1rem",
               fontWeight: 700,
               color: "var(--text-0)",
               margin: "1.5rem 0 0.75rem",
@@ -895,7 +886,7 @@ export default function VentilacionPage() {
               margin: "0 0 0.5rem",
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.68rem",
+              fontSize: "0.82rem",
               lineHeight: 1.9,
             }}
           >
@@ -931,13 +922,13 @@ export default function VentilacionPage() {
                 alignItems: "flex-start",
               }}
             >
-              <span style={{ color: "var(--amber)", fontSize: "0.9rem" }}>
+              <span style={{ color: "var(--amber)", fontSize: "0.95rem" }}>
                 ⚠
               </span>
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.72rem",
+                  fontSize: "0.82rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -958,7 +949,7 @@ export default function VentilacionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1rem",
         }}
@@ -976,32 +967,23 @@ export default function VentilacionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// parámetros de literatura aceptada — no sustituyen monitorización ni juicio clínico"}
+        {"Parámetros de literatura aceptada — no sustituyen monitorización ni juicio clínico"}
         <br />
-        {"// el paciente respira por su fisiología, no por tu fórmula"}
+        {"El paciente respira por su fisiología, no por tu fórmula"}
         <br />
-        {"// la responsabilidad clínica final es del profesional"}
+        La responsabilidad clínica final es del profesional
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );
@@ -1023,7 +1005,7 @@ function ResultRow({
     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
       <span
         className="mono"
-        style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+        style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
       >
         {title}
       </span>
@@ -1031,7 +1013,7 @@ function ResultRow({
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             padding: "0.1rem 0.4rem",
             background: "var(--bg-3)",
             color: "var(--text-2)",
@@ -1049,7 +1031,7 @@ function ResultRow({
         style={{
           color: "var(--accent)",
           fontWeight: 600,
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           whiteSpace: "nowrap",
           textAlign: "right",
         }}
@@ -1090,9 +1072,7 @@ function RefTable({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                 }}
               >
@@ -1110,7 +1090,7 @@ function RefTable({
                   className="mono"
                   style={{
                     padding: "0.45rem 0.7rem",
-                    fontSize: "0.72rem",
+                    fontSize: "0.82rem",
                     color: ci === 0 ? "var(--text-0)" : "var(--text-1)",
                     fontWeight: ci === 0 ? 600 : 400,
                   }}

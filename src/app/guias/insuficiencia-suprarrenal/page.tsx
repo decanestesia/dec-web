@@ -26,7 +26,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title:
-    "Insuficiencia suprarrenal y esteroides de estrés — Guía clínica · DEC",
+    "Insuficiencia suprarrenal y esteroides de estrés — Guía clínica",
   description:
     "Referencia perioperatoria de insuficiencia suprarrenal: manejo de la crisis addisoniana (hidrocortisona 100 mg IV bolo + 200 mg/24h), dosis de esteroides de estrés por magnitud quirúrgica, identificación de pacientes en riesgo por corticoides crónicos y equivalencias de glucocorticoides. Guías AAGBI 2020, Endocrine Society.",
   openGraph: {
@@ -68,11 +68,11 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6 }}>
           {c.icon}
         </span>
         <div
-          style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}
+          style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}
         >
           {children}
         </div>
@@ -108,9 +108,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -129,7 +127,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -171,7 +169,7 @@ function Section({
           marginBottom: "0.5rem",
         }}
       >
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>
@@ -188,7 +186,7 @@ function P({ children }: { children: React.ReactNode }) {
     <p
       style={{
         color: "var(--text-1)",
-        fontSize: "0.9rem",
+        fontSize: "0.95rem",
         lineHeight: 1.75,
         margin: "0 0 1rem",
       }}
@@ -204,7 +202,7 @@ function Src({ children }: { children: React.ReactNode }) {
       className="mono"
       style={{
         color: "var(--text-3)",
-        fontSize: "0.6rem",
+        fontSize: "0.78rem",
         lineHeight: 1.65,
         margin: "-0.6rem 0 1.25rem",
         opacity: 0.85,
@@ -229,19 +227,12 @@ export default function InsuficienciaSuprarrenalPage() {
         margin: "0 auto",
       }}
     >
-      <Link
-        href="/guias"
-        className="mono"
-        style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}
-      >
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat insuficiencia-suprarrenal.md
-        </div>
         <h1
           style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}
         >
@@ -249,16 +240,12 @@ export default function InsuficienciaSuprarrenalPage() {
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           crisis addisoniana · dosis de estrés perioperatorias · pacientes en riesgo · equivalencias
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// la suprarrenal exhausta no avisa: colapsa a mitad del caso y sin diagnóstico"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">AAGBI 2020</span>
           <span className="tag tag-muted">Endocrine Society 2016</span>
         </div>
@@ -498,7 +485,7 @@ export default function InsuficienciaSuprarrenalPage() {
           className="mono"
           style={{
             color: "var(--text-2)",
-            fontSize: "0.66rem",
+            fontSize: "0.82rem",
             lineHeight: 1.85,
             paddingLeft: "1.4rem",
             margin: 0,
@@ -540,23 +527,19 @@ export default function InsuficienciaSuprarrenalPage() {
       >
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y umbrales de literatura aceptada (AAGBI 2020 · ESE/Endocrine Society 2024 · Endocrine Society 2016 · Stoelting)"}
+          {"Dosis y umbrales de literatura aceptada (AAGBI 2020 · ESE/Endocrine Society 2024 · Endocrine Society 2016 · Stoelting)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// ante shock refractario en paciente corticoideo: 100 mg de hidrocortisona antes que otro litro de fluido"}
+          {"Ante shock refractario en paciente corticoideo: 100 mg de hidrocortisona antes que otro litro de fluido"}
           <br />
-          {"// si dudas entre cubrir o no cubrir, el esteroide se perdona; la crisis omitida no"}
+          Si dudas entre cubrir o no cubrir, el esteroide se perdona; la crisis omitida no
         </p>
-        <Link
-          href="/guias"
-          className="btn btn-outline btn-sm"
-          style={{ marginTop: "1rem", textDecoration: "none" }}
-        >
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

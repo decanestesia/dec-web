@@ -21,7 +21,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Paciente con marcapasos / DAI perioperatorio — Guía clínica · DEC",
+  title: "Paciente con marcapasos / DAI perioperatorio — Guía clínica",
   description:
     "Referencia perioperatoria de dispositivos electrónicos cardiacos implantables (DECI): interrogación previa, identificación de dependencia de marcapasos, marcapasos vs DAI, interferencia electromagnética del electrobisturí (bipolar, ráfagas cortas, placa lejos), uso del imán (suspende choques del DAI mientras esté puesto, NO cambia el modo de estimulación; en marcapasos dependiente induce modo asíncrono VOO/DOO), reprogramación, monitor/desfibrilador externo y reinterrogación postoperatoria. Consenso HRS/ASA.",
   openGraph: {
@@ -56,8 +56,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -84,9 +84,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -105,7 +103,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -140,7 +138,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -152,7 +150,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -162,7 +160,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -175,31 +173,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function MarcapasosDaiPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat paciente-marcapasos-dai.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Paciente con marcapasos / DAI perioperatorio
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           interrogación previa · dependencia · MP vs DAI · electrobisturí · imán · reprogramación · reinterrogación
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el electrobisturí no distingue entre tejido y firmware: tú sí tienes que hacerlo"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">HRS/ASA 2011</span>
           <span className="tag tag-muted">ASA 2020</span>
           <span className="tag tag-muted">Miller</span>
@@ -490,7 +480,7 @@ export default function MarcapasosDaiPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Crossley GH, Poole JE, Rozner MA, et al. The Heart Rhythm Society (HRS)/American Society of Anesthesiologists (ASA) Expert Consensus Statement on the Perioperative Management of Patients with Implantable Defibrillators, Pacemakers and Arrhythmia Monitors. Heart Rhythm 2011;8(7):1114-1154.</li>
           <li>American Society of Anesthesiologists Task Force. Practice Advisory for the Perioperative Management of Patients with Cardiac Implantable Electronic Devices: Pacemakers and Implantable Cardioverter-Defibrillators 2020. Anesthesiology 2020;132(2):225-252.</li>
@@ -502,19 +492,19 @@ export default function MarcapasosDaiPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// conducta de literatura aceptada (HRS/ASA 2011 · ASA Practice Advisory 2020 · Miller)"}
+          {"Conducta de literatura aceptada (HRS/ASA 2011 · ASA Practice Advisory 2020 · Miller)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, protocolo institucional ni al electrofisiólogo"}
+          {"Referencia educativa — no sustituye juicio clínico, protocolo institucional ni al electrofisiólogo"}
           <br />
-          {"// el imán sobre el DAI suspende choques, NO toca la estimulación: no lo olvides con el bisturí encendido"}
+          {"El imán sobre el DAI suspende choques, NO toca la estimulación: tenlo presente al usar el electrobisturí"}
           <br />
-          {"// nadie sale de quirófano con el DAI apagado: reactivar y reinterrogar cierra el caso"}
+          Nadie sale de quirófano con el DAI apagado: reactivar y reinterrogar cierra el caso
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

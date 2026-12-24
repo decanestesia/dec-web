@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AuthShell } from "../_components/AuthShell";
 
 export const metadata = {
-  title: "Error de autenticación — DEC",
+  title: "Error de autenticación",
 };
 
 export default async function AuthErrorPage({
@@ -31,7 +31,7 @@ export default async function AuthErrorPage({
             errores@decanestesia.com
           </a>
           <br />
-          // los errores también son data
+          Los errores también son data
         </>
       }
     >
@@ -51,7 +51,7 @@ export default async function AuthErrorPage({
             textAlign: "center",
             textDecoration: "none",
             fontWeight: 600,
-            fontSize: "0.82rem",
+            fontSize: "0.9rem",
           }}
         >
           Volver a iniciar sesión
@@ -64,7 +64,7 @@ export default async function AuthErrorPage({
             color: "var(--text-1)",
             textAlign: "center",
             textDecoration: "none",
-            fontSize: "0.78rem",
+            fontSize: "0.9rem",
             border: "1px solid var(--border)",
           }}
         >

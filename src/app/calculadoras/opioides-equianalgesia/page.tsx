@@ -10,7 +10,7 @@ import EquianalgesiaClient from "./EquianalgesiaClient";
 
 export const metadata: Metadata = {
   title:
-    "Equianalgesia de opioides — conversión de dosis — DEC",
+    "Equianalgesia de opioides — conversión de dosis",
   description:
     "Calculadora de conversión equianalgésica de opioides (morfina, hidromorfona, oxicodona, fentanilo, oxímorfona, codeína, tramadol). Ajuste por tolerancia cruzada incompleta y advertencias de metadona. Ratios de literatura aceptada (UpToDate, Faculty of Pain Medicine).",
   openGraph: {

@@ -3,7 +3,7 @@ import TciClient from "./TciClient";
 import { isProUser } from "@/lib/gating.server";
 
 export const metadata: Metadata = {
-  title: "Calculadora TCI / TIVA — infusión controlada por objetivo — DEC",
+  title: "Calculadora TCI / TIVA — infusión controlada por objetivo",
   description:
     "Calculadora TCI/TIVA con modelos farmacocinéticos poblacionales publicados (Schnider, Marsh, Eleveld para propofol; Minto y Eleveld para remifentanilo; Hannivoort dexmedetomidina; Kamp ketamina). Objetivo plasma o sitio-efecto, bolo de carga, velocidad de mantenimiento (mL/h y mg/kg/h) y tiempo estimado a despertar. No sustituye a una bomba TCI certificada ni a la monitorización.",
   openGraph: {

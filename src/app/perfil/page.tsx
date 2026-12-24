@@ -7,11 +7,9 @@
 // Gate: sin sesión → redirect a /auth/login?next=/perfil.
 
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import {
   getUser,
   getProfile,
-  getActiveTier,
   type SubscriptionTier,
 } from "@/lib/auth";
 import { ProfileForm } from "./ProfileForm";
@@ -19,20 +17,12 @@ import { SignOutButton } from "./SignOutButton";
 import { DeleteAccountButton } from "./DeleteAccountButton";
 
 export const metadata = {
-  title: "Mi perfil — DEC",
+  title: "Mi perfil",
   description: "Ajusta tu perfil profesional y las preferencias de tu cuenta DEC.",
 };
 
 // Datos frescos siempre (refleja cambios recién guardados).
 export const dynamic = "force-dynamic";
-
-const TIER_LABELS: Record<SubscriptionTier, string> = {
-  free: "Free",
-  pro_monthly: "Pro Mensual",
-  pro_annual: "Pro Anual",
-  pro_lifetime: "Pro Lifetime",
-  pro_student: "Pro Estudiante",
-};
 
 export default async function PerfilPage() {
   // Gate — sin sesión, a login conservando el destino.
@@ -45,10 +35,7 @@ export default async function PerfilPage() {
   if (!profile) {
     return (
       <div className="wrap" style={{ padding: "3rem 0 4rem", maxWidth: 620 }}>
-        <div className="prompt mono" style={{ marginBottom: "1rem" }}>
-          <b>$</b> dec whoami
-        </div>
-        <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.6 }}>
           Tu sesión está activa pero no encontramos tu perfil. Escribe a{" "}
           <a href="mailto:soporte@decanestesia.com" style={{ color: "var(--accent)" }}>
             soporte@decanestesia.com
@@ -62,17 +49,12 @@ export default async function PerfilPage() {
     );
   }
 
-  const tier = await getActiveTier();
-  const isPro = tier !== "free";
   const canPublish = profile.can_publish === true;
 
   return (
     <div className="wrap" style={{ padding: "3rem 0 4rem", maxWidth: 620 }}>
       {/* Encabezado */}
       <header style={{ marginBottom: "2rem" }}>
-        <div className="prompt mono" style={{ marginBottom: "0.75rem" }}>
-          <b>$</b> dec whoami
-        </div>
         <h1
           style={{
             fontSize: "clamp(1.6rem, 4vw, 2.2rem)",
@@ -87,12 +69,11 @@ export default async function PerfilPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.68rem",
+            fontSize: "0.82rem",
             marginTop: "0.5rem",
-            opacity: 0.7,
           }}
         >
-          {"// tus datos son tuyos — nada de esto es obligatorio salvo el nombre"}
+          Solo el nombre es obligatorio.
         </p>
       </header>
 
@@ -105,30 +86,12 @@ export default async function PerfilPage() {
           marginBottom: "2rem",
         }}
       >
-        <StatusChip
-          label="Plan"
-          value={TIER_LABELS[tier]}
-          accent={isPro}
-        />
+        <StatusChip label="Acceso" value="Completo, gratis por ahora" accent />
         <StatusChip
           label="Blog"
           value={canPublish ? "Puede publicar" : "Solo lectura"}
           accent={canPublish}
         />
-        {!isPro && (
-          <Link
-            href="/pro"
-            className="mono"
-            style={{
-              alignSelf: "center",
-              fontSize: "0.7rem",
-              color: "var(--accent)",
-              textDecoration: "underline",
-            }}
-          >
-            ⚡ Pasar a Pro
-          </Link>
-        )}
       </section>
 
       {/* Formulario editable */}
@@ -155,26 +118,22 @@ export default async function PerfilPage() {
       >
         <h2
           style={{
-            fontSize: "0.72rem",
-            fontFamily: "var(--font-mono, monospace)",
-            textTransform: "lowercase",
-            letterSpacing: "0.05em",
-            color: "var(--red)",
+            fontSize: "1.05rem",
+                        color: "var(--red)",
             marginBottom: "0.4rem",
           }}
         >
-          zona de peligro
+          Eliminar cuenta
         </h2>
         <p
           style={{
-            fontSize: "0.78rem",
+            fontSize: "0.9rem",
             color: "var(--text-2, var(--muted))",
             marginBottom: "0.75rem",
             maxWidth: "42ch",
           }}
         >
-          Elimina permanentemente tu cuenta y tus datos (perfil, suscripciones y
-          códigos). Esta acción no se puede deshacer.
+          Elimina permanentemente tu cuenta y tus datos (perfil y códigos). Esta acción no se puede deshacer.
         </p>
         <DeleteAccountButton />
       </div>
@@ -206,8 +165,7 @@ function StatusChip({
       <span
         className="mono"
         style={{
-          fontSize: "0.56rem",
-          letterSpacing: "0.1em",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
           fontWeight: 600,
         }}
@@ -216,7 +174,7 @@ function StatusChip({
       </span>
       <span
         style={{
-          fontSize: "0.82rem",
+          fontSize: "0.9rem",
           fontWeight: 600,
           color: accent ? "var(--accent)" : "var(--text-1)",
         }}

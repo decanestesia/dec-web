@@ -34,6 +34,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -145,11 +146,9 @@ export default function MacClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   const ready = macAge !== null;
@@ -161,9 +160,6 @@ export default function MacClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./mac.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           MAC — concentración alveolar mínima
         </h1>
@@ -171,24 +167,19 @@ export default function MacClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           ajuste por edad (Nickalls &amp; Mapleson) + coadministración de N₂O
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// la MAC baja con la edad; el paciente añejo se sobredosifica solo"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Agente (segmented) */}
@@ -213,7 +204,7 @@ export default function MacClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.62rem",
+                    fontSize: "0.78rem",
                     cursor: "pointer",
                     border: "none",
                     background:
@@ -230,11 +221,11 @@ export default function MacClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "0.35rem",
               }}
             >
-              {`// MAC40 de referencia (40 años, 37 °C, 1 atm) = ${agent.mac40.toFixed(2)} %`}
+              {`MAC40 de referencia (40 años, 37 °C, 1 atm) = ${agent.mac40.toFixed(2)} %`}
             </div>
           </div>
 
@@ -251,7 +242,7 @@ export default function MacClient() {
               <label className="mono" style={labelStyle}>
                 Edad (años)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -269,7 +260,7 @@ export default function MacClient() {
               <label className="mono" style={labelStyle}>
                 N₂O (%) — opcional
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -286,13 +277,13 @@ export default function MacClient() {
           {/* Nota N₂O */}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}
           >
-            {"// N₂O opcional (0–80 %): aporta fracción de su propia MAC (aditividad)"}
+            {"N₂O opcional (0–80 %): aporta fracción de su propia MAC (aditividad)"}
             {n2oValid && n2oMacAge !== null ? (
               <>
                 <br />
-                {`// N₂O ${n2oPct.toFixed(0)} % ÷ MAC N₂O(edad) ${n2oMacAge.toFixed(0)} % ≈ ${n2oFraction.toFixed(2)} MAC`}
+                {`N₂O ${n2oPct.toFixed(0)} % ÷ MAC N₂O(edad) ${n2oMacAge.toFixed(0)} % ≈ ${n2oFraction.toFixed(2)} MAC`}
               </>
             ) : null}
           </div>
@@ -303,7 +294,7 @@ export default function MacClient() {
       {ready && macAge !== null && macAwake !== null && macBar !== null ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADO
+            <span className="dot" /> Resultado
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* MAC ajustada grande */}
@@ -312,9 +303,7 @@ export default function MacClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -334,7 +323,7 @@ export default function MacClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.3rem",
                 }}
               >
@@ -363,9 +352,7 @@ export default function MacClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.55rem",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
+                    fontSize: "0.78rem",
                     marginBottom: "0.25rem",
                   }}
                 >
@@ -375,7 +362,7 @@ export default function MacClient() {
                   {macAwake.toFixed(2)}
                   <span
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.85rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.95rem" }}
                   >
                     {" "}
                     %
@@ -396,9 +383,7 @@ export default function MacClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.55rem",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
+                    fontSize: "0.78rem",
                     marginBottom: "0.25rem",
                   }}
                 >
@@ -408,7 +393,7 @@ export default function MacClient() {
                   {macBar.toFixed(2)}
                   <span
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.85rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.95rem" }}
                   >
                     {" "}
                     %
@@ -443,7 +428,7 @@ export default function MacClient() {
                       style={{
                         color: "var(--amber)",
                         fontWeight: 700,
-                        fontSize: "0.85rem",
+                        fontSize: "0.95rem",
                       }}
                     >
                       {agent.label} objetivo con N₂O: {volatileTarget.toFixed(2)} %
@@ -451,7 +436,7 @@ export default function MacClient() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.55rem",
+                        fontSize: "0.78rem",
                         padding: "0.1rem 0.4rem",
                         background: "var(--bg-3)",
                         color: "var(--text-2)",
@@ -466,7 +451,7 @@ export default function MacClient() {
                   <p
                     style={{
                       color: "var(--text-1)",
-                      fontSize: "0.76rem",
+                      fontSize: "0.9rem",
                       lineHeight: 1.6,
                       margin: 0,
                     }}
@@ -489,7 +474,7 @@ export default function MacClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -498,8 +483,8 @@ export default function MacClient() {
         >
           Selecciona agente e ingresa edad (0–120 años) para calcular la MAC.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// N₂O (0–80 %) es opcional; fuera de rango no computa"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"N₂O (0–80 %) es opcional; fuera de rango no se calcula"}
           </span>
         </div>
       )}
@@ -511,7 +496,7 @@ export default function MacClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -539,9 +524,7 @@ export default function MacClient() {
                         style={{
                           textAlign: "left",
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.6rem",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.06em",
+                          fontSize: "0.78rem",
                           color: "var(--text-2)",
                         }}
                       >
@@ -564,7 +547,7 @@ export default function MacClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                       }}
@@ -575,7 +558,7 @@ export default function MacClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--accent)",
                         fontWeight: 700,
                         whiteSpace: "nowrap",
@@ -587,7 +570,7 @@ export default function MacClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--cyan)",
                         whiteSpace: "nowrap",
                       }}
@@ -598,7 +581,7 @@ export default function MacClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--purple, #a855f7)",
                         whiteSpace: "nowrap",
                       }}
@@ -612,18 +595,18 @@ export default function MacClient() {
                   <td
                     style={{
                       padding: "0.5rem 0.7rem",
-                      fontSize: "0.76rem",
+                      fontSize: "0.9rem",
                       color: "var(--text-1)",
                       fontWeight: 600,
                     }}
                   >
-                    N₂O <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>(coadyuvante)</span>
+                    N₂O <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>(coadyuvante)</span>
                   </td>
                   <td
                     className="mono"
                     style={{
                       padding: "0.5rem 0.7rem",
-                      fontSize: "0.76rem",
+                      fontSize: "0.9rem",
                       color: "var(--text-2)",
                       whiteSpace: "nowrap",
                     }}
@@ -632,10 +615,10 @@ export default function MacClient() {
                   </td>
                   <td
                     className="mono"
-                    style={{ padding: "0.5rem 0.7rem", fontSize: "0.7rem", color: "var(--text-3)" }}
+                    style={{ padding: "0.5rem 0.7rem", fontSize: "0.82rem", color: "var(--text-3)" }}
                     colSpan={2}
                   >
-                    {"// MAC > 100 % → inalcanzable a 1 atm; se usa por aditividad"}
+                    {"MAC > 100 % → inalcanzable a 1 atm; se usa por aditividad"}
                   </td>
                 </tr>
               </tbody>
@@ -648,18 +631,18 @@ export default function MacClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// MAC-awake y MAC-BAR mostrados aquí a 40 años; ambos escalan con la MAC ajustada por edad"}
+          {"MAC-awake y MAC-BAR mostrados aquí a 40 años; ambos escalan con la MAC ajustada por edad"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -667,7 +650,7 @@ export default function MacClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -703,7 +686,7 @@ export default function MacClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -722,36 +705,13 @@ export default function MacClient() {
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// MAC — estimación poblacional de literatura aceptada, no una dosis fija"}
-        <br />
-        {"// no incorpora opioides, temperatura ni otros moduladores; titula por el paciente"}
-        <br />
-        {"// el vaporizador obedece al número; el paciente obedece a la farmacología"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

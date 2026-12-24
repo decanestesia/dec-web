@@ -8,7 +8,7 @@ import { OAuthButtons } from "../_components/OAuthButtons";
 import { EmailSignupForm } from "../_components/EmailSignupForm";
 
 export const metadata = {
-  title: "Crear cuenta — DEC",
+  title: "Crear cuenta",
   description: "Regístrate en DEC",
 };
 
@@ -25,7 +25,7 @@ export default async function SignupPage({
   return (
     <AuthShell
       title="Crear cuenta"
-      subtitle="Regístrate gratis. Sin tarjeta de crédito. Pasa a Pro cuando quieras."
+      subtitle="Hoy DEC es gratis y no pedimos tarjeta. En el futuro podría ser de pago; si cambia, te avisaremos antes y nunca se te cobrará sin tu aceptación."
       footer={
         <>
           Al registrarte aceptas nuestros{" "}
@@ -38,18 +38,18 @@ export default async function SignupPage({
           </Link>
           .
           <br />
-          {"// los leemos por ti — pero te conviene mirarlos"}
+          {"Los leemos por ti — pero te conviene mirarlos"}
         </>
       }
     >
       <OAuthButtons next={params.next} />
       <Divider />
-      <EmailSignupForm />
+      <EmailSignupForm next={params.next} />
 
       <div
         style={{
           textAlign: "center",
-          fontSize: "0.72rem",
+          fontSize: "0.82rem",
           marginTop: "0.5rem",
         }}
       >
@@ -79,12 +79,11 @@ function Divider() {
       <span
         className="mono"
         style={{
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
-          letterSpacing: "0.1em",
         }}
       >
-        O CON EMAIL
+        o con tu correo
       </span>
       <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
     </div>

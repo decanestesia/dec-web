@@ -116,10 +116,7 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
   return (
     <div className="wrap" style={{ paddingTop: "2rem", paddingBottom: "3rem", maxWidth: 1100, margin: "0 auto" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", flexWrap: "wrap", gap: "0.75rem" }}>
-        <div className="prompt mono" style={{ margin: 0 }}>
-          <b>$</b> {start.id ? "vim" : "nano"} /var/log/blog/{effectiveSlug || "nuevo-post"}.md
-        </div>
-        <Link href="/blog" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
+        <Link href="/blog" className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem", textDecoration: "none" }}>
           ← /blog
         </Link>
       </div>
@@ -152,7 +149,7 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
           </FieldLabel>
 
           <FieldLabel label="Cover image" hint="URL opcional">
-            <input className="ed-input mono" value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="https://…/portada.png" />
+            <input className="ed-input mono" value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="Https://…/portada.png" />
           </FieldLabel>
 
           <FieldLabel label="Cuerpo (markdown)">
@@ -168,16 +165,16 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
 
           <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", cursor: "pointer" }}>
             <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
-            <span className="mono" style={{ fontSize: "0.72rem", color: published ? "var(--accent)" : "var(--text-2)" }}>
+            <span className="mono" style={{ fontSize: "0.82rem", color: published ? "var(--accent)" : "var(--text-2)" }}>
               {published ? "PUBLICADO — visible en /blog" : "BORRADOR — no visible al público"}
             </span>
           </label>
 
           {error && (
-            <p className="mono" style={{ fontSize: "0.72rem", color: "var(--red)", margin: 0 }}>{error}</p>
+            <p className="mono" style={{ fontSize: "0.82rem", color: "var(--red)", margin: 0 }}>{error}</p>
           )}
           {okMsg && (
-            <p className="mono" style={{ fontSize: "0.72rem", color: "var(--accent)", margin: 0 }}>{okMsg}</p>
+            <p className="mono" style={{ fontSize: "0.82rem", color: "var(--accent)", margin: 0 }}>{okMsg}</p>
           )}
 
           <button className="ed-save" onClick={onSave} disabled={isPending}>
@@ -187,7 +184,7 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
 
         {/* ── Columna: vista previa en vivo ──────────────────────── */}
         <div>
-          <div className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.08em", color: "var(--text-3)", marginBottom: "0.5rem", textTransform: "uppercase" }}>
+          <div className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)", marginBottom: "0.5rem" }}>
             vista previa
           </div>
           <div className="ed-preview">
@@ -195,7 +192,7 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
               {title || "Título del artículo"}
             </h1>
             {excerpt && (
-              <p style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.6, marginBottom: "1rem" }}>{excerpt}</p>
+              <p style={{ color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.6, marginBottom: "1rem" }}>{excerpt}</p>
             )}
             {coverImage && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -233,19 +230,19 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
           background: var(--bg-0);
           color: var(--text-0);
           border: 1px solid var(--border);
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-family: inherit;
           transition: border-color 0.15s;
           resize: vertical;
         }
         .ed-input:focus { outline: none; border-color: var(--accent); }
-        .ed-body { min-height: 320px; line-height: 1.6; font-size: 0.78rem; }
+        .ed-body { min-height: 320px; line-height: 1.6; font-size: 0.9rem; }
         .ed-save {
           padding: 0.7rem 0.75rem;
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           letter-spacing: 0.02em;
@@ -262,7 +259,7 @@ export function BlogEditor({ initial }: { initial?: EditorInitial }) {
 function FieldLabel({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-      <span className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.08em", color: "var(--text-3)", fontWeight: 600 }}>
+      <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)", fontWeight: 600 }}>
         {label.toUpperCase()}
         {hint && <span style={{ opacity: 0.6, marginLeft: "0.4rem", textTransform: "none" }}>{hint}</span>}
       </span>

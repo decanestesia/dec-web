@@ -64,7 +64,7 @@ export default function Paywall({ feature }: { feature: ProFeature }) {
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.82rem",
+              fontSize: "0.9rem",
               lineHeight: 1.65,
               margin: "0 0 1.1rem",
             }}
@@ -91,13 +91,13 @@ export default function Paywall({ feature }: { feature: ProFeature }) {
                   gap: "0.55rem",
                   alignItems: "flex-start",
                   color: "var(--text-1)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.55,
                 }}
               >
                 <span
                   className="mono"
-                  style={{ color: "var(--accent)", fontSize: "0.75rem", flexShrink: 0 }}
+                  style={{ color: "var(--accent)", fontSize: "0.9rem", flexShrink: 0 }}
                   aria-hidden
                 >
                   ›
@@ -114,9 +114,8 @@ export default function Paywall({ feature }: { feature: ProFeature }) {
               display: "block",
               width: "100%",
               padding: "0.7rem 1rem",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               fontWeight: 700,
-              letterSpacing: "0.04em",
               textAlign: "center",
               textDecoration: "none",
               border: "none",
@@ -129,7 +128,7 @@ export default function Paywall({ feature }: { feature: ProFeature }) {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
               margin: "0.85rem 0 0",
               textAlign: "center",

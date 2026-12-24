@@ -7,7 +7,9 @@
 // textos clínicos sin verificar contra la app iOS y la literatura.
 // ============================================================
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
+import { InputDecimal } from "@/components/NumInput";
 
 // ── Modelo de hallazgos ─────────────────────────────────────
 // port de RotemTegView.swift:21-68 (struct ViscoFinding + enum Severity)
@@ -723,7 +725,7 @@ const ROTEM_TEG_SOURCES: string[] = [
   "Rangos de referencia ROTEM delta en adultos (CT, CFT, ángulo, A10, MCF-EXTEM y ML; orientativos): Drotarova M, et al. Diagnostics (Basel) 2023;13(20). PMID 37892040 · doi:10.3390/diagnostics13203219 · PMC10606358",
   "Rangos de referencia ROTEM multicéntricos (INTEM MCF 52-72 mm, FIBTEM MCF 9-25 mm): Lang T, et al. Blood Coagul Fibrinolysis 2005;16(4):301-10. PMID 15870552 · doi:10.1097/01.mbc.0000169225.31173.19",
   "Algoritmos de manejo guiados por ROTEM y equivalencia fibrinógeno-crioprecipitado (10 U ≈ 2 g; tabla 2): Görlinger K, et al. Korean J Anesthesiol 2019;72(4):297-322. PMID 31096732 · doi:10.4097/kja.19169 · PMC6676023",
-  "Protamina (1 mg/100 UI de HNF), fibrinógeno, plaquetas y umbrales viscoelásticos en sangrado perioperatorio (guía ESA): Kozek-Langenecker SA, et al. Eur J Anaesthesiol 2017;34(6):332-395. PMID 28459785 · doi:10.1097/eja.0000000000000630",
+  "Protamina (1 mg/100 UI de HNF) y fibrinógeno 25-50 mg/kg en sangrado perioperatorio (guía ESA 2017; existe una actualización ESAIC de 2022): Kozek-Langenecker SA, et al. Eur J Anaesthesiol 2017;34(6):332-395. PMID 28459785 · doi:10.1097/eja.0000000000000630",
   "Fibrinógeno inicial 3-4 g = 15-20 U de crioprecipitado (guía europea de hemorragia en trauma, 6.ª ed.): Rossaint R, et al. Crit Care 2023;27(1):80. PMID 36859355 · doi:10.1186/s13054-023-04327-7 · PMC9977110",
   "Ácido tranexámico 1 g en 10 min + 1 g en 8 h (CRASH-2): CRASH-2 collaborators (Shakur H, et al.). Lancet 2010;376(9734):23-32. PMID 20554319 · doi:10.1016/s0140-6736(10)60835-5",
   "Parámetros de TEG (R, K, α, MA, LY30): Whiting D, et al. Am J Hematol 2014;89(2):228-32. PMID 24123050 · doi:10.1002/ajh.23599",
@@ -782,11 +784,12 @@ export default function RotemTegPage() {
       className="wrap"
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
+      <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
+
       {/* Header */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./rotem-teg.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Interpretación viscoelástica
         </h1>
@@ -794,7 +797,7 @@ export default function RotemTegPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
@@ -830,9 +833,7 @@ export default function RotemTegPage() {
               style={{
                 flex: 1,
                 padding: "0.4rem 0.5rem",
-                fontSize: "0.7rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
+                fontSize: "0.82rem",
                 background: active ? "var(--accent)" : "transparent",
                 color: active ? "#000" : "var(--text-2)",
                 border: "none",
@@ -851,7 +852,7 @@ export default function RotemTegPage() {
         className="mono"
         style={{
           color: "var(--text-2)",
-          fontSize: "0.65rem",
+          fontSize: "0.82rem",
           lineHeight: 1.7,
           marginBottom: "1.25rem",
         }}
@@ -886,12 +887,12 @@ export default function RotemTegPage() {
                     htmlFor={`f-${f.key}`}
                     style={{
                       color: "var(--text-1)",
-                      fontSize: "0.72rem",
+                      fontSize: "0.82rem",
                     }}
                   >
                     {f.label}
                   </label>
-                  <input
+                  <InputDecimal
                     id={`f-${f.key}`}
                     type="text"
                     inputMode="decimal"
@@ -916,7 +917,7 @@ export default function RotemTegPage() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             lineHeight: 1.8,
@@ -924,8 +925,8 @@ export default function RotemTegPage() {
         >
           Ingresa al menos un valor para ver la interpretación.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            // sin datos no hay coágulo que interpretar
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            Sin datos no hay coágulo que interpretar
           </span>
         </div>
       ) : (
@@ -972,12 +973,12 @@ export default function RotemTegPage() {
                 padding: "1.25rem",
                 textAlign: "center",
                 color: "var(--text-3)",
-                fontSize: "0.7rem",
+                fontSize: "0.82rem",
                 border: "1px dashed var(--border)",
                 background: "var(--bg-1)",
               }}
             >
-              // los valores ingresados no cruzan ningún umbral de alerta
+              Los valores ingresados no cruzan ningún umbral de alerta
             </div>
           )}
         </>
@@ -991,7 +992,7 @@ export default function RotemTegPage() {
           className="btn btn-outline btn-sm"
           style={{ marginTop: "0.5rem" }}
         >
-          limpiar campos
+          Limpiar campos
         </button>
       )}
 
@@ -1005,7 +1006,7 @@ export default function RotemTegPage() {
             className="mono"
             style={{
               color: "var(--text-2)",
-              fontSize: "0.62rem",
+              fontSize: "0.78rem",
               lineHeight: 1.75,
               paddingLeft: "1.2rem",
               margin: 0,
@@ -1026,17 +1027,16 @@ export default function RotemTegPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           marginTop: "2rem",
-          opacity: 0.55,
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        // valores de referencia orientativos (ROTEM delta / TEG 6s) · verifica
+        Valores de referencia orientativos (ROTEM delta / TEG 6s) · verifica
         con tu analizador y protocolo local
         <br />
-        // la máquina interpreta números; tú interpretas al paciente
+        La máquina interpreta números; tú interpretas al paciente
       </p>
     </div>
   );
@@ -1061,15 +1061,13 @@ function SectionHeader({
         alignItems: "center",
         gap: "0.4rem",
         color,
-        fontSize: "0.65rem",
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
+        fontSize: "0.82rem",
         marginBottom: "0.6rem",
         paddingBottom: "0.35rem",
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <span aria-hidden style={{ fontSize: "0.75rem" }}>
+      <span aria-hidden style={{ fontSize: "0.9rem" }}>
         {icon}
       </span>
       {label}
@@ -1096,7 +1094,7 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
         >
           <span
             aria-hidden
-            style={{ color, fontSize: "0.85rem", lineHeight: 1.3 }}
+            style={{ color, fontSize: "0.95rem", lineHeight: 1.3 }}
           >
             {SEVERITY_ICON[finding.severity]}
           </span>
@@ -1104,7 +1102,7 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
             <div
               style={{
                 color: "var(--text-0)",
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 fontWeight: 600,
                 lineHeight: 1.3,
               }}
@@ -1115,7 +1113,7 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.62rem",
+                fontSize: "0.78rem",
                 marginTop: "0.1rem",
               }}
             >
@@ -1125,9 +1123,8 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
           <span
             className="mono"
             style={{
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               fontWeight: 700,
-              letterSpacing: "0.06em",
               color,
               border: `1px solid ${color}`,
               padding: "0.1rem 0.4rem",
@@ -1142,7 +1139,7 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
         <p
           style={{
             color: "var(--text-1)",
-            fontSize: "0.72rem",
+            fontSize: "0.82rem",
             lineHeight: 1.6,
           }}
         >
@@ -1161,17 +1158,16 @@ function FindingCard({ finding }: { finding: ViscoFinding }) {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
-                letterSpacing: "0.1em",
+                fontSize: "0.78rem",
                 marginBottom: "0.2rem",
               }}
             >
-              MANEJO
+              Manejo
             </div>
             <p
               style={{
                 color: "var(--accent)",
-                fontSize: "0.72rem",
+                fontSize: "0.82rem",
                 lineHeight: 1.6,
               }}
             >
@@ -1197,13 +1193,13 @@ function FindingRowCompact({ finding }: { finding: ViscoFinding }) {
         gap: "0.5rem",
       }}
     >
-      <span aria-hidden style={{ color, fontSize: "0.8rem" }}>
+      <span aria-hidden style={{ color, fontSize: "0.9rem" }}>
         {SEVERITY_ICON[finding.severity]}
       </span>
       <span
         style={{
           color: "var(--text-1)",
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           fontWeight: 500,
         }}
       >
@@ -1214,7 +1210,7 @@ function FindingRowCompact({ finding }: { finding: ViscoFinding }) {
         style={{
           marginLeft: "auto",
           color: "var(--text-2)",
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
         }}
       >
         {finding.value}

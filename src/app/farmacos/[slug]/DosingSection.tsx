@@ -3,21 +3,21 @@ import type { DosingEntry } from "@/lib/drugs";
 // ─── Constants ───────────────────────────────────────────────────
 
 const POPULATION_LABELS: Record<string, string> = {
-  adult: "ADULTO",
-  pediatric: "PEDIÁTRICO",
-  neonate: "NEONATAL",
-  elderly: "ANCIANO",
-  renal_impairment: "INSUFICIENCIA RENAL",
-  hepatic_impairment: "INSUFICIENCIA HEPÁTICA",
-  obese: "OBESIDAD",
-  critical_care: "UCI / CRÍTICO",
-  pregnancy: "EMBARAZO",
+  adult: "Adulto",
+  pediatric: "Niño",
+  neonatal: "Neonato",
+  elderly: "Adulto mayor",
+  renal_impairment: "Insuficiencia renal",
+  hepatic_impairment: "Insuficiencia hepática",
+  obese: "Obesidad",
+  critical_care: "Cuidados críticos",
+  pregnancy: "Embarazo",
 };
 
 const POPULATION_ORDER: Record<string, number> = {
   adult: 1,
   pediatric: 2,
-  neonate: 3,
+  neonatal: 3,
   elderly: 4,
   obese: 5,
   pregnancy: 6,
@@ -29,7 +29,7 @@ const POPULATION_ORDER: Record<string, number> = {
 const POPULATION_COLORS: Record<string, string> = {
   adult: "var(--accent)",
   pediatric: "var(--cyan)",
-  neonate: "var(--cyan)",
+  neonatal: "var(--cyan)",
   elderly: "var(--amber)",
   renal_impairment: "var(--amber)",
   hepatic_impairment: "var(--amber)",
@@ -42,9 +42,8 @@ const POPULATION_COLORS: Record<string, string> = {
 
 function formatNum(n: number | null): string {
   if (n == null) return "";
-  if (Number.isInteger(n)) return String(n);
-  if (Math.abs(n) < 1) return n.toFixed(2).replace(/\.?0+$/, "");
-  return String(n);
+  // Tal cual: redondear a dos decimales mostraba 0.004 como 0 y 0.125 como 0.12.
+  return n >= 10000 ? n.toLocaleString("en-US") : String(n);
 }
 
 function formatDose(d: DosingEntry): string {
@@ -60,7 +59,9 @@ function formatDose(d: DosingEntry): string {
 
 function formatMaxDaily(d: DosingEntry): string | null {
   if (d.max_daily_dose == null) return null;
-  return `máx ${formatNum(d.max_daily_dose)} ${d.max_daily_unit ?? ""}/día`.trim();
+  const u = d.max_daily_unit ?? "";
+  // Muchas unidades ya traen su periodo (mg/día, mg/semana, µg/kg/min).
+  return `máx. ${formatNum(d.max_daily_dose)} ${u}${/\/(d[ií]a|24 ?h|semana|h|min|dosis)\b/.test(u) || /dosis|d[ií]a/.test(u) ? "" : "/día"}`.trim();
 }
 
 // ─── Main component ──────────────────────────────────────────────
@@ -95,24 +96,21 @@ export function DosingSection({ entries }: { entries: DosingEntry[] }) {
         <h2
           className="mono"
           style={{
-            fontSize: "0.7rem",
-            color: "var(--text-3)",
-            letterSpacing: "0.1em",
-            fontWeight: 600,
+            fontSize: "1.1rem",
+            color: "var(--text-0)",
+            fontWeight: 650,
           }}
         >
-          DOSIS CLÍNICAS — {entries.length} indicaci
-          {entries.length === 1 ? "ón" : "ones"}
+          Dosis
         </h2>
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             color: "var(--text-3)",
-            opacity: 0.6,
           }}
         >
-          // verifica con ficha técnica
+          
         </span>
       </div>
 
@@ -127,18 +125,18 @@ export function DosingSection({ entries }: { entries: DosingEntry[] }) {
           padding: "0.6rem 0.8rem",
           background: "var(--bg-1)",
           borderLeft: "2px solid var(--text-3)",
-          fontSize: "0.65rem",
+          fontSize: "0.82rem",
           color: "var(--text-3)",
           lineHeight: 1.7,
           opacity: 0.8,
         }}
       >
-        // dosis aproximadas de literatura aceptada (Stoelting, Miller&apos;s,
+        Dosis aproximadas de literatura aceptada (Stoelting, Miller&apos;s,
         Lexicomp, fichas técnicas FDA/EMA).
         <br />
-        // titular según respuesta clínica, comorbilidades y monitorización.
+        Titula según respuesta clínica, comorbilidades y monitorización.
         <br />
-        // poblaciones especiales no listadas → consultar ficha técnica.
+        Si una población no aparece, consulta la ficha técnica.
       </div>
     </section>
   );
@@ -153,7 +151,7 @@ function PopulationGroup({
   population: string;
   entries: DosingEntry[];
 }) {
-  const label = POPULATION_LABELS[population] ?? population.toUpperCase();
+  const label = POPULATION_LABELS[population] ?? population;
   const color = POPULATION_COLORS[population] ?? "var(--text-2)";
 
   return (
@@ -161,9 +159,9 @@ function PopulationGroup({
       <div
         className="mono"
         style={{
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           color,
-          letterSpacing: "0.1em",
+          
           fontWeight: 600,
           marginBottom: "0.5rem",
           display: "flex",
@@ -216,7 +214,7 @@ function DosingRow({ entry, color }: { entry: DosingEntry; color: string }) {
         {entry.indication && (
           <strong
             style={{
-              fontSize: "0.85rem",
+              fontSize: "0.95rem",
               color: "var(--text-0)",
               fontWeight: 600,
             }}
@@ -228,9 +226,8 @@ function DosingRow({ entry, color }: { entry: DosingEntry; color: string }) {
         <span
           className="mono"
           style={{
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             color: "var(--text-3)",
-            letterSpacing: "0.04em",
           }}
         >
           {entry.route && `${entry.route}`}
@@ -251,10 +248,9 @@ function DosingRow({ entry, color }: { entry: DosingEntry; color: string }) {
         <span
           className="mono"
           style={{
-            fontSize: "0.95rem",
+            fontSize: "1rem",
             color,
             fontWeight: 700,
-            letterSpacing: "0.02em",
           }}
         >
           {dose}
@@ -264,11 +260,10 @@ function DosingRow({ entry, color }: { entry: DosingEntry; color: string }) {
           <span
             className="mono"
             style={{
-              fontSize: "0.65rem",
+              fontSize: "0.82rem",
               color: "var(--text-3)",
               padding: "0.15rem 0.4rem",
               border: "1px solid var(--border)",
-              letterSpacing: "0.04em",
             }}
           >
             {maxDaily}
@@ -279,7 +274,7 @@ function DosingRow({ entry, color }: { entry: DosingEntry; color: string }) {
       {entry.notes && (
         <p
           style={{
-            fontSize: "0.78rem",
+            fontSize: "0.9rem",
             color: "var(--text-2)",
             lineHeight: 1.65,
             marginTop: "0.3rem",

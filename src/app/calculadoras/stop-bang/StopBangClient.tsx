@@ -210,25 +210,17 @@ export default function StopBangClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./stop-bang.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>STOP-BANG</h1>
         <p
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           cribado de apnea obstructiva del sueño (AOS) — 8 ítems
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el paciente que ronca en preop también desatura en postop"}
-          </span>
         </p>
       </div>
 
@@ -276,7 +268,7 @@ export default function StopBangClient() {
                     }`,
                     background: active ? "var(--accent)" : "transparent",
                     color: active ? "#000" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     lineHeight: 1,
                   }}
@@ -293,7 +285,7 @@ export default function StopBangClient() {
                     width: "1.3rem",
                     textAlign: "center",
                     color: active ? "var(--accent)" : "var(--text-3)",
-                    fontSize: "0.9rem",
+                    fontSize: "0.95rem",
                     fontWeight: 700,
                   }}
                 >
@@ -304,7 +296,7 @@ export default function StopBangClient() {
                   <span
                     style={{
                       color: active ? "var(--text-0)" : "var(--text-1)",
-                      fontSize: "0.85rem",
+                      fontSize: "0.95rem",
                       fontWeight: 600,
                     }}
                   >
@@ -312,9 +304,9 @@ export default function StopBangClient() {
                   </span>
                   <span
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.58rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
                   >
-                    {"// " + it.hint}
+                    {it.hint}
                   </span>
                 </span>
 
@@ -322,7 +314,7 @@ export default function StopBangClient() {
                   className="mono"
                   style={{
                     color: active ? "var(--accent)" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     whiteSpace: "nowrap",
                   }}
@@ -338,7 +330,7 @@ export default function StopBangClient() {
       {/* ==================== RESULTADO ==================== */}
       <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> RESULTADO
+          <span className="dot" /> Resultado
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Score grande */}
@@ -347,9 +339,7 @@ export default function StopBangClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
+                fontSize: "0.78rem",
                 marginBottom: "0.25rem",
               }}
             >
@@ -369,13 +359,13 @@ export default function StopBangClient() {
               className="mono"
               style={{
                 color: positiveScreen ? "var(--amber)" : "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "0.3rem",
               }}
             >
               {positiveScreen
-                ? "// cribado positivo (≥3 = corte sensible para AOS)"
-                : "// cribado negativo (por debajo del corte de ≥3)"}
+                ? "Cribado positivo (≥3 = corte sensible para AOS)"
+                : "Cribado negativo (por debajo del corte de ≥3)"}
             </div>
           </div>
 
@@ -401,7 +391,7 @@ export default function StopBangClient() {
                   style={{
                     color: interpretation.color,
                     fontWeight: 700,
-                    fontSize: "0.85rem",
+                    fontSize: "0.95rem",
                   }}
                 >
                   {interpretation.band}
@@ -409,7 +399,7 @@ export default function StopBangClient() {
                 <span
                   className="mono"
                   style={{
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     padding: "0.1rem 0.4rem",
                     background: "var(--bg-3)",
                     color: "var(--text-2)",
@@ -424,7 +414,7 @@ export default function StopBangClient() {
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -442,9 +432,7 @@ export default function StopBangClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.55rem",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
+                    fontSize: "0.78rem",
                     marginBottom: "0.3rem",
                   }}
                 >
@@ -453,7 +441,7 @@ export default function StopBangClient() {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -473,7 +461,7 @@ export default function StopBangClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          reiniciar ítems
+          Reiniciar ítems
         </button>
       </div>
 
@@ -501,9 +489,7 @@ export default function StopBangClient() {
                         style={{
                           textAlign: "left",
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.6rem",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.06em",
+                          fontSize: "0.78rem",
                           color: "var(--text-2)",
                         }}
                       >
@@ -551,7 +537,7 @@ export default function StopBangClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: row.color,
                           fontWeight: 700,
                           whiteSpace: "nowrap",
@@ -562,7 +548,7 @@ export default function StopBangClient() {
                       <td
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-0)",
                           fontWeight: 600,
                           whiteSpace: "nowrap",
@@ -573,7 +559,7 @@ export default function StopBangClient() {
                       <td
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.74rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-1)",
                         }}
                       >
@@ -592,20 +578,20 @@ export default function StopBangClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// ≥3 = corte sensible de cribado (Chung F, Anesthesiology 2008)"}
+          {"≥3 = corte sensible de cribado (Chung F, Anesthesiology 2008)"}
           <br />
-          {"// a mayor puntuación, mayor probabilidad de AOS moderada-grave"}
+          {"A mayor puntuación, mayor probabilidad de AOS moderada-grave"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -613,7 +599,7 @@ export default function StopBangClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -649,7 +635,7 @@ export default function StopBangClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -675,32 +661,23 @@ export default function StopBangClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// STOP-BANG — cribado de literatura aceptada, no diagnóstico de AOS"}
+        {"STOP-BANG — cribado de literatura aceptada, no diagnóstico de AOS"}
         <br />
-        {"// no sustituye el estudio del sueño ni el juicio clínico"}
+        {"No sustituye el estudio del sueño ni el juicio clínico"}
         <br />
-        {"// el ronquido no avisa antes de la desaturación en recuperación"}
+        El ronquido no avisa antes de la desaturación en recuperación
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Preeclampsia y eclampsia — Guía clínica — DEC",
+  title: "Preeclampsia y eclampsia — Guía clínica",
   description:
     "Referencia perioperatoria de preeclampsia y eclampsia: criterios de severidad, sulfato de magnesio (carga 4-6 g, mantenimiento 1-2 g/h, toxicidad y gluconato de calcio), control de HTA severa (labetalol, hidralazina, nifedipino) y manejo anestésico (neuroaxial vs. general, plaquetas, respuesta a la laringoscopia). ACOG, RCOG.",
   openGraph: {
@@ -59,8 +59,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -87,9 +87,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -108,7 +106,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -143,7 +141,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -155,7 +153,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -165,7 +163,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -178,30 +176,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function PreeclampsiaEclampsiaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat preeclampsia-eclampsia.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Preeclampsia y eclampsia
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           criterios de severidad · sulfato de magnesio · toxicidad · HTA severa · manejo anestésico
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// la única cura definitiva es el parto; todo lo demás es ganar tiempo con seguridad"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">ACOG 2020</span>
           <span className="tag tag-muted">ACOG 767</span>
           <span className="tag tag-muted">RCOG / NICE</span>
@@ -289,17 +280,17 @@ export default function PreeclampsiaEclampsiaPage() {
         </P>
         <div className="panel" style={{ margin: "0 0 1rem", borderLeft: "3px solid var(--accent)" }}>
           <div className="panel-body" style={{ display: "grid", gap: "0.6rem" }}>
-            <div className="mono" style={{ color: "var(--accent)", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <div className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem", fontWeight: 700 }}>
               Esquema estándar IV
             </div>
-            <div className="mono" style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.9 }}>
+            <div className="mono" style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.9 }}>
               <b style={{ color: "var(--accent)" }}>Carga:</b> 4–6 g IV en 20–30 min (ACOG); 4 g IV en 5–15 min (NICE NG133)
               <br />
               <b style={{ color: "var(--accent)" }}>Mantenimiento:</b> 1–2 g/h IV en infusión continua (ACOG); 1 g/h (NICE NG133 / Magpie)
               <br />
               <b style={{ color: "var(--accent)" }}>Convulsión recurrente:</b> bolo de 2–4 g IV
               <br />
-              <span style={{ color: "var(--text-2)", fontSize: "0.72rem" }}>
+              <span style={{ color: "var(--text-2)", fontSize: "0.82rem" }}>
                 Duración habitual: mantener durante el parto y 24 h posparto (ACOG); en eclampsia, 24 h
                 tras la última convulsión (NICE NG133).
               </span>
@@ -539,9 +530,10 @@ export default function PreeclampsiaEclampsiaPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>American College of Obstetricians and Gynecologists. Gestational Hypertension and Preeclampsia. ACOG Practice Bulletin No. 222. Obstet Gynecol 2020;135(6):e237-e260. PMID 32443079 · doi:10.1097/aog.0000000000003891</li>
+          <li>American College of Obstetricians and Gynecologists. Biomarker Prediction of Preeclampsia With Severe Features. Clinical Practice Update. Obstet Gynecol 2024;143(6):e153-e154. PMID 38569186 · doi:10.1097/aog.0000000000005576 (predice progresión; no es un criterio diagnóstico)</li>
           <li>ACOG Committee Opinion No. 767. Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period. Obstet Gynecol 2019;133(2):e174-e180. PMID 30575639 · doi:10.1097/aog.0000000000003075</li>
           <li>National Institute for Health and Care Excellence (RCOG/NICE). Hypertension in pregnancy: diagnosis and management. NICE Guideline NG133, 2019. PMID 31498578</li>
           <li>Magpie Trial Collaborative Group. Do women with pre-eclampsia, and their babies, benefit from magnesium sulphate? Lancet 2002;359(9321):1877-1890. PMID 12057549 · doi:10.1016/s0140-6736(02)08778-0</li>
@@ -554,19 +546,19 @@ export default function PreeclampsiaEclampsiaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y umbrales de literatura aceptada (ACOG PB 222 2020, ACOG CO 767 2019, RCOG/NICE)"}
+          {"Dosis y umbrales de literatura aceptada (ACOG PB 222 2020, ACOG CO 767 2019, RCOG/NICE)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// el magnesio previene la convulsión; no baja la presión — son dos ejes distintos"}
+          {"El magnesio previene la convulsión; no baja la presión — son dos ejes distintos"}
           <br />
-          {"// gluconato de calcio siempre preparado a pie de cama mientras corra magnesio"}
+          Gluconato de calcio siempre preparado a pie de cama mientras corra magnesio
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

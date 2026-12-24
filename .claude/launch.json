@@ -4,7 +4,22 @@
     {
       "name": "dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "dev-sin-muro",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DEC_SIN_MURO=1",
+        "DEC_SNAPSHOT=1",
+        "npm",
+        "run",
+        "dev"
+      ],
       "port": 3000
     }
   ]

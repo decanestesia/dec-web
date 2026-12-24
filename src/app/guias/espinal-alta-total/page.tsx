@@ -19,7 +19,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Bloqueo espinal alto / total — reconocimiento y manejo · DEC",
+  title: "Bloqueo espinal alto / total — reconocimiento y manejo",
   description:
     "Referencia perioperatoria del bloqueo espinal alto y total: reconocimiento (hipotensión, bradicardia, disnea, debilidad de MMSS, disfagia, apnea, pérdida de conciencia), manejo ABC con soporte de vía aérea e intubación si apnea, O2 100%, fluidos y vasopresores (efedrina, fenilefrina, adrenalina 10–100 mcg si severo), atropina 0.5–1 mg para bradicardia, posición, sedación/amnesia si intubado consciente y soporte hasta la regresión del bloqueo. Prevención (dosis, posición, barbotage). Miller's Anesthesia.",
   openGraph: {
@@ -54,8 +54,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -82,9 +82,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -103,7 +101,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -138,7 +136,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -150,7 +148,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -160,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -173,31 +171,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function EspinalAltaTotalPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat espinal-alta-total.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Bloqueo espinal alto / total
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           reconocimiento · ABC · vía aérea/apnea · vasopresores · atropina · posición · soporte hasta regresión
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el anestésico sube; tú también, a asegurar la vía aérea antes de que deje de respirar"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">Miller 9.ª ed.</span>
           <span className="tag tag-muted">Neuroaxial</span>
           <span className="tag tag-muted">Morgan &amp; Mikhail</span>
@@ -478,7 +468,7 @@ export default function EspinalAltaTotalPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Gropper MA, Cohen NH, Eriksson LI, et al. Miller&apos;s Anesthesia, 9.ª ed. Philadelphia: Elsevier; 2020 — Spinal, Epidural, and Caudal Anesthesia (complicaciones: bloqueo espinal alto/total, colapso cardiovascular, apnea).</li>
           <li>Butterworth JF, Mackey DC, Wasnick JD. Morgan &amp; Mikhail&apos;s Clinical Anesthesiology, 6.ª ed. New York: McGraw-Hill; 2018 — Spinal, Epidural, &amp; Caudal Blocks.</li>
@@ -489,21 +479,10 @@ export default function EspinalAltaTotalPage() {
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y manejo de literatura aceptada (Miller's Anesthesia 9.ª ed · Morgan & Mikhail 6.ª ed)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// no hay antídoto: es soporte de vía aérea y hemodinámica hasta que el bloqueo regrese"}
-          <br />
-          {"// si duda entre esperar o intubar ante disnea que asciende: ya tiene la respuesta"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

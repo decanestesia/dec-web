@@ -119,9 +119,8 @@ export function AdminDashboard({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.68rem",
+            fontSize: "0.82rem",
             marginTop: "0.5rem",
-            opacity: 0.75,
           }}
         >
           {`// ${users.length} usuarios · ${proCount} pro · con gran poder viene mucho SQL`}
@@ -163,7 +162,7 @@ export function AdminDashboard({
         </div>
 
         {tableError && (
-          <p className="mono" style={{ color: "var(--red)", fontSize: "0.75rem" }}>
+          <p className="mono" style={{ color: "var(--red)", fontSize: "0.9rem" }}>
             ✗ {tableError}
           </p>
         )}
@@ -209,7 +208,7 @@ export function AdminDashboard({
                           style={{
                             color: isProRow ? "var(--accent)" : "var(--text-3)",
                             fontWeight: 600,
-                            fontSize: "0.7rem",
+                            fontSize: "0.82rem",
                           }}
                         >
                           {tierLabel(u.active_tier)}
@@ -246,7 +245,7 @@ export function AdminDashboard({
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-2);
-          font-size: 0.62rem;
+          font-size: 0.78rem;
           padding: 0.3rem 0.55rem;
           cursor: pointer;
           transition: border-color 0.15s, color 0.15s;
@@ -266,14 +265,14 @@ export function AdminDashboard({
         .admin-table {
           width: 100%;
           border-collapse: collapse;
-          font-size: 0.78rem;
+          font-size: 0.9rem;
           min-width: 780px;
         }
         .admin-table thead th {
           text-align: left;
           padding: 0.55rem 0.7rem;
           font-family: "JetBrains Mono", monospace;
-          font-size: 0.58rem;
+          font-size: 0.78rem;
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: var(--text-3);
@@ -292,20 +291,20 @@ export function AdminDashboard({
           background: var(--bg-1);
         }
         :global(.admin-email) {
-          font-size: 0.72rem;
+          font-size: 0.82rem;
           color: var(--text-0);
           word-break: break-all;
         }
         :global(.admin-dim) {
           color: var(--text-3);
-          font-size: 0.72rem;
+          font-size: 0.82rem;
         }
         :global(.admin-badge) {
           display: inline-block;
           margin-left: 0.4rem;
           padding: 0.05rem 0.3rem;
           font-family: "JetBrains Mono", monospace;
-          font-size: 0.52rem;
+          font-size: 0.78rem;
           letter-spacing: 0.06em;
           text-transform: uppercase;
           color: var(--accent);
@@ -317,7 +316,7 @@ export function AdminDashboard({
           text-align: center;
           color: var(--text-3);
           padding: 1.5rem 0.7rem;
-          font-size: 0.72rem;
+          font-size: 0.82rem;
         }
       `}</style>
     </div>
@@ -346,7 +345,7 @@ function SectionTitle({
       <span
         className="mono"
         style={{
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           letterSpacing: "0.12em",
           textTransform: "uppercase",
           color: "var(--text-2)",
@@ -375,7 +374,7 @@ function ActionCard({
       <div
         className="mono"
         style={{
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           letterSpacing: "0.1em",
           textTransform: "uppercase",
           color: "var(--text-2)",
@@ -388,7 +387,7 @@ function ActionCard({
       <p
         className="mono"
         style={{
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
           opacity: 0.8,
           margin: "0 0 0.85rem",
@@ -409,7 +408,7 @@ function FeedbackLine({ feedback }: { feedback: Feedback }) {
       className="mono"
       role="status"
       style={{
-        fontSize: "0.68rem",
+        fontSize: "0.82rem",
         margin: "0.6rem 0 0",
         lineHeight: 1.5,
         wordBreak: "break-word",
@@ -617,7 +616,7 @@ function CompCodeCard() {
       <p
         className="mono"
         style={{
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
           opacity: 0.85,
           margin: "0.7rem 0 0",
@@ -645,7 +644,7 @@ function CompCodeCard() {
           background: var(--bg-0);
           border: 1px solid var(--accent-border);
           color: var(--accent);
-          font-size: 0.85rem;
+          font-size: 0.95rem;
           font-weight: 600;
           letter-spacing: 0.04em;
           word-break: break-all;
@@ -657,7 +656,7 @@ function CompCodeCard() {
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-2);
-          font-size: 0.66rem;
+          font-size: 0.82rem;
           cursor: pointer;
           white-space: nowrap;
           transition: border-color 0.15s, color 0.15s;
@@ -710,7 +709,7 @@ function RevokeInlineButton({
           background: transparent;
           border: 1px solid var(--border);
           color: var(--text-3);
-          font-size: 0.62rem;
+          font-size: 0.78rem;
           padding: 0.25rem 0.5rem;
           cursor: pointer;
           white-space: nowrap;
@@ -742,7 +741,7 @@ const adminFormCss = `
     background: var(--accent);
     color: var(--bg-0);
     border: none;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 700;
     font-family: "JetBrains Mono", monospace;
     letter-spacing: 0.04em;

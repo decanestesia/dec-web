@@ -300,6 +300,10 @@ function loadDetailFromSnapshot(drugId: string): DrugDetail {
 }
 
 export async function fetchDrugDetail(drugId: string): Promise<DrugDetail> {
+  // La vista previa enseña el snapshot de la rama (datos corregidos aún sin
+  // aplicar en la base). Producción sigue leyendo Supabase.
+  if (process.env.VERCEL_ENV === "preview" || process.env.DEC_SNAPSHOT === "1")
+    return loadDetailFromSnapshot(drugId);
   try {
   const [pharm, ae, warn, preg, brands, molecular, interactions, dosing, presentations, administration] = await Promise.all([
     sb<PharmacologyEntry[]>(

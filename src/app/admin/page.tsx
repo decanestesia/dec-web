@@ -14,7 +14,7 @@ import { listUsers } from "./admin-actions";
 import { AdminDashboard } from "./AdminDashboard";
 
 export const metadata = {
-  title: "Admin — DEC",
+  title: "Admin",
   robots: { index: false, follow: false },
 };
 
@@ -42,7 +42,7 @@ export default async function AdminPage() {
         >
           No autorizado
         </h1>
-        <p style={{ color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <p style={{ color: "var(--text-2)", fontSize: "0.95rem", lineHeight: 1.6 }}>
           Esta zona es solo para administración. Si crees que es un error,
           escribe a{" "}
           <a href="mailto:soporte@decanestesia.com" style={{ color: "var(--accent)" }}>
@@ -53,10 +53,9 @@ export default async function AdminPage() {
         <p
           className="mono"
           style={{
-            fontSize: "0.66rem",
+            fontSize: "0.82rem",
             color: "var(--text-3)",
             marginTop: "1.5rem",
-            opacity: 0.7,
           }}
         >
           {"// 403 — permiso denegado. nada que ver por aquí."}
@@ -65,7 +64,7 @@ export default async function AdminPage() {
           <Link
             href="/"
             className="mono"
-            style={{ fontSize: "0.75rem", color: "var(--accent)" }}
+            style={{ fontSize: "0.9rem", color: "var(--accent)" }}
           >
             ← volver al inicio
           </Link>

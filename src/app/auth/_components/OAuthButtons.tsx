@@ -69,7 +69,7 @@ export function OAuthButtons({ next }: { next?: string }) {
         <p
           className="mono"
           style={{
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             color: "var(--red)",
             margin: "0.25rem 0 0",
           }}
@@ -87,8 +87,8 @@ export function OAuthButtons({ next }: { next?: string }) {
           padding: 0.65rem 0.75rem;
           background: var(--bg-0);
           color: var(--text-0);
-          border: 1px solid var(--border);
-          font-size: 0.82rem;
+          border: 1px solid var(--border-hi);
+          font-size: 1rem;
           font-weight: 500;
           font-family: inherit;
           transition: all 0.15s;

@@ -39,6 +39,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -287,11 +288,9 @@ export default function QtcClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   // Métodos a mostrar (Bazett principal)
@@ -311,32 +310,24 @@ export default function QtcClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./qtc.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>QTc y riesgo de torsades</h1>
         <p
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           corrección del QT (Bazett · Fridericia · Framingham) y estratificación de torsades
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el QT largo no avisa: solo se presenta con la fibrilación ventricular"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Sexo (segmented) */}
@@ -361,7 +352,7 @@ export default function QtcClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: s === sex ? "var(--accent)" : "var(--bg-1)",
@@ -388,7 +379,7 @@ export default function QtcClient() {
               <label className="mono" style={labelStyle}>
                 QT medido (ms)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -405,7 +396,7 @@ export default function QtcClient() {
               <label className="mono" style={labelStyle}>
                 {RATE_MODE_LABEL[rateMode]}
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -440,7 +431,7 @@ export default function QtcClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: m === rateMode ? "var(--accent)" : "var(--bg-1)",
@@ -454,13 +445,13 @@ export default function QtcClient() {
             </div>
             <div
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6, marginTop: "0.35rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "0.35rem" }}
             >
-              {"// RR (s) = 60 / FC"}
+              {"RR (s) = 60 / FC"}
               {derivedRate !== null ? (
                 <>
                   <br />
-                  {`// RR = ${derivedRate.rr.toFixed(3)} s  ·  FC = ${derivedRate.hr.toFixed(0)} lpm`}
+                  {`RR = ${derivedRate.rr.toFixed(3)} s  ·  FC = ${derivedRate.hr.toFixed(0)} lpm`}
                 </>
               ) : null}
             </div>
@@ -471,7 +462,7 @@ export default function QtcClient() {
             <label className="mono" style={labelStyle}>
               QTc basal (ms) — opcional, para ΔQTc
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -483,13 +474,13 @@ export default function QtcClient() {
             />
             <div
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6, marginTop: "0.35rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "0.35rem" }}
             >
-              {"// ΔQTc = QTc(Bazett) − QTc basal; ΔQTc > 60 ms marca alto riesgo"}
+              {"ΔQTc = QTc(Bazett) − QTc basal; ΔQTc > 60 ms marca alto riesgo"}
               {deltaQtc !== null ? (
                 <>
                   <br />
-                  {`// ΔQTc = ${deltaQtc > 0 ? "+" : ""}${deltaQtc.toFixed(0)} ms`}
+                  {`ΔQTc = ${deltaQtc > 0 ? "+" : ""}${deltaQtc.toFixed(0)} ms`}
                 </>
               ) : null}
             </div>
@@ -501,7 +492,7 @@ export default function QtcClient() {
       {results !== null && bazettCategory !== null && tdp !== null ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADO
+            <span className="dot" /> Resultado
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* QTc por método */}
@@ -524,7 +515,7 @@ export default function QtcClient() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.68rem",
+                        fontSize: "0.82rem",
                         color: row.primary ? "var(--text-0)" : "var(--text-2)",
                         fontWeight: row.primary ? 700 : 500,
                       }}
@@ -535,7 +526,7 @@ export default function QtcClient() {
                           className="mono"
                           style={{
                             marginLeft: "0.4rem",
-                            fontSize: "0.5rem",
+                            fontSize: "0.78rem",
                             padding: "0.05rem 0.3rem",
                             border: "1px solid var(--border-hi)",
                             color: "var(--text-3)",
@@ -549,7 +540,7 @@ export default function QtcClient() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.95rem",
+                        fontSize: "1rem",
                         fontWeight: 700,
                         color: cat ? cat.color : "var(--text-0)",
                         whiteSpace: "nowrap",
@@ -571,12 +562,12 @@ export default function QtcClient() {
                 flexWrap: "wrap",
               }}
             >
-              <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>
+              <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
                 categoría ({SEX_LABEL[sex].toLowerCase()}, Bazett):
               </span>
               <span
                 className="mono"
-                style={{ color: bazettCategory.color, fontWeight: 700, fontSize: "0.8rem" }}
+                style={{ color: bazettCategory.color, fontWeight: 700, fontSize: "0.9rem" }}
               >
                 {bazettCategory.label}
               </span>
@@ -593,14 +584,14 @@ export default function QtcClient() {
               <div className="panel-body" style={{ display: "grid", gap: "0.3rem" }}>
                 <span
                   className="mono"
-                  style={{ color: tdp.color, fontWeight: 700, fontSize: "0.85rem" }}
+                  style={{ color: tdp.color, fontWeight: 700, fontSize: "0.95rem" }}
                 >
                   {tdp.headline}
                 </span>
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.78rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -619,7 +610,7 @@ export default function QtcClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -628,8 +619,8 @@ export default function QtcClient() {
         >
           Ingresa QT medido (200–800 ms) y {rateMode === "hr" ? "FC (20–240 lpm)" : "RR (0.25–3 s)"} para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// datos fuera de rango fisiológico no computan"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>
       )}
@@ -637,7 +628,7 @@ export default function QtcClient() {
       {/* Limpiar */}
       <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.5rem" }}>
         <button type="button" onClick={clearAll} className="btn btn-outline btn-sm">
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -658,9 +649,7 @@ export default function QtcClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -681,7 +670,7 @@ export default function QtcClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.74rem",
+                        fontSize: "0.9rem",
                         color: row.color,
                         fontWeight: 700,
                       }}
@@ -690,13 +679,13 @@ export default function QtcClient() {
                     </td>
                     <td
                       className="mono"
-                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.74rem", color: "var(--text-1)", whiteSpace: "nowrap" }}
+                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.9rem", color: "var(--text-1)", whiteSpace: "nowrap" }}
                     >
                       {row.male}
                     </td>
                     <td
                       className="mono"
-                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.74rem", color: "var(--text-1)", whiteSpace: "nowrap" }}
+                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.9rem", color: "var(--text-1)", whiteSpace: "nowrap" }}
                     >
                       {row.female}
                     </td>
@@ -712,20 +701,20 @@ export default function QtcClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// además del valor absoluto: ΔQTc > 60 ms respecto al basal = alto riesgo (Drew 2010)"}
+          {"Además del valor absoluto: ΔQTc > 60 ms respecto al basal = alto riesgo (Drew 2010)"}
           <br />
-          {"// Bazett sobrecorrige a FC altas e infracorrige a FC bajas; usa Fridericia si la FC es extrema"}
+          {"Bazett sobrecorrige a FC altas e infracorrige a FC bajas; usa Fridericia si la FC es extrema"}
         </div>
       </div>
 
       {/* ==================== FÁRMACOS QT-PROLONGADORES ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> FÁRMACOS PERIOPERATORIOS QUE PROLONGAN EL QT
+          <span className="dot" /> Fármacos perioperatorios que prolongan el QT
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.4rem" }}>
           {QT_DRUGS.map((d) => (
@@ -742,7 +731,7 @@ export default function QtcClient() {
               <span
                 style={{
                   color: "var(--text-0)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   fontWeight: 600,
                   minWidth: 130,
                   flexShrink: 0,
@@ -752,17 +741,17 @@ export default function QtcClient() {
               </span>
               <span
                 className="mono"
-                style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.5 }}
+                style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}
               >
-                {"// " + d.note}
+                {d.note}
               </span>
             </div>
           ))}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6, marginTop: "0.3rem" }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "0.3rem" }}
           >
-            {"// el riesgo es aditivo: combinar dos o más QT-prolongadores multiplica la probabilidad de TdP"}
+            {"El riesgo es aditivo: combinar dos o más QT-prolongadores multiplica la probabilidad de TdP"}
           </div>
         </div>
       </div>
@@ -787,7 +776,7 @@ export default function QtcClient() {
               <span
                 style={{
                   color: "var(--amber)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   fontWeight: 600,
                   minWidth: 170,
                   flexShrink: 0,
@@ -797,17 +786,17 @@ export default function QtcClient() {
               </span>
               <span
                 className="mono"
-                style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.5 }}
+                style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}
               >
-                {"// " + a.note}
+                {a.note}
               </span>
             </div>
           ))}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6, marginTop: "0.3rem" }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "0.3rem" }}
           >
-            {"// otros: bradicardia, sexo femenino, cardiopatía estructural, QT largo congénito, hipotiroidismo"}
+            {"Otros: bradicardia, sexo femenino, cardiopatía estructural, QT largo congénito, hipotiroidismo"}
           </div>
         </div>
       </div>
@@ -817,7 +806,7 @@ export default function QtcClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -847,28 +836,23 @@ export default function QtcClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// QTc — fórmulas y umbrales de literatura aceptada, no reglas absolutas"}
+        {"QTc — fórmulas y umbrales de literatura aceptada, no reglas absolutas"}
         <br />
-        {"// mide el QT manualmente en la derivación con mayor T; no confíes ciego en el monitor"}
+        {"Mide el QT manualmente en la derivación con mayor T; no confíes ciego en el monitor"}
         <br />
-        {"// la torsades no negocia con el sesgo de anclaje del anestesiólogo"}
+        La torsades no negocia con el sesgo de anclaje del anestesiólogo
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Hipotensión intraoperatoria (algoritmo) — diferencial y vasopresores · DEC",
+  title: "Hipotensión intraoperatoria (algoritmo) — diferencial y vasopresores",
   description:
     "Algoritmo de abordaje de la hipotensión intraoperatoria: definición (PAM < 65 mmHg o caída > 20% del basal), diferencial rápido por precarga/contractilidad/poscarga/FC (hipovolemia/hemorragia, anestésico profundo, vasoplejia por sepsis/anafilaxia/IECA, causas obstructivas —neumotórax, TEP, taponamiento, auto-PEEP, embolia gaseosa—, cardiogénica, bloqueo neuroaxial alto, mecánica), acciones (bajar anestésico, fluidos, fenilefrina, efedrina, noradrenalina) y POCUS/monitor de gasto cardíaco. Miller, Stoelting, INPRESS, POQI.",
   openGraph: {
@@ -57,8 +57,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -85,9 +85,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -106,7 +104,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -141,7 +139,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -153,7 +151,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -163,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -176,31 +174,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function HipotensionIntraoperatoriaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat hipotension-intraoperatoria.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Hipotensión intraoperatoria (algoritmo)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           definir · diferencial por precarga / contractilidad / poscarga / FC · acción · POCUS · gasto cardíaco
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// la TA baja no es un diagnóstico, es una pregunta: ¿qué eslabón del gasto se rompió?"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">Miller</span>
           <span className="tag tag-muted">Stoelting</span>
           <span className="tag tag-muted">INPRESS / POQI</span>
@@ -245,13 +235,17 @@ export default function HipotensionIntraoperatoriaPage() {
           ]}
         />
         <Src>
-          Sessler DI, et al. (POQI). Br J Anaesth 2019;122(5):563-574. · Salmasi V, et al.
+          Saugel B, et al. (POQI). Br J Anaesth 2024;133(2):264-276. PMID 38839472 · doi:10.1016/j.bja.2024.04.046 · Sessler DI, et al. (POQI). Br J Anaesth 2019;122(5):563-574. · Salmasi V, et al.
           Anesthesiology 2017;126(1):47-65. · Futier E, et al. (INPRESS). JAMA 2017;318(14):1346-1357.
         </Src>
         <Callout variant="info">
           <b>Individualizar el objetivo.</b> En INPRESS, mantener la PAS a ±10% del basal del paciente
           (frente a un objetivo fijo) redujo la disfunción orgánica postoperatoria. En el hipertenso
           crónico la autorregulación está desplazada: su «65» puede ser demasiado bajo.
+          <br />
+          <b>POQI 2024:</b> mantener la PAM ≥ 60 mmHg en pacientes de riesgo, subir el objetivo si la presión
+          venosa o compartimental está elevada (neumoperitoneo, Trendelenburg) y tratar según la causa
+          presunta. El ≥ 65 de esta página es más conservador.
         </Callout>
       </Section>
 
@@ -484,7 +478,7 @@ export default function HipotensionIntraoperatoriaPage() {
           infusión/bolos es hoy el vasopresor de elección (mejor equilibrio ácido-base fetal que
           efedrina); usar efedrina si hay bradicardia materna asociada.
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Kinsella SM, et al. Consenso internacional sobre vasopresores en cesárea. Anaesthesia
             2018;73(1):71-92.
           </span>
@@ -554,7 +548,7 @@ export default function HipotensionIntraoperatoriaPage() {
           rows={[
             ["Definición — PAM absoluta", "< 65 mmHg", "POQI / Salmasi"],
             ["Definición — caída relativa", "> 20% del basal", "POQI / INPRESS"],
-            ["Objetivo intraoperatorio", "PAM ≥ 65 (individualizar; ±10% basal en INPRESS)", "POQI / INPRESS"],
+            ["Objetivo intraoperatorio", "PAM ≥ 65 (individualizar; ±10% basal en INPRESS). POQI 2024: ≥ 60 en pacientes de riesgo", "POQI / INPRESS"],
             ["Bolo de cristaloide", "250–500 mL (≈ 4–7 mL/kg), repetir por respuesta", "Miller / Stoelting"],
             ["Fenilefrina (taquicárdico)", "50–100 mcg bolo · 0.1–0.5 mcg/kg/min", "Stoelting"],
             ["Efedrina (bradicárdico)", "5–10 mg bolo IV", "Stoelting"],
@@ -569,11 +563,12 @@ export default function HipotensionIntraoperatoriaPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Gropper MA, Cohen NH, Eriksson LI, et al. Miller&apos;s Anesthesia. 9.ª ed. Philadelphia: Elsevier; 2020. — Cardiovascular Monitoring; Perioperative Hemodynamics.</li>
           <li>Pardo MC, Miller RD. Basics of Anesthesia (Stoelting). 8.ª ed. Philadelphia: Elsevier; 2023. — Cardiovascular physiology; Sympathomimetic drugs.</li>
           <li>Futier E, Lefrant JY, Guinot PG, et al. Effect of Individualized vs Standard Blood Pressure Management Strategies on Postoperative Organ Dysfunction (INPRESS). JAMA 2017;318(14):1346-1357.</li>
+          <li>Saugel B, Fletcher N, Gan TJ, et al. PeriOperative Quality Initiative (POQI) international consensus statement on perioperative arterial pressure management. Br J Anaesth 2024;133(2):264-276. PMID 38839472 · doi:10.1016/j.bja.2024.04.046</li>
           <li>Sessler DI, Bloomstone JA, Aronson S, et al. Perioperative Quality Initiative consensus statement on intraoperative blood pressure, risk and outcomes for elective surgery. Br J Anaesth 2019;122(5):563-574.</li>
           <li>Salmasi V, Maheshwari K, Yang D, et al. Relationship between Intraoperative Hypotension and Myocardial and Acute Kidney Injury after Noncardiac Surgery. Anesthesiology 2017;126(1):47-65.</li>
           <li>Kinsella SM, Carvalho B, Dyer RA, et al. International consensus statement on the management of hypotension with vasopressors during caesarean section under spinal anaesthesia. Anaesthesia 2018;73(1):71-92.</li>
@@ -585,19 +580,19 @@ export default function HipotensionIntraoperatoriaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y umbrales de literatura aceptada (Miller · Stoelting · INPRESS · POQI · SSC 2021)"}
+          {"Dosis y umbrales de literatura aceptada (Miller · Stoelting · INPRESS · POQI · SSC 2021)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// taquicárdico → fenilefrina; bradicárdico → efedrina; vasoplejia/sostenida → noradrenalina"}
+          {"Taquicárdico → fenilefrina; bradicárdico → efedrina; vasoplejia/sostenida → noradrenalina"}
           <br />
-          {"// si no responde a fluidos ni presores, sospecha causa obstructiva y coge la sonda ya"}
+          Si no responde a fluidos ni presores, sospecha causa obstructiva y coge la sonda ya
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

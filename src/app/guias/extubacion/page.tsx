@@ -22,7 +22,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Extubación — criterios, SBT, RSBI y cuff leak · DEC",
+  title: "Extubación — criterios, SBT, RSBI y cuff leak",
   description:
     "Referencia estructurada de extubación: criterios de destete, prueba de ventilación espontánea (SBT), índice de respiración rápida superficial (RSBI), prueba de fuga del balón, algoritmo de vía aérea de alto riesgo (DAS) y soporte post-extubación (VNI/HFNC). Guías ATS/ACCP 2017, DAS 2012, ESA/ERS.",
 };
@@ -51,8 +51,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -79,9 +79,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -100,7 +98,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -135,7 +133,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -147,7 +145,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -157,7 +155,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -170,30 +168,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function ExtubacionPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./extubacion.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Extubación
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           criterios de destete · SBT · RSBI · cuff leak · alto riesgo (DAS) · soporte post-extubación
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// intubar es opcional; extubar es donde de verdad se demuestra el plan"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">ATS/ACCP 2017</span>
           <span className="tag tag-muted">DAS 2012</span>
           <span className="tag tag-muted">ESA/ERS</span>
@@ -268,7 +259,8 @@ export default function ExtubacionPage() {
           La SBT es la prueba de referencia para el destete: se reduce o retira el soporte y se
           observa la tolerancia. Las guías ATS/ACCP 2017 sugieren realizar el <b>primer intento con
           presión de soporte (PSV) baja</b> más que con tubo en T, por mayor tasa de éxito de
-          extubación (recomendación condicional, evidencia de certeza moderada).
+          extubación (recomendación condicional, certeza moderada). La guía <b>AARC 2024</b> acepta la SBT
+          con o sin PSV (≤ 8 cmH₂O) y sugiere no subir la FiO₂ durante la prueba (condicional).
         </P>
         <Table
           headers={["Parámetro", "Tubo en T", "PSV (soporte de presión)"]}
@@ -281,7 +273,7 @@ export default function ExtubacionPage() {
         />
         <Src>
           Schmidt GA, et al. Am J Respir Crit Care Med 2017;195(1):115-119. · Subirà C, et al. JAMA
-          2019;321(22):2175-2182 (PSV 30 min ≥ tubo en T 2 h).
+          2019;321(22):2175-2182 (PSV 30 min ≥ tubo en T 2 h). · Roberts KJ, et al. Respir Care 2024;69(7):891-901. PMID 38443142 · doi:10.4187/respcare.11735.
         </Src>
         <P>
           <b>Duración.</b> Clásicamente 30 a 120 minutos. La evidencia actual sugiere que una SBT
@@ -300,7 +292,7 @@ export default function ExtubacionPage() {
           Combinar el <b>despertar diario (SAT)</b> con la SBT (protocolo &quot;wake up and
           breathe&quot;) reduce días de ventilación y mortalidad frente a la SBT aislada.
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Girard TD, et al. Lancet 2008;371:126-134.
           </span>
         </Callout>
@@ -320,11 +312,11 @@ export default function ExtubacionPage() {
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
             <div
               className="mono"
-              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em" }}
+              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}
             >
               RSBI = FR (rpm) / Vt (L)
             </div>
-            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
               Vt en <b>litros</b> · unidades del índice: rpm/L
               <br />
               Ej.: FR 24 rpm y Vt 0.30 L → RSBI = 24 / 0.30 = <b style={{ color: "var(--accent)" }}>80</b>
@@ -340,13 +332,13 @@ export default function ExtubacionPage() {
             ["> 105", "Predice fracaso del destete", "Revalorar causa; no extubar solo por índice"],
           ]}
         />
-        <Src>Yang KL, Tobin MJ. N Engl J Med 1991;324(21):1445-1450.</Src>
+        <Src>Yang KL, Tobin MJ. N Engl J Med 1991;324(21):1445-1450. · Roberts KJ, et al. Respir Care 2024;69(7):891-901. PMID 38443142 · doi:10.4187/respcare.11735.</Src>
         <Callout variant="warn">
           El RSBI es una <b>ayuda, no un veredicto</b>. Su fortaleza es el valor predictivo
           negativo; como criterio aislado tiene rendimiento limitado y no debe indicar ni
           contraindicar extubación por sí solo. Se distorsiona si se mide con presión de soporte
-          (infraestima el índice). Las guías ATS/ACCP <b>no</b> recomiendan usarlo como cribado
-          único que retrase la SBT.
+          (infraestima el índice). La guía AARC 2024 sugiere que no hace falta calcularlo para decidir
+          si se hace la SBT (condicional, certeza moderada).
         </Callout>
       </Section>
 
@@ -419,7 +411,7 @@ export default function ExtubacionPage() {
           <b>TOF ratio ≥ 0.9</b> por monitorización cuantitativa. La curarización residual es causa
           prevenible de obstrucción, hipoxemia y reintubación en el postoperatorio inmediato.
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Brull SJ, Kopman AF. Anesthesiology 2017;126:173-190. · Guías ESA de bloqueo neuromuscular 2023.
           </span>
         </Callout>
@@ -443,7 +435,7 @@ export default function ExtubacionPage() {
             ["Vía aérea / secreciones", "Tos débil (pico flujo tosido < 60 L/min), secreciones abundantes (aspiración frecuente), fuga de balón baja / estridor"],
             ["Neurológico", "GCS bajo / delírium, incapacidad de seguir órdenes, protección de vía aérea dudosa"],
             ["Respiratorio", "Balance de líquidos positivo, RSBI alto, edad avanzada, ventilación prolongada, EPOC"],
-            ["Cardíaco", "Insuficiencia cardíaca, edema pulmonar por destete (weaning-induced pulmonary edema)"],
+            ["Cardíaco", "Insuficiencia cardíaca, edema pulmonar inducido por el destete"],
           ]}
         />
         <Src>
@@ -463,7 +455,8 @@ export default function ExtubacionPage() {
           En pacientes seleccionados de alto riesgo, aplicar soporte no invasivo de forma{" "}
           <b>profiláctica</b> (inmediatamente tras extubar, no esperar al fracaso) reduce la
           reintubación. Usar VNI de <b>rescate</b> una vez ya instaurada la insuficiencia
-          respiratoria postextubación puede retrasar la reintubación y empeorar el pronóstico.
+          respiratoria postextubación puede retrasar la reintubación y empeorar el pronóstico. Tras enfermedad crítica, la guía{" "}
+          <b>ATS 2026</b> sugiere HFNC en bajo riesgo y VNI en alto riesgo.
         </P>
         <Table
           headers={["Estrategia", "Indicación", "Evidencia"]}
@@ -471,11 +464,11 @@ export default function ExtubacionPage() {
             [
               "VNI profiláctica",
               "Alto riesgo: EPOC, hipercapnia, insuficiencia cardíaca, obesidad",
-              "Reduce reintubación en alto riesgo (ATS/ACCP 2017, recom. condicional)",
+              "Recomendación fuerte en alto riesgo ventilado > 24 h (ATS/ACCP 2017); sugerida en alto riesgo (ATS 2026)",
             ],
             [
               "HFNC (cánula alto flujo)",
-              "Riesgo bajo–moderado; alternativa/complemento en alto riesgo",
+              "Bajo riesgo (sugerida por ATS 2026); alternativa/complemento de la VNI en alto riesgo",
               "No inferior o superior a VNI en algunos grupos (Hernández 2016)",
             ],
             [
@@ -491,7 +484,7 @@ export default function ExtubacionPage() {
           ]}
         />
         <Src>
-          Ouellette DR, et al. Chest 2017;151:166-180. · Hernández G, et al. JAMA
+          Goel NN, et al. Am J Respir Crit Care Med 2026;212(9):2135-2158. PMID 42371750 · doi:10.1093/ajrccm/aamag302 · Ouellette DR, et al. Chest 2017;151:166-180. · Hernández G, et al. JAMA
           2016;315(13):1354-1361. · Rochwerg B, et al. Eur Respir J 2017;50:1602426. · Thille AW,
           et al. JAMA 2019;322(15):1465-1475. · Esteban A, et al. N Engl J Med 2004;350:2452-2460.
         </Src>
@@ -510,9 +503,9 @@ export default function ExtubacionPage() {
           rows={[
             ["RSBI (FR/Vt en L)", "< 105 predice éxito", "Yang-Tobin 1991"],
             ["PaO₂/FiO₂ para destete", "≥ 150–200", "ESA/ERS 2007"],
-            ["PEEP / FiO₂", "≤ 5–8 cmH₂O / ≤ 0.4–0.5", "ATS/ACCP 2017"],
+            ["PEEP / FiO₂", "≤ 5–8 cmH₂O / ≤ 0.4–0.5", "MacIntyre 2001 · Boles 2007"],
             ["Duración SBT", "30–120 min", "ATS/ACCP 2017"],
-            ["SBT preferida (1.er intento)", "PSV 5–8 cmH₂O", "ATS/ACCP 2017"],
+            ["SBT preferida (1.er intento)", "PSV 5–8 cmH₂O · AARC 2024: con o sin PSV", "ATS/ACCP 2017 · AARC 2024"],
             ["Cuff leak absoluto", "< 110 mL = riesgo", "Miller-Cole 1996"],
             ["Cuff leak relativo", "< 10–15% = riesgo", "Ochoa 2009"],
             ["TOF pre-extubación", "≥ 0.9", "ESA / Brull-Kopman 2017"],
@@ -525,10 +518,10 @@ export default function ExtubacionPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Ouellette DR, et al. Liberation from Mechanical Ventilation in Critically Ill Adults: An Official ATS/ACCP Clinical Practice Guideline. Chest 2017;151(1):166-180.</li>
-          <li>Schmidt GA, et al. Official ERS/ATS Clinical Practice Guidelines — SBT technique. Am J Respir Crit Care Med 2017;195(1):115-119.</li>
+          <li>Schmidt GA, et al. Official Executive Summary of an ATS/ACCP Clinical Practice Guideline: Liberation from Mechanical Ventilation in Critically Ill Adults. Am J Respir Crit Care Med 2017;195(1):115-119.</li>
           <li>Popat M, Mitchell V, Dravid R, et al. DAS Guidelines for the management of tracheal extubation. Anaesthesia 2012;67(3):318-340.</li>
           <li>Yang KL, Tobin MJ. A prospective study of indexes predicting the outcome of trials of weaning from mechanical ventilation (RSBI). N Engl J Med 1991;324(21):1445-1450.</li>
           <li>Boles JM, Bion J, Connors A, et al. Weaning from mechanical ventilation. Eur Respir J 2007;29(5):1033-1056.</li>
@@ -540,6 +533,8 @@ export default function ExtubacionPage() {
           <li>Thille AW, et al. Outcomes of extubation failure in medical ICU patients. Am J Respir Crit Care Med 2011;183(10):1294-1302.</li>
           <li>Khamiees M, et al. Predictors of extubation outcome in patients who successfully completed an SBT. Chest 2001;120(4):1262-1270.</li>
           <li>Hernández G, et al. High-Flow Nasal Cannula vs Conventional Oxygen Therapy post-extubation. JAMA 2016;315(13):1354-1361.</li>
+          <li>Goel NN, Ferreyro BL, Pitre T, et al. Noninvasive respiratory support for adult patients with acute respiratory failure: an official ATS Clinical Practice Guideline. Am J Respir Crit Care Med 2026;212(9):2135-2158. PMID 42371750 · doi:10.1093/ajrccm/aamag302</li>
+          <li>Roberts KJ, et al. Respir Care 2024;69(7):891-901. PMID 38443142 · doi:10.4187/respcare.11735</li>
           <li>Rochwerg B, et al. Official ERS/ATS clinical practice guidelines: NIV. Eur Respir J 2017;50:1602426.</li>
           <li>Thille AW, et al. Effect of Postextubation HFNC + NIV vs HFNC (HIGH-WEAN). JAMA 2019;322(15):1465-1475.</li>
           <li>Esteban A, et al. Noninvasive positive-pressure ventilation for respiratory failure after extubation. N Engl J Med 2004;350(24):2452-2460.</li>
@@ -551,19 +546,19 @@ export default function ExtubacionPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// umbrales y rangos de literatura aceptada (ATS/ACCP 2017, DAS 2012, ESA/ERS)"}
+          {"Umbrales y rangos de literatura aceptada (ATS/ACCP 2017, DAS 2012, ESA/ERS)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// pasar la SBT es un examen; extubar es aplicar lo aprendido con el carro de vía aérea a mano"}
+          {"Pasar la SBT es un examen; extubar es aplicar lo aprendido con el carro de vía aérea a mano"}
           <br />
-          {"// la responsabilidad clínica final es del profesional"}
+          La responsabilidad clínica final es del profesional
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

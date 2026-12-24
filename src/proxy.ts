@@ -1,12 +1,13 @@
-// middleware.ts (root del proyecto)
+// src/proxy.ts (en Next 16 «middleware» pasó a llamarse «proxy»; con src/app
+// tiene que vivir en src/, en la raíz se compilaba pero no se ejecutaba)
 //
-// Refresca la sesión de Supabase en cada request.
+// Refresca la sesión de Supabase y aplica el muro de cuenta en cada request.
 // Excluye assets estáticos y archivos .well-known.
 
 import { type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   return await updateSession(request);
 }
 

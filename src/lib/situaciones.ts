@@ -9,7 +9,7 @@
 // EXACTITUD CLÍNICA (regla DEC): ninguna dosis inventada. Cada dosis
 // proviene de una fuente ya presente en el repositorio:
 //   · /app/codigo/CodigoClient.tsx  (dosis de crisis por peso, clon de
-//     EmergencyDrugData.swift — AHA 2020, ASRA, MHAUS, BJA/AAGBI)
+//     EmergencyDrugData.swift — AHA 2025, ASRA, MHAUS, BJA/AAGBI)
 //   · /app/guias/*                  (guías con dosis citadas Vancouver)
 //   · /app/algoritmos/*             (vía aérea, hipotensión, PeRLS)
 //   · public/drugs.json             (catálogo, para los slugs de ficha)
@@ -92,10 +92,11 @@ export const SITUATIONS: Situation[] = [
     categoria: "cardiovascular",
     resumen: "Diferencial rápido por causa + vasopresor dirigido según frecuencia.",
     pasos: [
-      "Confirma la cifra (manguito/línea, artefacto) y avisa; O₂, revisa profundidad anestésica y sangrado.",
-      "Diferencial: precarga (hipovolemia/sangrado/compresión cava), poscarga (vasoplejia, neuroaxial, anafilaxia), bomba (isquemia, arritmia), obstructivo (neumotórax, taponamiento, TEP).",
+      "Confirma la cifra (manguito/línea, artefacto; el oscilométrico sobrestima las presiones bajas) y avisa; O₂, revisa profundidad anestésica y sangrado.",
+      "Objetivo: PAM ≥60 mmHg en pacientes de riesgo; súbelo si la presión venosa o compartimental está elevada (neumoperitoneo, Trendelenburg pronunciado).",
+      "Diferencial: precarga (hipovolemia/sangrado/compresión cava), poscarga (vasoplejia, neuroaxial, anafilaxia), frecuencia/bomba (bradicardia, arritmia, isquemia, bajo gasto), obstructivo (neumotórax, taponamiento, TEP).",
       "Fluidos si precarga baja; corrige la causa (aligerar anestésico, Trendelenburg, liberar compresión).",
-      "Vasopresor dirigido por la frecuencia (ver fármacos). Si vasoplejia sostenida, noradrenalina de 1.ª línea.",
+      "Trata la causa presunta: vasodilatación → vasopresor dirigido por la frecuencia (ver fármacos); bradicardia → atropina, y si no responde adrenalina o marcapasos; bajo gasto → inotrópico. Si vasoplejia sostenida, noradrenalina de 1.ª línea.",
     ],
     farmacos: [
       { nombre: "Fenilefrina (taquicárdico)", dosis: "bolo 50-100 mcg IV", slug: "fenilefrina" },
@@ -105,7 +106,7 @@ export const SITUATIONS: Situation[] = [
     ],
     guiaHref: "/algoritmos/hipotension-intraoperatoria",
     guiaLabel: "algoritmo",
-    fuente: "DEC · algoritmo /algoritmos/hipotension-intraoperatoria (diferencial y vasopresor dirigido).",
+    fuente: "DEC · algoritmo /algoritmos/hipotension-intraoperatoria (diferencial y vasopresor dirigido). Saugel B, et al. (POQI). Br J Anaesth 2024;133(2):264-276. PMID 38839472.",
   },
   {
     id: "bradicardia",
@@ -120,7 +121,7 @@ export const SITUATIONS: Situation[] = [
       "Si no responde / inestable: adrenalina, marcapasos transcutáneo, y trata la causa.",
     ],
     farmacos: [
-      { nombre: "Atropina", dosis: "0.5-1 mg IV c/3-5 min (peds 0.02 mg/kg, mín 0.1 mg)", slug: "atropina" },
+      { nombre: "Atropina", dosis: "1 mg IV c/3-5 min, máx 3 mg (niño 0.02 mg/kg, mín 0.1 y máx 0.5 mg)", slug: "atropina" },
       { nombre: "Adrenalina", dosis: "bolo 10-100 mcg IV titulado si refractaria", slug: "adrenalina" },
       { nombre: "Glicopirrolato (alternativa)", dosis: "0.2-0.4 mg IV", slug: "glicopirrolato" },
     ],
@@ -137,17 +138,17 @@ export const SITUATIONS: Situation[] = [
     pasos: [
       "Confirma: regular, estrecho (<120 ms), ~150-250, P no visibles o retrógradas. Descarta taquicardia sinusal (esa se trata por la causa).",
       "Estable: maniobras vagales (Valsalva, Valsalva modificada con elevación de piernas).",
-      "Si persiste: adenosina en push rápido con flush; avisa al paciente (disnea/opresión transitoria breves).",
+      "Si persiste: adenosina en bolo rápido con lavado; avisa al paciente (disnea/opresión transitoria breves).",
       "Inestable (hipotensión, isquemia, shock): cardioversión sincronizada.",
     ],
     farmacos: [
-      { nombre: "Adenosina", dosis: "6 mg IV push rápido → 12 mg si no revierte (puede repetir 12 mg)", slug: "adenosina" },
+      { nombre: "Adenosina", dosis: "6 mg IV rápido → 12 mg si no revierte; contraindicada en asma y en FA con WPW", slug: "adenosina" },
       { nombre: "Diltiazem (alternativa)", dosis: "0.25 mg/kg IV en 2 min, luego infusión", slug: "diltiazem" },
-      { nombre: "Cardioversión sincronizada", dosis: "estrecho regular 50-100 J bifásico" },
+      { nombre: "Cardioversión sincronizada", dosis: "100 J bifásico (flutter 200 J)" },
     ],
     guiaHref: "/guias/arritmias",
     guiaLabel: "guía",
-    fuente: "DEC · /guias/arritmias (ACLS 2020, taquicardia de complejo estrecho).",
+    fuente: "DEC · /guias/arritmias (Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376).",
   },
   {
     id: "fibrilacion-auricular",
@@ -157,18 +158,18 @@ export const SITUATIONS: Situation[] = [
     resumen: "Irregularmente irregular: control de frecuencia; cardioversión si inestable.",
     pasos: [
       "Confirma: irregularmente irregular, sin P organizadas. Corrige K/Mg y factores (catecolaminas, volumen, inflamación).",
-      "Estable: control de frecuencia con diltiazem o betabloqueante; amiodarona si disfunción de VI.",
+      "Estable: control de frecuencia con betabloqueante, o diltiazem solo si la FEVI es > 40 %; amiodarona si hay disfunción de VI.",
       "Considera control de ritmo/anticoagulación según duración (>48 h ↑ riesgo embólico) y CHA₂DS₂-VASc.",
-      "Inestable: cardioversión sincronizada. WPW + FA: NO bloqueadores del nodo AV → procainamida o cardioversión.",
+      "Inestable: cardioversión sincronizada. WPW + FA: NO bloqueadores del nodo AV ni amiodarona → cardioversión; si está estable, procainamida o ibutilida.",
     ],
     farmacos: [
-      { nombre: "Diltiazem", dosis: "0.25 mg/kg IV en 2 min, luego infusión", slug: "diltiazem" },
+      { nombre: "Diltiazem (FEVI > 40 %)", dosis: "0.25 mg/kg IV en 2 min, luego infusión", slug: "diltiazem" },
       { nombre: "Amiodarona (si disfunción VI)", dosis: "150 mg IV en 10 min", slug: "amiodarona" },
-      { nombre: "Cardioversión sincronizada", dosis: "FA 120-200 J bifásico" },
+      { nombre: "Cardioversión sincronizada", dosis: "FA ≥ 200 J bifásico" },
     ],
     guiaHref: "/guias/arritmias",
     guiaLabel: "guía",
-    fuente: "DEC · /guias/arritmias (ACLS 2020; January 2019 AF guideline).",
+    fuente: "DEC · /guias/arritmias (Joglar JA, et al. Circulation 2024;149(1):e1-e156. PMID 38033089 · doi:10.1161/cir.0000000000001193).",
   },
   {
     id: "taquicardia-ventricular",
@@ -185,11 +186,11 @@ export const SITUATIONS: Situation[] = [
     farmacos: [
       { nombre: "Amiodarona", dosis: "150 mg IV en 10 min (repetir si recurre); infusión 1 mg/min ×6 h → 0.5 mg/min", slug: "amiodarona" },
       { nombre: "Sulfato de magnesio (torsades)", dosis: "1-2 g IV en 15 min" },
-      { nombre: "Cardioversión / desfibrilación", dosis: "sincronizada 100 J (con pulso) · desfibrilar 120-200 J (sin pulso/polimorfa)" },
+      { nombre: "Cardioversión / desfibrilación", dosis: "sincronizada 100 J (con pulso) · desfibrilar según fabricante, 120-200 J (sin pulso o polimorfa)" },
     ],
     guiaHref: "/guias/arritmias",
     guiaLabel: "guía",
-    fuente: "DEC · /guias/arritmias (ACLS 2020, taquicardia de complejo ancho).",
+    fuente: "DEC · /guias/arritmias (Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376).",
   },
   {
     id: "isquemia-miocardica",
@@ -243,16 +244,16 @@ export const SITUATIONS: Situation[] = [
     pasos: [
       "Sin pulso = paro: RCP de alta calidad YA (100-120/min, 5-6 cm, fracción de compresión >60%, relevo c/2 min).",
       "FiO₂ 1.0, cierra volátiles, verifica capnografía; el cirujano detiene/controla la causa.",
-      "Ritmo: desfibrilable (FV/TVsp) → descarga 200 J → RCP; no desfibrilable (AESP/asistolia) → RCP + adrenalina precoz.",
+      "Ritmo: desfibrilable (FV/TVsp) → descarga bifásica (120-200 J según fabricante) → RCP; no desfibrilable (AESP/asistolia) → RCP + adrenalina precoz.",
       "Hs y Ts + causas de quirófano: anafilaxia, HM, LAST, embolia gaseosa, hemorragia, bloqueo neuroaxial alto, auto-PEEP.",
     ],
     farmacos: [
-      { nombre: "Adrenalina", dosis: "1 mg IV c/3-5 min (peds 0.01 mg/kg)", slug: "adrenalina" },
+      { nombre: "Adrenalina", dosis: "1 mg IV c/3-5 min (niño 0.01 mg/kg)", slug: "adrenalina" },
       { nombre: "Amiodarona (FV/TVsp)", dosis: "300 mg IV, 2.ª dosis 150 mg", slug: "amiodarona" },
     ],
     guiaHref: "/guias/paro-perioperatorio",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/paro-perioperatorio + protocolo /codigo (AHA 2020, Moitra 2018).",
+    fuente: "DEC · guía /guias/paro-perioperatorio + protocolo /codigo (AHA 2025: Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376; Moitra 2018).",
   },
 
   // ---------------------------------------------------------- vía aérea / respiratorio
@@ -296,7 +297,7 @@ export const SITUATIONS: Situation[] = [
     ],
     guiaHref: "/guias/broncoespasmo-laringoespasmo",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/broncoespasmo-laringoespasmo (Dewachter 2011, GINA 2023) + protocolo Mg 2 g de /codigo.",
+    fuente: "DEC · guía /guias/broncoespasmo-laringoespasmo (Dewachter 2011; GINA 2026 para salbutamol, corticoide y magnesio) + protocolo Mg 2 g de /codigo.",
   },
   {
     id: "desaturacion",
@@ -327,13 +328,13 @@ export const SITUATIONS: Situation[] = [
     pasos: [
       "Declara la emergencia CICO en voz alta y pide el carro de vía aérea difícil y ayuda experta.",
       "Optimiza y agota las 3 líneas de vida (Vortex): mascarilla facial, dispositivo supraglótico, tubo endotraqueal — un intento óptimo de cada una.",
-      "Si sigue sin oxigenar: acceso quirúrgico frontal del cuello sin demora — eFONA scalpel-bougie-tube (cricotiroidotomía).",
+      "Si sigue sin oxigenar: acceso quirúrgico frontal del cuello sin demora — eFONA scalpel-bougie-tube (cricotiroidotomía). Incisión vertical de piel por defecto; transversa directa solo si la membrana se evaluó antes.",
       "Confirma con capnografía; ventila y planifica el manejo definitivo.",
     ],
     farmacos: [],
     guiaHref: "/algoritmos/cico-efona",
     guiaLabel: "algoritmo",
-    fuente: "DEC · algoritmos /algoritmos/cico-efona y /algoritmos/vortex (DAS 2015 / Vortex).",
+    fuente: "DEC · algoritmos /algoritmos/cico-efona y /algoritmos/vortex (DAS 2025 / Vortex).",
   },
   {
     id: "aspiracion",
@@ -376,7 +377,7 @@ export const SITUATIONS: Situation[] = [
     ],
     guiaHref: "/guias/anafilaxia",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/anafilaxia + protocolo /codigo (AAGBI/BSACI 2021, NAP6).",
+    fuente: "DEC · guía /guias/anafilaxia + protocolo /codigo (Garvey LH, et al. Br J Anaesth 2019;123(1):e50-e64. PMID 31130272 · doi:10.1016/j.bja.2019.04.044; NAP6).",
   },
   {
     id: "last",
@@ -391,7 +392,7 @@ export const SITUATIONS: Situation[] = [
       "Emulsión lipídica 20%: bolo → infusión (ver fármacos). Si hay paro: ACLS con adrenalina en dosis reducidas, evitar vasopresina/BCC/β-bloq y más anestésico local.",
     ],
     farmacos: [
-      { nombre: "Emulsión lipídica 20%", dosis: "bolo 1.5 mL/kg en 2-3 min → 0.25 mL/kg/min; máx ≈ 12 mL/kg", slug: "emulsion-lipidica-20" },
+      { nombre: "Emulsión lipídica 20%", dosis: "≥ 70 kg: 100 mL en 2-3 min → 200-250 mL en 15-20 min; < 70 kg: 1.5 mL/kg → 0.25 mL/kg/min; máx 12 mL/kg", slug: "emulsion-lipidica-20" },
       { nombre: "Midazolam (convulsiones)", dosis: "titular IV", slug: "midazolam" },
       { nombre: "Adrenalina (si paro)", dosis: "bolos reducidos ≤ 1 mcg/kg", slug: "adrenalina" },
     ],
@@ -408,16 +409,16 @@ export const SITUATIONS: Situation[] = [
     pasos: [
       "Suspende volátiles y succinilcolina; hiperventila con O₂ 100% a alto flujo; pide ayuda y el carro de HM.",
       "Dantroleno en bolo, repetir hasta control (la dosis máxima de 10 mg/kg puede tener que superarse; mediana total 5.9 mg/kg en el registro norteamericano de HM); moviliza personal para reconstituir con agua estéril.",
-      "Enfriamiento activo si T > 39 °C; suspende al llegar a ≈ 38 °C.",
-      "Corrige acidosis (bicarbonato), hiperkalemia (Ca²⁺, insulina-glucosa, salbutamol), arritmias (evitar BCC). Diuresis/CK/gases seriados. Llama a MHAUS; UCI ≥ 24 h.",
+      "Enfriamiento activo si T > 39 °C; suspende al llegar a ≈ 38 °C (EMHG 2024: < 38.5 °C).",
+      "Corrige acidosis (bicarbonato), hiperkalemia (Ca²⁺, insulina-glucosa, salbutamol), arritmias (amiodarona o magnesio; evitar calcioantagonistas). Diuresis/CK/gases seriados. Llama a MHAUS; UCI ≥ 24 h.",
     ],
     farmacos: [
-      { nombre: "Dantroleno", dosis: "2.5 mg/kg IV, repetir c/5 min hasta control", slug: "dantroleno" },
+      { nombre: "Dantroleno", dosis: "2-2.5 mg/kg IV (máx 300 mg por dosis), repetir c/10 min hasta control", slug: "dantroleno" },
       { nombre: "Cloruro de calcio (hiperK)", dosis: "10 mg/kg IV (vía central)", slug: "cloruro-de-calcio-10" },
     ],
     guiaHref: "/guias/hipertermia-maligna",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/hipertermia-maligna + protocolo /codigo (MHAUS, Glahn 2010).",
+    fuente: "DEC · guía /guias/hipertermia-maligna + protocolo /codigo (MHAUS; EMHG 2024: Glahn KPE, et al. Br J Anaesth 2025;134(1):221-223. PMID 39482150 · doi:10.1016/j.bja.2024.09.022).",
   },
   {
     id: "metahemoglobinemia",
@@ -524,7 +525,7 @@ export const SITUATIONS: Situation[] = [
   // ---------------------------------------------------------- obstetricia
   {
     id: "hemorragia-postparto",
-    titulo: "Hemorragia postparto (HPP)",
+    titulo: "Hemorragia posparto (HPP)",
     sinonimos: ["hemorragia postparto", "HPP", "sangrado obstetrico", "atonia uterina", "postpartum hemorrhage", "4 T", "utero blando"],
     categoria: "obstetricia",
     resumen: "Las 4 T, uterotónicos escalonados, ácido tranexámico, transfusión masiva.",
@@ -607,7 +608,7 @@ export const SITUATIONS: Situation[] = [
     ],
     guiaHref: "/guias/nvpo-manejo",
     guiaLabel: "guía",
-    fuente: "DEC · guía /guias/nvpo-manejo (consenso SAMBA, Gan 2020; dosis exactas de la guía).",
+    fuente: "DEC · guía /guias/nvpo-manejo (consenso Gan 2020, 4.ª ed.: dosis; estratos de riesgo de la 5.ª ed., 2026).",
   },
   {
     id: "hiperkalemia",
@@ -622,8 +623,8 @@ export const SITUATIONS: Situation[] = [
       "Elimina K: diuréticos, resinas, diálisis según causa/severidad.",
     ],
     farmacos: [
-      { nombre: "Cloruro de calcio (estabiliza)", dosis: "10 mg/kg IV (vía central)", slug: "cloruro-de-calcio-10" },
-      { nombre: "Gluconato de calcio (alternativa)", dosis: "IV por vía periférica", slug: "gluconato-de-calcio-10" },
+      { nombre: "Cloruro de calcio 10 % (estabiliza)", dosis: "10 mL (1 g) IV por vía central", slug: "cloruro-de-calcio-10" },
+      { nombre: "Gluconato de calcio (alternativa)", dosis: "10 %: 30 mL IV por vía periférica", slug: "gluconato-de-calcio-10" },
       { nombre: "Salbutamol (desplaza K)", dosis: "inhalado / nebulizado", slug: "salbutamol" },
     ],
     guiaHref: "/guias/hipertermia-maligna",

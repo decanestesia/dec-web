@@ -7,7 +7,7 @@
 import { LegalShell, LegalSection, Callout } from "../_components/LegalShell";
 
 export const metadata = {
-  title: "Términos y Condiciones — DEC Anestesia",
+  title: "Términos y Condiciones",
   description:
     "Términos y condiciones de uso de DEC, plataforma clínica para profesionales de la anestesiología.",
 };
@@ -18,7 +18,7 @@ const toc = [
   { id: "elegibilidad", label: "3. Elegibilidad y registro" },
   { id: "servicio", label: "4. Descripción del servicio" },
   { id: "uso-permitido", label: "5. Uso permitido y prohibido" },
-  { id: "suscripciones", label: "6. Suscripciones y pagos" },
+  { id: "suscripciones", label: "6. Precio y posibles cobros" },
   { id: "cancelacion", label: "7. Cancelación y reembolsos" },
   { id: "cupones", label: "8. Cupones y descuentos" },
   { id: "propiedad", label: "9. Propiedad intelectual" },
@@ -38,8 +38,8 @@ export default function TerminosPage() {
       eyebrow="Documento legal"
       title="Términos y Condiciones"
       subtitle="Contrato entre tú y DEC Anestesia. Léelos con la misma atención que dedicarías a una valoración preanestésica."
-      effectiveDate="12 de mayo de 2026"
-      version="1.0"
+      effectiveDate="24 de diciembre de 2026"
+      version="1.1"
       toc={toc}
       relatedPages={[
         { href: "/legal/privacidad", label: "Política de Privacidad" },
@@ -50,9 +50,9 @@ export default function TerminosPage() {
       <Callout variant="info" label="Resumen no vinculante">
         DEC es una herramienta clínica de referencia para profesionales de la
         anestesiología. Al registrarte, aceptas estos términos. DEC{" "}
-        <strong>no reemplaza el criterio clínico</strong>. Las suscripciones
-        web tienen reembolso de 14 días; las de lifetime, 30 días. En iOS los
-        reembolsos los gestiona Apple. Tu jurisdicción primaria es{" "}
+        <strong>no reemplaza el criterio clínico</strong>. Hoy
+        es gratis; en el futuro podría ser de pago, con aviso previo y sin cobros
+        automáticos. Tu jurisdicción primaria es{" "}
         <strong>República Dominicana</strong>, pero respetamos derechos
         imperativos del consumidor en tu país de residencia.
       </Callout>
@@ -95,17 +95,16 @@ export default function TerminosPage() {
             (fichas farmacológicas, calculadoras, textos, imágenes, código).
           </li>
           <li>
-            <strong>"Suscripción"</strong>: acceso pagado a funcionalidades
-            premium ("Pro") de DEC.
+            <strong>"Suscripción"</strong>: acceso de pago a DEC o a parte de sus
+            funciones, si llegara a ofrecerse.
           </li>
           <li>
             <strong>"Cupón"</strong>: código alfanumérico que otorga acceso
             gratuito o descuento.
           </li>
           <li>
-            <strong>"Procesador de Pagos"</strong>: en web, Lemon Squeezy
-            (actuando como Merchant of Record); en iOS, Apple Inc. a través
-            de App Store y StoreKit.
+            <strong>"Procesador de Pagos"</strong>: empresa que gestionaría los
+            cobros si DEC llegara a ser de pago.
           </li>
         </ul>
       </LegalSection>
@@ -165,7 +164,6 @@ export default function TerminosPage() {
           <li>Verificador de interacciones farmacológicas.</li>
           <li>Información de marcas comerciales en diferentes mercados.</li>
           <li>Sincronización opcional entre dispositivos vía cuenta.</li>
-          <li>Acceso a funcionalidades premium mediante suscripción Pro.</li>
         </ul>
         <p>
           DEC se ofrece <strong>"tal cual" ("AS IS")</strong> y{" "}
@@ -221,164 +219,73 @@ export default function TerminosPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection id="suscripciones" number="6" title="Suscripciones y pagos">
-        <h3>6.1. Tiers disponibles</h3>
-        <p>DEC ofrece los siguientes niveles de acceso:</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Tier</th>
-              <th>Precio lanzamiento</th>
-              <th>Periodicidad</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Free (con publicidad)</td>
-              <td>USD 0</td>
-              <td>Permanente</td>
-            </tr>
-            <tr>
-              <td>Pro Mensual</td>
-              <td>USD 2.99</td>
-              <td>Renovación mensual</td>
-            </tr>
-            <tr>
-              <td>Pro Anual</td>
-              <td>USD 19.99</td>
-              <td>Renovación anual</td>
-            </tr>
-            <tr>
-              <td>Pro Lifetime</td>
-              <td>USD 49.99</td>
-              <td>Pago único</td>
-            </tr>
-            <tr>
-              <td>Pro Estudiante</td>
-              <td>USD 0 (vía cupón)</td>
-              <td>Anual renovable mediante código</td>
-            </tr>
-          </tbody>
-        </table>
+      <LegalSection id="suscripciones" number="6" title="Precio y posibles cobros futuros">
+        <h3>6.1. Hoy DEC es gratis</h3>
         <p>
-          Los precios pueden modificarse en el futuro. Los suscriptores con
-          renovación automática serán notificados con al menos{" "}
-          <strong>30 días de antelación</strong> antes de aplicar un cambio
-          de precio.
+          El uso de DEC <strong>no tiene costo en este momento</strong>. No
+          pedimos tarjeta ni ningún otro dato de pago, y no mostramos publicidad.
+          Para usar las herramientas necesitas una cuenta; el modo Código azul
+          está abierto a todos.
         </p>
 
-        <h3>6.2. Procesador de pagos web</h3>
+        <h3>6.2. En el futuro podría ser de pago</h3>
         <p>
-          Las suscripciones contratadas en{" "}
-          <a href="https://decanestesia.com">decanestesia.com</a> son procesadas
-          por <strong>Lemon Squeezy</strong> (entidad ahora parte de Stripe),
-          que actúa como <strong>Merchant of Record (MoR)</strong>. Lemon Squeezy
-          gestiona el cobro, los impuestos aplicables (IVA, sales tax, etc.) y
-          la facturación. Tus datos de pago son procesados directamente por
-          Lemon Squeezy bajo sus propios términos y política de privacidad.
+          Podemos empezar a cobrar por DEC, en todo o en parte. Si eso ocurre:
         </p>
+        <ul>
+          <li>
+            Te avisaremos con al menos <strong>30 días de antelación</strong>,
+            por correo y dentro de DEC.
+          </li>
+          <li>
+            Verás el precio, la moneda, la periodicidad y las condiciones de
+            cancelación <strong>antes</strong> de pagar.
+          </li>
+          <li>
+            <strong>Nunca se te cobrará de forma automática</strong> por tener
+            una cuenta gratuita: solo pagarás si lo aceptas expresamente.
+          </li>
+          <li>
+            Si decides no pagar, podrás eliminar tu cuenta y tus datos como hasta
+            ahora.
+          </li>
+        </ul>
 
-        <h3>6.3. Procesador de pagos iOS</h3>
+        <h3>6.3. Compras en las aplicaciones móviles</h3>
         <p>
-          Las suscripciones contratadas dentro de la aplicación iOS son
-          procesadas por <strong>Apple Inc.</strong> mediante StoreKit y App
-          Store. Apple aplica sus propias condiciones, impuestos y comisiones.
-          La gestión de tu suscripción iOS (cancelación, reembolso, cambio de
-          plan) se realiza desde la configuración de tu Apple ID:{" "}
-          <code>Ajustes → [tu nombre] → Suscripciones</code>.
-        </p>
-
-        <h3>6.4. Renovación automática</h3>
-        <p>
-          Las suscripciones mensuales y anuales se renuevan automáticamente al
-          final de cada período, cargando el precio vigente al método de pago
-          registrado, salvo que canceles antes de que termine el período actual.
-        </p>
-
-        <h3>6.5. Periodo de prueba (trial)</h3>
-        <p>
-          DEC puede ofrecer un periodo de prueba gratuito de <strong>7 días</strong>{" "}
-          al primer suscriptor en planes mensual y anual. El plan lifetime nunca
-          incluye trial. Si no cancelas antes de finalizar el trial, se aplicará
-          el cobro completo del periodo seleccionado.
-        </p>
-
-        <h3>6.6. Impuestos</h3>
-        <p>
-          Los precios mostrados pueden estar sujetos a impuestos según tu país
-          de residencia. Cuando aplique, el procesador de pagos (Lemon Squeezy
-          o Apple) calculará y cobrará los impuestos correspondientes (VAT
-          europeo, IVA mexicano, sales tax estadounidense, etc.) y los remitirá
-          a las autoridades fiscales pertinentes.
+          Si una aplicación móvil de DEC ofreciera compras, las procesaría la
+          tienda correspondiente (App Store o Google Play) con sus propias
+          condiciones, y se gestionarían desde la configuración de tu cuenta en
+          esa tienda.
         </p>
       </LegalSection>
 
       <LegalSection id="cancelacion" number="7" title="Cancelación y reembolsos">
-        <h3>7.1. Cancelación</h3>
+        <h3>7.1. Cancelar tu cuenta</h3>
         <p>
-          Puedes cancelar tu suscripción en cualquier momento:
-        </p>
-        <ul>
-          <li>
-            <strong>Web</strong>: desde tu cuenta en{" "}
-            <code>decanestesia.com/account/billing</code>, o desde el portal del
-            cliente de Lemon Squeezy enlazado en el correo de confirmación.
-          </li>
-          <li>
-            <strong>iOS</strong>: desde la configuración de tu Apple ID
-            (Ajustes → [tu nombre] → Suscripciones).
-          </li>
-        </ul>
-        <p>
-          La cancelación detiene la renovación automática. Conservas el acceso
-          a las funcionalidades Pro hasta el final del periodo ya pagado.
+          Puedes dejar de usar DEC cuando quieras y eliminar tu cuenta desde{" "}
+          <code>decanestesia.com/perfil</code>, sin costo.
         </p>
 
-        <h3>7.2. Reembolsos web</h3>
+        <h3>7.2. Reembolsos</h3>
         <p>
-          Para suscripciones contratadas en la web (procesadas por Lemon Squeezy):
-        </p>
-        <ul>
-          <li>
-            <strong>Suscripciones mensuales y anuales</strong>: reembolso
-            completo dentro de <strong>14 días naturales</strong> desde la
-            primera compra, sin necesidad de justificación.
-          </li>
-          <li>
-            <strong>Suscripciones lifetime</strong>: reembolso completo dentro
-            de <strong>30 días naturales</strong> desde la compra.
-          </li>
-          <li>
-            Pasados estos plazos, las renovaciones automáticas no son
-            reembolsables salvo error técnico atribuible a DEC.
-          </li>
-        </ul>
-        <p>
-          Solicita el reembolso enviando un email a{" "}
-          <a href="mailto:soporte@decanestesia.com">soporte@decanestesia.com</a>{" "}
-          con el correo de confirmación de tu compra. El reembolso se procesa
-          en 5–10 días hábiles a través del método de pago original.
-        </p>
-
-        <h3>7.3. Reembolsos iOS</h3>
-        <p>
-          Las compras realizadas en la aplicación iOS son gestionadas
-          exclusivamente por Apple. Para solicitar reembolso, acude a{" "}
+          Hoy no se cobra nada en la web, así que no hay importes que reembolsar.
+          Si en el futuro hubiera pagos, la política de cancelación y reembolso se
+          publicará aquí antes del primer cobro. Las compras hechas en una tienda
+          de aplicaciones las reembolsa esa tienda; en el caso de Apple, en{" "}
           <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">
             reportaproblem.apple.com
-          </a>{" "}
-          conforme a las políticas de Apple. DEC no puede emitir reembolsos
-          de compras iOS directamente.
+          </a>
+          .
         </p>
 
-        <h3>7.4. Derechos imperativos del consumidor</h3>
+        <h3>7.3. Derechos imperativos del consumidor</h3>
         <Callout variant="info" label="Consumidores en la UE">
           Si resides en la Unión Europea, conservas tu derecho de desistimiento
           de 14 días bajo la Directiva 2011/83/UE, salvo que hayas comenzado a
           utilizar contenido digital con tu consentimiento expreso, en cuyo
           caso renuncias al derecho de desistimiento conforme al art. 16(m) de
-          la Directiva. Las políticas de reembolso voluntarias de DEC (14 y 30
-          días) operan en paralelo y son compatibles con estos derechos.
+          la Directiva.
         </Callout>
         <Callout variant="info" label="Consumidores en RD">
           En República Dominicana, conservas los derechos previstos en la Ley
@@ -393,7 +300,7 @@ export default function TerminosPage() {
         <ul>
           <li>
             <strong>Códigos de acceso gratis (comp codes) — Tipo 1 y 2</strong>:
-            otorgan acceso completo a un tier Pro durante un periodo determinado
+            otorgan acceso completo a DEC durante un periodo determinado
             (12 meses para estudiantes, lifetime para VIP). Son personales e
             intransferibles. La elegibilidad la determina exclusivamente el
             equipo DEC.
@@ -412,7 +319,7 @@ export default function TerminosPage() {
           de abuso, fraude o transferencia no autorizada.
         </p>
         <p>
-          El acceso Pro Estudiante puede renovarse anualmente solicitándolo a{" "}
+          El acceso de estudiante puede renovarse anualmente solicitándolo a{" "}
           <a href="mailto:soporte@decanestesia.com">soporte@decanestesia.com</a>{" "}
           mientras mantengas tu estatus de estudiante de ciencias de la salud.
         </p>
@@ -695,9 +602,9 @@ export default function TerminosPage() {
           inválida o inexigible, las demás conservan plena vigencia.
         </p>
         <p>
-          // los términos son aburridos, pero es lo que separa una app de un servicio.<br />
-          // el mejor momento de revisar los términos es antes de cobrar dinero.<br />
-          // el segundo mejor momento es antes de que te demanden.
+          Los términos son aburridos, pero es lo que separa una app de un servicio.<br />
+          El mejor momento de revisar los términos es antes de cobrar dinero.<br />
+          El segundo mejor momento es antes de que te demanden.
         </p>
       </div>
     </LegalShell>

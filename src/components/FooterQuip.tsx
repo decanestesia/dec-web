@@ -28,10 +28,8 @@ export function FooterQuip() {
     <p
       className="mono"
       style={{
-        fontSize: "0.56rem",
+        fontSize: "0.78rem",
         color: "var(--text-3)",
-        opacity: 0.6,
-        letterSpacing: "0.06em",
       }}
     >
       // {QUIPS[i]}

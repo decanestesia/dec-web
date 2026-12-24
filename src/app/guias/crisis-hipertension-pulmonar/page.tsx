@@ -24,7 +24,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Crisis de hipertensión pulmonar — manejo perioperatorio · DEC",
+  title: "Crisis de hipertensión pulmonar — manejo perioperatorio",
   description:
     "Referencia perioperatoria de la crisis de hipertensión pulmonar: aumento agudo de la RVP con fallo del ventrículo derecho. Corregir desencadenantes (hipoxia, hipercapnia, acidosis, dolor, hipotermia, N2O), vasodilatadores pulmonares (óxido nítrico inhalado 20-40 ppm, prostaciclina inhalada epoprostenol/iloprost, milrinona), soporte del VD con inotrópicos (dobutamina, milrinona, adrenalina) y vasopresor sistémico que preserve la relación TA sistémica/pulmonar (noradrenalina, vasopresina). ECMO de rescate.",
   openGraph: {
@@ -59,8 +59,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -87,9 +87,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -108,7 +106,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -143,7 +141,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -155,7 +153,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -165,7 +163,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -178,31 +176,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function CrisisHipertensionPulmonarPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat crisis-hipertension-pulmonar.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Crisis de hipertensión pulmonar
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           ↑ RVP aguda · fallo del VD · desencadenantes · vasodilatadores pulmonares · soporte del VD · vasopresor sistémico
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el VD no perdona: cuando se dilata y falla, la espiral de la muerte ya arrancó"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">ESC/ERS 2022</span>
           <span className="tag tag-muted">Miller</span>
           <span className="tag tag-muted">Price 2010</span>
@@ -496,7 +486,7 @@ export default function CrisisHipertensionPulmonarPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Humbert M, Kovacs G, Hoeper MM, et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J 2022;43(38):3618-3731.</li>
           <li>Galiè N, Humbert M, Vachiery JL, et al. 2015 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J 2016;37(1):67-119.</li>
@@ -510,21 +500,21 @@ export default function CrisisHipertensionPulmonarPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y objetivos de literatura aceptada (ESC/ERS 2022 · Price 2010 · Pritts & Pearl · Miller)"}
+          {"Dosis y objetivos de literatura aceptada (ESC/ERS 2022 · Price 2010 · Pritts & Pearl · Miller)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// primero corrige el desencadenante: hipoxia/hipercapnia/acidosis se tratan con el ventilador"}
+          {"Primero corrige el desencadenante: hipoxia/hipercapnia/acidosis se tratan con el ventilador"}
           <br />
-          {"// ante hipotensión en HTP, dar líquidos a ciegas suele empeorar el VD: sostén la TA sistémica"}
+          {"Ante hipotensión en HTP, dar líquidos a ciegas suele empeorar el VD: sostén la TA sistémica"}
           <br />
-          {"// nunca cortes de golpe el óxido nítrico inhalado: el rebote también es una crisis"}
+          Nunca cortes de golpe el óxido nítrico inhalado: el rebote también es una crisis
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

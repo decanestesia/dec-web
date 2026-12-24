@@ -5,7 +5,7 @@ import { AuthShell } from "../_components/AuthShell";
 import { EmailResetForm } from "../_components/EmailResetForm";
 
 export const metadata = {
-  title: "Recuperar contraseña — DEC",
+  title: "Recuperar contraseña",
 };
 
 export default function ResetPage() {

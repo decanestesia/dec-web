@@ -21,7 +21,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Dolor agudo postoperatorio (multimodal) — Guía clínica · DEC",
+  title: "Dolor agudo postoperatorio (multimodal) — Guía clínica",
   description:
     "Referencia de analgesia multimodal ahorradora de opioides para dolor agudo postoperatorio: base con paracetamol 1 g c/6-8 h + AINE/COX-2, adyuvantes (dexametasona, ketamina 0.15-0.5 mg/kg bolo + 0.1-0.2 mg/kg/h, lidocaína IV 1-1.5 mg/kg bolo + 1-2 mg/kg/h, gabapentinoides selectivos, sulfato de magnesio, dexmedetomidina/clonidina), anestesia regional/bloqueos, opioides de rescate titulados, PCA, escalas y ERAS. Basado en PROSPECT y guía ASA/APS/ASRA 2016.",
   openGraph: {
@@ -56,8 +56,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -84,9 +84,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -105,7 +103,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -140,7 +138,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -152,7 +150,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -162,7 +160,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -175,31 +173,28 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function DolorAgudoPostoperatorioPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat dolor-agudo-postoperatorio.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Dolor agudo postoperatorio (multimodal)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           multimodal ahorradora de opioides · base + adyuvantes · regional/bloqueos · PCA · escalas · ERAS
           <br />
           {/* humor negro — no aplica al contenido clínico real */}
           <span style={{ opacity: 0.6 }}>
-            {"// el opioide no es una estrategia analgésica, es lo que queda cuando no montaste una"}
+            
           </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">PROSPECT</span>
           <span className="tag tag-muted">ASA/APS/ASRA</span>
           <span className="tag tag-muted">ERAS</span>
@@ -481,7 +476,7 @@ export default function DolorAgudoPostoperatorioPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Chou R, Gordon DB, de Leon-Casasola OA, et al. Management of Postoperative Pain: A Clinical Practice Guideline (ASA/APS/ASRA). J Pain 2016;17(2):131-157.</li>
           <li>Joshi GP, Kehlet H, PROSPECT Working Group. Procedure-specific pain management (PROSPECT): evidence-based, procedure-specific postoperative pain guidelines. Anaesthesia / Br J Anaesth, colección PROSPECT (prospect.esraeurope.org).</li>
@@ -497,19 +492,19 @@ export default function DolorAgudoPostoperatorioPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y estrategias de literatura aceptada (PROSPECT · ASA/APS/ASRA 2016 · ERAS · Miller)"}
+          {"Dosis y estrategias de literatura aceptada (PROSPECT · ASA/APS/ASRA 2016 · ERAS · Miller)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// multimodal = varios mecanismos a dosis baja; el opioide es rescate, no cimiento"}
+          {"Multimodal = varios mecanismos a dosis baja; el opioide es rescate, no cimiento"}
           <br />
-          {"// suma toda la dosis de anestésico local (bloqueo + lidocaína IV + infiltración): LAST no perdona"}
+          Suma toda la dosis de anestésico local (bloqueo + lidocaína IV + infiltración): LAST no perdona
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

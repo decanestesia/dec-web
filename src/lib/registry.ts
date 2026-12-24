@@ -103,9 +103,9 @@ export const SECTIONS: Section[] = [
     navLabel: "fármacos",
     category: "referencia",
     icon: "💊",
-    short: "893 fármacos con dosis, farmacología, presentaciones e infusión.",
+    short: "1,047 fármacos con dosis, farmacología, presentaciones e infusión.",
     manual:
-      "Base de datos clínica de 893 fármacos en 57 categorías (anestésicos, vasoactivos, antibióticos, antivirales, oncológicos, biológicos, antídotos). Cada ficha reúne dosis, farmacología completa (mecanismo, T½, Vd, aclaramiento, ajustes renal/hepático), presentaciones, marcas comerciales, advertencias FDA, categoría de embarazo/lactancia y calculadora de infusión donde aplica. Se navega por categoría o con el buscador.",
+      "Base de datos clínica de 1,047 fármacos en 57 categorías (anestésicos, vasoactivos, antibióticos, antivirales, oncológicos, biológicos, antídotos). Cada ficha reúne dosis, farmacología completa (mecanismo, T½, Vd, aclaramiento, ajustes renal/hepático), presentaciones, marcas comerciales, advertencias FDA, categoría de embarazo/lactancia y calculadora de infusión donde aplica. Se navega por categoría o con el buscador.",
     sources: ["UpToDate", "Stoelting", "Miller", "Trissel's", "FDA"],
     platforms: ALL,
   },
@@ -154,9 +154,9 @@ export const SECTIONS: Section[] = [
     navLabel: "infusión",
     category: "calculadoras",
     icon: "💧",
-    short: "Cálculo bidireccional dosis ⇄ ritmo · 246 fármacos.",
+    short: "Cálculo bidireccional dosis ⇄ ritmo · 96 fármacos.",
     manual:
-      "Calculadora de infusión de fármacos con conversión bidireccional dosis ⇄ mL/h. Para 246 fármacos con dilución estándar: introduces peso, dosis objetivo y concentración, y devuelve el ritmo en mL/h (o al revés), mostrando la concentración resultante. Enlazada desde cada ficha de fármaco con calculadora.",
+      "Calculadora de infusión de fármacos con conversión bidireccional dosis ⇄ mL/h. Para 96 fármacos con dilución estándar: introduces peso, dosis objetivo y concentración, y devuelve el ritmo en mL/h (o al revés), mostrando la concentración resultante. Enlazada desde cada ficha de fármaco con calculadora.",
     sources: ["Trissel's", "UpToDate"],
     platforms: ALL,
   },
@@ -185,7 +185,7 @@ export const SECTIONS: Section[] = [
     icon: "📋",
     short: "34 protocolos de crisis y manejo perioperatorio.",
     manual:
-      "Colección de 34 guías de referencia perioperatoria y de cuidados críticos, con umbrales y dosis citados. Incluye crisis (hipertermia maligna, anafilaxia, hemorragia postparto, LAST, paro perioperatorio, embolia de líquido amniótico, feocromocitoma, tormenta tiroidea, status epilepticus) y manejo por paciente (renal/diálisis, hepático, marcapasos/DAI, obesidad, anticoagulación perioperatoria). Cada guía es un protocolo accionable, no un resumen teórico.",
+      "Colección de 34 guías de referencia perioperatoria y de cuidados críticos, con umbrales y dosis citados. Incluye crisis (hipertermia maligna, anafilaxia, hemorragia posparto, LAST, paro perioperatorio, embolia de líquido amniótico, feocromocitoma, tormenta tiroidea, status epilepticus) y manejo por paciente (renal/diálisis, hepático, marcapasos/DAI, obesidad, anticoagulación perioperatoria). Cada guía es un protocolo accionable, no un resumen teórico.",
     sources: ["UpToDate", "Miller", "guías de sociedades"],
     platforms: ALL,
   },
@@ -200,7 +200,7 @@ export const SECTIONS: Section[] = [
     short: "13 algoritmos de vía aérea y crisis (RSI, DSI, Vortex, CICO, PeRLS).",
     manual:
       "Ayudas cognitivas en forma de árbol de decisión para el código azul y la vía aérea difícil: RSI, DSI, KOBI, intubación despierto, RSA, oxigenación apneica, Vortex, CICO/eFONA, algoritmo ASA 2022 de vía aérea difícil, DAS de intubación difícil, vía aérea difícil pediátrica, PeRLS (ASA 2025) e hipotensión intraoperatoria. Diseñados para seguirse paso a paso bajo presión.",
-    sources: ["ASA 2022", "DAS 2015", "Vortex", "PeRLS (ASA 2025)"],
+    sources: ["ASA 2022", "DAS 2025", "Vortex", "PeRLS (ASA 2025)"],
     platforms: ALL,
   },
 
@@ -235,13 +235,13 @@ export const SECTIONS: Section[] = [
   // ── Cuenta / producto ─────────────────────────────────────────────────────
   {
     slug: "/pro",
-    title: "DEC Pro",
-    navLabel: "pro",
+    title: "¿Es gratis?",
+    navLabel: "¿es gratis?",
     category: "cuenta",
-    icon: "⭐",
-    short: "Suscripción: interacciones ilimitadas, detalle ampliado, sin ads.",
+    icon: "ℹ️",
+    short: "Hoy DEC es gratis. En el futuro podría ser de pago, con aviso previo.",
     manual:
-      "Página de suscripción DEC Pro. El catálogo completo es gratis; Pro añade interacciones ilimitadas (free: 3/día), detalle clínico ampliado (farmacología completa, molecular, marcas), calculadoras avanzadas, sin publicidad y sincronización entre dispositivos. Incluye el pricing y la matriz de comparación Free/Pro.",
+      "Explica que DEC es gratis hoy, que en el futuro podría ser de pago y qué pasaría en ese caso: aviso previo y ningún cobro sin tu aceptación.",
     platforms: ALL,
   },
 
@@ -374,7 +374,7 @@ export const CATEGORIES: { key: Category; label: string; desc: string }[] = [
   {
     key: "cuenta",
     label: "cuenta",
-    desc: "Suscripción y funciones Pro.",
+    desc: "Tu cuenta y las condiciones de uso.",
   },
   {
     key: "info",

@@ -25,7 +25,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Isquemia miocárdica perioperatoria (MINS/IAM) — Guía clínica · DEC",
+  title: "Isquemia miocárdica perioperatoria (MINS/IAM) — Guía clínica",
   description:
     "Referencia perioperatoria de lesión miocárdica tras cirugía no cardiaca (MINS) e infarto perioperatorio (mayoría tipo 2, por desequilibrio aporte/demanda): detección con troponina seriada en alto riesgo y ECG, optimización aporte/demanda (anemia, taquicardia, hipotensión, hipoxemia, dolor), oxígeno, betabloqueo si taquicárdico y no hipotenso, antiagregación y estatina, evitar la suspensión abrupta de betabloqueantes/estatinas e implicar a cardiología. Guías ESC 2022, ACC/AHA, estudio VISION.",
   openGraph: {
@@ -60,8 +60,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -88,9 +88,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -109,7 +107,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -144,7 +142,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -156,7 +154,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -166,7 +164,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -179,31 +177,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function IsquemiaMiocardicaPerioperatoriaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat isquemia-miocardica-perioperatoria.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Isquemia miocárdica perioperatoria (MINS/IAM)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           MINS · IAM tipo 2 (aporte/demanda) · troponina seriada · ECG · aporte/demanda · betabloqueo · cardiología
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el infarto perioperatorio suele ser silente: la troponina habla cuando el paciente no puede"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">VISION</span>
           <span className="tag tag-muted">ESC 2022</span>
           <span className="tag tag-muted">ACC/AHA</span>
@@ -436,11 +426,12 @@ export default function IsquemiaMiocardicaPerioperatoriaPage() {
       <Section n="07" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Devereaux PJ, Chan MTV, Alonso-Coello P, et al. (VISION Study Investigators). Association between postoperative troponin levels and 30-day mortality among patients undergoing noncardiac surgery. JAMA 2012;307(21):2295-2304.</li>
           <li>Botto F, Alonso-Coello P, Chan MTV, et al. Myocardial injury after noncardiac surgery (MINS): a large, international, prospective cohort study establishing diagnostic criteria, characteristics, predictors, and 30-day outcomes. Anesthesiology 2014;120(3):564-578.</li>
           <li>Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. Eur Heart J 2022;43(39):3826-3924.</li>
+          <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. J Am Coll Cardiol 2024;84(19):1869-1969. PMID 39320289 · doi:10.1016/j.jacc.2024.06.013 (reemplaza a la de 2014)</li>
           <li>Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline on Perioperative Cardiovascular Evaluation and Management of Patients Undergoing Noncardiac Surgery. Circulation 2014;130(24):e278-e333.</li>
           <li>Thygesen K, Alpert JS, Jaffe AS, et al. Fourth Universal Definition of Myocardial Infarction (2018). Circulation 2018;138(20):e618-e651.</li>
           <li>Devereaux PJ, Yang H, Yusuf S, et al. (POISE Study Group). Effects of extended-release metoprolol succinate in patients undergoing non-cardiac surgery (POISE trial). Lancet 2008;371(9627):1839-1847.</li>
@@ -451,19 +442,19 @@ export default function IsquemiaMiocardicaPerioperatoriaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// definiciones y conducta de literatura aceptada (VISION · ESC 2022 · ACC/AHA · 4.ª Def. Universal de IAM)"}
+          {"Definiciones y conducta de literatura aceptada (VISION · ESC 2022 · ACC/AHA · 4.ª Def. Universal de IAM)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// la mayoría del infarto perioperatorio es tipo 2: corrige aporte/demanda antes de buscar el catéter"}
+          {"La mayoría del infarto perioperatorio es tipo 2: corrige aporte/demanda antes de buscar el catéter"}
           <br />
-          {"// betabloqueante crónico se continúa; iniciarlo a dosis altas el día de la cirugía mata (POISE)"}
+          Betabloqueante crónico se continúa; iniciarlo a dosis altas el día de la cirugía mata (POISE)
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

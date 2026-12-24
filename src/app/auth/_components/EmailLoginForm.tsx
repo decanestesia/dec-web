@@ -7,7 +7,7 @@
 import { useState, useTransition } from "react";
 import { signInWithPassword } from "./auth-actions";
 
-export function EmailLoginForm() {
+export function EmailLoginForm({ next }: { next?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -25,8 +25,9 @@ export function EmailLoginForm() {
       action={onSubmit}
       style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}
     >
+      <input type="hidden" name="next" value={next ?? ""} />
       <Field
-        label="Email"
+        label="Correo"
         name="email"
         type="email"
         autoComplete="email"
@@ -46,7 +47,7 @@ export function EmailLoginForm() {
         <p
           className="mono"
           style={{
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             color: "var(--red)",
             margin: "0.1rem 0 0",
           }}
@@ -66,11 +67,12 @@ export function EmailLoginForm() {
 
       <style jsx>{`
         .auth-submit-btn {
-          padding: 0.7rem 0.75rem;
+          padding: 0.8rem;
+          border-radius: 8px;
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           letter-spacing: 0.02em;
@@ -121,13 +123,12 @@ export function Field({
       <span
         className="mono"
         style={{
-          fontSize: "0.6rem",
-          letterSpacing: "0.08em",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
           fontWeight: 600,
         }}
       >
-        {label.toUpperCase()}
+        {label}
       </span>
       <input
         name={name}
@@ -142,9 +143,8 @@ export function Field({
         <span
           className="mono"
           style={{
-            fontSize: "0.62rem",
+            fontSize: "0.78rem",
             color: "var(--text-3)",
-            opacity: 0.7,
             marginTop: "0.05rem",
           }}
         >
@@ -153,11 +153,12 @@ export function Field({
       )}
       <style jsx>{`
         .auth-input {
-          padding: 0.5rem 0.6rem;
+          padding: 0.7rem 0.8rem;
+          border-radius: 8px;
           background: var(--bg-0);
           color: var(--text-0);
-          border: 1px solid var(--border);
-          font-size: 0.82rem;
+          border: 1px solid var(--border-hi);
+          font-size: 1rem;
           font-family: inherit;
           transition: border-color 0.15s;
         }

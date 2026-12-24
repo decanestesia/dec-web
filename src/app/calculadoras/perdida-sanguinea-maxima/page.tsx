@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import MablClient from "./MablClient";
 
 export const metadata: Metadata = {
-  title: "Pérdida sanguínea máxima permitida (MABL) — DEC",
+  title: "Pérdida sanguínea máxima permitida (MABL)",
   description:
     "Calculadora de MABL = VSE × (Hct inicial − Hct mínimo) / Hct inicial. Estima el volumen sanguíneo (VSE) por peso y población, la pérdida sanguínea máxima permitida y la necesidad transfusional (Gross JB, Anesthesiology 1983).",
   openGraph: {

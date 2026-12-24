@@ -8,7 +8,7 @@ import { AuthShell } from "../../_components/AuthShell";
 import { ConfirmResetForm } from "./ConfirmResetForm";
 
 export const metadata = {
-  title: "Nueva contraseña — DEC",
+  title: "Nueva contraseña",
 };
 
 export default function ConfirmResetPage() {

@@ -37,8 +37,8 @@
 }
 
 .legal-header-eyebrow {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.65rem;
+  font-family: inherit;
+  font-size: 0.82rem;
   letter-spacing: 0.15em;
   color: var(--text-3);
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 }
 
 .legal-header-subtitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-2);
   line-height: 1.55;
   max-width: 720px;
@@ -68,8 +68,8 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 1rem;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.7rem;
+  font-family: inherit;
+  font-size: 0.82rem;
   color: var(--text-3);
 }
 
@@ -83,7 +83,7 @@
   position: sticky;
   top: 4rem;
   align-self: start;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: inherit;
 }
 
 @media (max-width: 880px) {
@@ -97,7 +97,7 @@
 }
 
 .legal-toc-label {
-  font-size: 0.6rem;
+  font-size: 0.78rem;
   letter-spacing: 0.15em;
   color: var(--text-3);
   font-weight: 700;
@@ -116,7 +116,7 @@
 
 .legal-toc-link {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   color: var(--text-2);
   text-decoration: none;
   padding: 0.25rem 0;
@@ -141,7 +141,7 @@
 /* ─── Content area ──────────────────────────────────────────── */
 .legal-content {
   max-width: 720px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--text-1);
 }
@@ -164,8 +164,8 @@
 }
 
 .legal-content h2 .section-number {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
   color: var(--accent);
   margin-right: 0.5rem;
   font-weight: 700;
@@ -179,11 +179,11 @@
 }
 
 .legal-content h4 {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-1);
   margin: 1.25rem 0 0.5rem;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: inherit;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -224,7 +224,7 @@
 }
 
 .legal-content code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: inherit;
   font-size: 0.85em;
   background: var(--bg-1);
   padding: 0.1rem 0.3rem;
@@ -238,7 +238,7 @@
   padding: 1rem 1.1rem;
   background: var(--bg-1);
   border-left: 3px solid var(--accent);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
@@ -259,8 +259,8 @@
 
 .legal-callout-label {
   display: block;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.6rem;
+  font-family: inherit;
+  font-size: 0.78rem;
   letter-spacing: 0.15em;
   font-weight: 700;
   text-transform: uppercase;
@@ -285,7 +285,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0 1.5rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   border: 1px solid var(--border);
 }
 
@@ -299,8 +299,8 @@
 
 .legal-content th {
   background: var(--bg-1);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.65rem;
+  font-family: inherit;
+  font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -316,8 +316,8 @@
   margin-top: 4rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.72rem;
+  font-family: inherit;
+  font-size: 0.82rem;
   color: var(--text-3);
   line-height: 1.7;
 }
@@ -342,8 +342,8 @@
 }
 
 .legal-related-label {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 0.6rem;
+  font-family: inherit;
+  font-size: 0.78rem;
   letter-spacing: 0.15em;
   color: var(--text-3);
   font-weight: 700;
@@ -366,7 +366,7 @@
   gap: 0.5rem;
   color: var(--text-1);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   border: none;
   padding: 0.25rem 0;
 }
@@ -374,7 +374,7 @@
 .legal-related-list a::before {
   content: "→";
   color: var(--accent);
-  font-family: ui-monospace, monospace;
+  font-family: inherit;
 }
 
 .legal-related-list a:hover {

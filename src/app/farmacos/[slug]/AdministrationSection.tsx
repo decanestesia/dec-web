@@ -27,23 +27,21 @@ export function AdministrationSection({
         <h2
           className="mono"
           style={{
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             color: "var(--text-3)",
-            letterSpacing: "0.1em",
             fontWeight: 600,
           }}
         >
-          PRESENTACIÓN Y ADMINISTRACIÓN
+          Presentación y administración
         </h2>
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             color: "var(--text-3)",
-            opacity: 0.6,
           }}
         >
-          // verifica con farmacia local
+          Verifica con farmacia local
         </span>
       </div>
 
@@ -60,18 +58,18 @@ export function AdministrationSection({
           padding: "0.6rem 0.8rem",
           background: "var(--bg-1)",
           borderLeft: "2px solid var(--text-3)",
-          fontSize: "0.65rem",
+          fontSize: "0.82rem",
           color: "var(--text-3)",
           lineHeight: 1.7,
           opacity: 0.8,
         }}
       >
-        // presentaciones de mercados MX/ES/EUA — la tuya puede diferir.
+        Presentaciones de mercados MX/ES/EUA — la tuya puede diferir.
         <br />
-        // datos de compatibilidad: Trissel&apos;s Handbook 22e + IV
+        Datos de compatibilidad: Trissel&apos;s Handbook 22e + IV
         compatibility tables.
         <br />
-        // siempre verificar etiqueta del fabricante antes de mezclar.
+        Siempre verificar etiqueta del fabricante antes de mezclar.
       </div>
     </section>
   );
@@ -102,9 +100,8 @@ function PresentationsTable({
       <h3
         className="mono"
         style={{
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           color: "var(--accent)",
-          letterSpacing: "0.1em",
           fontWeight: 600,
           marginBottom: "0.5rem",
           display: "flex",
@@ -121,7 +118,7 @@ function PresentationsTable({
             boxShadow: "0 0 4px var(--accent)",
           }}
         />
-        PRESENTACIONES — {presentations.length} formas
+        Presentaciones — {presentations.length} formas
       </h3>
 
       {sortedRoutes.map((route) => (
@@ -129,9 +126,8 @@ function PresentationsTable({
           <div
             className="mono"
             style={{
-              fontSize: "0.6rem",
+              fontSize: "0.78rem",
               color: "var(--text-3)",
-              letterSpacing: "0.06em",
               marginBottom: "0.3rem",
             }}
           >
@@ -168,7 +164,7 @@ function PresentationRow({ presentation }: { presentation: DrugPresentation }) {
       >
         <strong
           style={{
-            fontSize: "0.82rem",
+            fontSize: "0.9rem",
             color: "var(--text-0)",
             fontWeight: 600,
           }}
@@ -178,7 +174,7 @@ function PresentationRow({ presentation }: { presentation: DrugPresentation }) {
         <span
           className="mono"
           style={{
-            fontSize: "0.78rem",
+            fontSize: "0.9rem",
             color: "var(--accent)",
             fontWeight: 600,
           }}
@@ -189,7 +185,7 @@ function PresentationRow({ presentation }: { presentation: DrugPresentation }) {
           <span
             className="mono"
             style={{
-              fontSize: "0.7rem",
+              fontSize: "0.82rem",
               color: "var(--text-2)",
               padding: "0.1rem 0.35rem",
               border: "1px solid var(--border)",
@@ -202,7 +198,7 @@ function PresentationRow({ presentation }: { presentation: DrugPresentation }) {
       {presentation.packaging && (
         <p
           style={{
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             color: "var(--text-3)",
             lineHeight: 1.55,
             margin: 0,
@@ -223,9 +219,8 @@ function AdministrationDetails({ admin }: { admin: DrugAdministration }) {
       <h3
         className="mono"
         style={{
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           color: "var(--cyan)",
-          letterSpacing: "0.1em",
           fontWeight: 600,
           marginBottom: "0.5rem",
           display: "flex",
@@ -242,7 +237,7 @@ function AdministrationDetails({ admin }: { admin: DrugAdministration }) {
             boxShadow: "0 0 4px var(--cyan)",
           }}
         />
-        ADMINISTRACIÓN — {admin.route}
+        Administración — {admin.route}
       </h3>
 
       {/* Flags row: filter, light, max rate */}
@@ -251,45 +246,45 @@ function AdministrationDetails({ admin }: { admin: DrugAdministration }) {
       <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
         {admin.instructions && (
           <DetailBlock
-            label="INSTRUCCIONES"
+            label="Instrucciones"
             text={admin.instructions}
             color="var(--accent)"
           />
         )}
         {admin.reconstitution && (
           <DetailBlock
-            label="RECONSTITUCIÓN"
+            label="Reconstitución"
             text={admin.reconstitution}
             color="var(--cyan)"
           />
         )}
         {admin.dilution && (
-          <DetailBlock label="DILUCIÓN" text={admin.dilution} color="var(--cyan)" />
+          <DetailBlock label="Dilución" text={admin.dilution} color="var(--cyan)" />
         )}
         {admin.compatibility && (
           <DetailBlock
-            label="COMPATIBILIDAD"
+            label="Compatibilidad"
             text={admin.compatibility}
             color="var(--accent)"
           />
         )}
         {admin.incompatibility && (
           <DetailBlock
-            label="INCOMPATIBILIDAD"
+            label="Incompatibilidad"
             text={admin.incompatibility}
             color="var(--red)"
           />
         )}
         {admin.stability && (
           <DetailBlock
-            label="ESTABILIDAD"
+            label="Estabilidad"
             text={admin.stability}
             color="var(--amber)"
           />
         )}
         {admin.notes && (
           <DetailBlock
-            label="NOTAS CLÍNICAS"
+            label="Notas clínicas"
             text={admin.notes}
             color="var(--text-2)"
           />
@@ -313,7 +308,7 @@ function FlagsRow({ admin }: { admin: DrugAdministration }) {
   }
   if (admin.light_sensitive) {
     flags.push({
-      label: "FOTOSENSIBLE",
+      label: "Fotosensible",
       color: "var(--amber)",
       icon: "◐",
     });
@@ -342,8 +337,7 @@ function FlagsRow({ admin }: { admin: DrugAdministration }) {
           key={i}
           className="mono"
           style={{
-            fontSize: "0.62rem",
-            letterSpacing: "0.06em",
+            fontSize: "0.78rem",
             color: f.color,
             padding: "0.2rem 0.5rem",
             border: `1px solid ${f.color}`,
@@ -353,7 +347,7 @@ function FlagsRow({ admin }: { admin: DrugAdministration }) {
             fontWeight: 600,
           }}
         >
-          <span style={{ fontSize: "0.7rem" }}>{f.icon}</span>
+          <span style={{ fontSize: "0.82rem" }}>{f.icon}</span>
           {f.label}
         </span>
       ))}
@@ -383,8 +377,7 @@ function DetailBlock({
       <div
         className="mono"
         style={{
-          fontSize: "0.58rem",
-          letterSpacing: "0.08em",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
           fontWeight: 600,
           marginBottom: "0.3rem",
@@ -394,7 +387,7 @@ function DetailBlock({
       </div>
       <p
         style={{
-          fontSize: "0.78rem",
+          fontSize: "0.9rem",
           color: "var(--text-1)",
           lineHeight: 1.65,
           margin: 0,

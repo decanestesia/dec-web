@@ -28,13 +28,13 @@ import Link from "next/link";
 //  - Mokhtar AM, et al. Braz J Anesthesiol 2018;68(1):57-61. PMID 28754225 (propofol)
 //  - Miller's Anesthesia 9.ª ed. — Airway management / complications.
 //  - Stoelting's Pharmacology & Physiology in Anesthetic Practice.
-//  - GINA (Global Initiative for Asthma) 2023 — acute asthma.
+//  - GINA (Global Initiative for Asthma) 2026 — acute asthma.
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Broncoespasmo y laringoespasmo — Guía clínica — DEC",
+  title: "Broncoespasmo y laringoespasmo — Guía clínica",
   description:
-    "Manejo perioperatorio del laringoespasmo (profundizar anestesia, maniobra de Larson, presión positiva, succinilcolina) y del broncoespasmo (100% O₂, broncodilatadores, adrenalina IV, sulfato de magnesio, corticoides). Dosis exactas y algoritmo. Larson, DAS, GINA, Miller.",
+    "Manejo perioperatorio del laringoespasmo (profundizar anestesia, maniobra de Larson, presión positiva, succinilcolina) y del broncoespasmo (100% O₂, broncodilatadores, adrenalina IV, sulfato de magnesio, corticoides). Dosis exactas y algoritmo. Larson, GINA, Miller.",
   openGraph: {
     title: "Broncoespasmo y laringoespasmo — Guía clínica — DEC",
     description:
@@ -67,8 +67,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -95,9 +95,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -116,7 +114,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -151,7 +149,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -163,7 +161,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -173,7 +171,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -199,7 +197,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
             className="mono"
             style={{
               color: "var(--accent)",
-              fontSize: "0.72rem",
+              fontSize: "0.82rem",
               fontWeight: 700,
               flexShrink: 0,
               minWidth: "1.4rem",
@@ -207,7 +205,7 @@ function Steps({ items }: { items: React.ReactNode[] }) {
           >
             {String(i + 1).padStart(2, "0")}
           </span>
-          <span style={{ color: "var(--text-1)", fontSize: "0.85rem", lineHeight: 1.65 }}>{it}</span>
+          <span style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.65 }}>{it}</span>
         </li>
       ))}
     </ol>
@@ -220,33 +218,24 @@ function Steps({ items }: { items: React.ReactNode[] }) {
 export default function BroncoespasmoLaringoespasmoPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat broncoespasmo-laringoespasmo.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Broncoespasmo y laringoespasmo
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           emergencias de vía aérea · profundizar · presión positiva · Larson · succinilcolina · adrenalina · magnesio
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// dos obstrucciones distintas: una es la puerta cerrada (glotis), la otra el pasillo estrecho (bronquio)"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">Larson 1998</span>
-          <span className="tag tag-muted">DAS 2015</span>
           <span className="tag tag-muted">GINA</span>
         </div>
       </header>
@@ -384,7 +373,7 @@ export default function BroncoespasmoLaringoespasmoPage() {
               (broncoespasmo severo que no responde a inhalados, o si hay anafilaxia/colapso). Vigilar taquiarritmia.
             </>,
             <>
-              <b>Sulfato de magnesio:</b> <b>2 g IV</b> (adulto) en 15–20 min. Broncodilatador coadyuvante en crisis grave.
+              <b>Sulfato de magnesio:</b> <b>2 g IV</b> (adulto) en 20 min. Broncodilatador coadyuvante en crisis grave.
             </>,
             <>
               <b>Corticoide:</b> <b>hidrocortisona 100–200 mg IV</b>. No actúa de inmediato, pero previene la recaída
@@ -392,7 +381,7 @@ export default function BroncoespasmoLaringoespasmoPage() {
             </>,
             <>
               <b>Aminofilina (2.ª línea):</b> considerar si refractario a lo anterior. Ventana terapéutica estrecha,
-              riesgo de arritmia; no es de primera elección.
+              riesgo de arritmia; GINA 2026 no la recomienda en el asma aguda.
             </>,
           ]}
         />
@@ -406,14 +395,14 @@ export default function BroncoespasmoLaringoespasmoPage() {
             ["Profundizar — ketamina", "0.5 mg/kg IV", "Broncodilatador; útil con hipotensión"],
             ["Salbutamol inhalado", "MDI/nebulizado por el tubo, repetible", "1.ª línea broncodilatadora"],
             ["Adrenalina IV", "10–50 mcg IV, titulada", "Broncoespasmo severo / refractario / anafilaxia"],
-            ["Sulfato de magnesio", "2 g IV en 15–20 min", "Coadyuvante en crisis grave"],
+            ["Sulfato de magnesio", "2 g IV en 20 min", "Coadyuvante en crisis grave"],
             ["Hidrocortisona", "100–200 mg IV", "Antiinflamatorio; previene recaída (efecto no inmediato)"],
-            ["Aminofilina", "2.ª línea", "Ventana estrecha; riesgo arrítmico"],
+            ["Aminofilina", "2.ª línea", "Ventana estrecha; riesgo arrítmico. No recomendada por GINA 2026"],
           ]}
         />
         <Src>
           Dewachter P, et al. Perioperative bronchospasm. Anesthesiology 2011;114(5):1200-1210. · Looseley A. Update
-          in Anaesthesia 2011;27:17-21. · GINA 2023 (asma aguda). · Miller&apos;s Anesthesia 9.ª ed.
+          in Anaesthesia 2011;27:17-21. · GINA 2026, §9 (asma aguda: salbutamol, corticoide sistémico y Mg 2 g IV en 20 min si no responde). La adrenalina IV y la aminofilina no proceden de GINA: la guía 2026 reserva la adrenalina para la anafilaxia y no recomienda aminofilina. · Miller&apos;s Anesthesia 9.ª ed.
         </Src>
         <Callout variant="danger">
           Si el broncoespasmo se acompaña de <b>hipotensión, rash/urticaria o angioedema</b> tras un fármaco
@@ -506,7 +495,7 @@ export default function BroncoespasmoLaringoespasmoPage() {
             ["Broncoespasmo", "Profundizar (propofol/sevo/ketamina)", "Ketamina 0.5 mg/kg IV"],
             ["Broncoespasmo", "Salbutamol inhalado por tubo", "MDI/nebulizado, repetible"],
             ["Broncoespasmo severo", "Adrenalina IV", "10–50 mcg IV titulada"],
-            ["Broncoespasmo grave", "Sulfato de magnesio", "2 g IV en 15–20 min"],
+            ["Broncoespasmo grave", "Sulfato de magnesio", "2 g IV en 20 min"],
             ["Broncoespasmo", "Hidrocortisona", "100–200 mg IV"],
             ["Broncoespasmo refractario", "Aminofilina (2.ª línea)", "—"],
           ]}
@@ -517,16 +506,15 @@ export default function BroncoespasmoLaringoespasmoPage() {
       <Section n="07" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Larson CP Jr. Laryngospasm—the best treatment (laryngospasm notch / maniobra de Larson). Anesthesiology 1998;89(5):1293-1294.</li>
           <li>Gavel G, Walker RWM. Laryngospasm in anaesthesia. Contin Educ Anaesth Crit Care Pain 2014;14(2):47-51.</li>
-          <li>Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
           <li>Dewachter P, Mouton-Faivre C, Emala CW, Beloucif S. Case scenario: bronchospasm during anesthetic induction. Anesthesiology 2011;114(5):1200-1210.</li>
           <li>Looseley A. Management of bronchospasm during general anaesthesia. Update in Anaesthesia 2011;27:17-21.</li>
           <li>Kundra P, Shah AP, et al. All India Difficult Airway Association 2025 guidelines for extubation of the “at-risk” airway. Indian J Anaesth 2025;69(11):1187-1207. PMID 41293145 · doi:10.4103/ija.ija_766_25</li>
           <li>Mihara T, Uchimoto K, Morita S, Goto T. The efficacy of lidocaine to prevent laryngospasm in children: a systematic review and meta-analysis. Anaesthesia 2014;69(12):1388-96. PMID 24992191 · doi:10.1111/anae.12788</li>
-          <li>Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2023 — Acute exacerbations.</li>
+          <li>Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2026 update — Acute exacerbations. https://ginasthma.org/2026-gina-strategy-report/</li>
           <li>Gropper MA, et al. Miller&apos;s Anesthesia, 9.ª ed. — Airway management and perioperative complications.</li>
           <li>Flood P, Rathmell JP, Shafer S. Stoelting&apos;s Pharmacology &amp; Physiology in Anesthetic Practice, 5.ª ed. (succinilcolina, β₂-agonistas).</li>
           <li>Afshan G, et al. Paediatr Anaesth 2002;12(7):625-8. PMID 12358660 · doi:10.1046/j.1460-9592.2002.00937.x</li>
@@ -539,21 +527,10 @@ export default function BroncoespasmoLaringoespasmoPage() {
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y maniobras de literatura aceptada (Larson 1998, DAS 2015, GINA, Miller, Stoelting)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// primero descarta el tubo acodado antes de nebulizar salbutamol al ventilador"}
-          <br />
-          {"// si la glotis no abre, la succinilcolina no espera a que la mires con dudas"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

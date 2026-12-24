@@ -9,7 +9,7 @@
 import { LegalShell, LegalSection, Callout } from "../_components/LegalShell";
 
 export const metadata = {
-  title: "Aviso Médico — DEC Anestesia",
+  title: "Aviso Médico",
   description:
     "Aviso médico de DEC: herramienta de referencia, no reemplaza el criterio clínico.",
 };
@@ -387,9 +387,9 @@ export default function AvisoMedicoPage() {
         <p>
           // DEC no reemplaza el criterio clínico — si lo hizo, busca otro proveedor.
           <br />
-          // los pacientes leen menos los insertos que los anestesiólogos, pero los abogados los leen mucho.
+          Los pacientes leen menos los insertos que los anestesiólogos, pero los abogados los leen mucho.
           <br />
-          // ausencia de evidencia ≠ evidencia de ausencia.
+          Ausencia de evidencia ≠ evidencia de ausencia.
         </p>
       </div>
     </LegalShell>

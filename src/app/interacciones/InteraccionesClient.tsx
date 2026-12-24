@@ -124,9 +124,6 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./check-interactions.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Verificador de interacciones
         </h1>
@@ -134,7 +131,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
@@ -143,7 +140,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
           base.
           <br />
           <span style={{ opacity: 0.6 }}>
-            // detecta lo crítico — para todo lo demás, sigue el inserto
+            Detecta lo crítico — para todo lo demás, sigue el inserto
           </span>
         </p>
       </div>
@@ -170,7 +167,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
                 alignItems: "center",
                 gap: "0.3rem",
                 padding: "0.25rem 0.5rem",
-                fontSize: "0.65rem",
+                fontSize: "0.82rem",
                 background: "var(--accent)",
                 color: "#000",
               }}
@@ -184,7 +181,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
                   border: "none",
                   color: "#000",
                   cursor: "pointer",
-                  fontSize: "0.85rem",
+                  fontSize: "0.95rem",
                   lineHeight: 1,
                   padding: 0,
                 }}
@@ -202,14 +199,14 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
               style={{
                 marginLeft: "auto",
                 padding: "0.25rem 0.5rem",
-                fontSize: "0.6rem",
+                fontSize: "0.78rem",
                 background: "none",
                 border: "1px solid var(--border)",
                 color: "var(--text-3)",
                 cursor: "pointer",
               }}
             >
-              limpiar todo
+              Limpiar todo
             </button>
           )}
         </div>
@@ -263,7 +260,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
               <div
                 style={{
                   color: "var(--text-0)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   fontWeight: 500,
                 }}
               >
@@ -273,7 +270,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.15rem",
                 }}
               >
@@ -296,15 +293,15 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
           }}
         >
           Selecciona al menos un fármaco más para verificar interacciones.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            // un solo fármaco no interactúa consigo mismo (probablemente)
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            Un solo fármaco no interactúa consigo mismo (probablemente)
           </span>
         </div>
       )}
@@ -316,7 +313,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
             padding: "1rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
           }}
         >
           procesando...
@@ -353,7 +350,7 @@ function EmptyState() {
         className="mono"
         style={{
           color: "var(--text-2)",
-          fontSize: "0.7rem",
+          fontSize: "0.82rem",
           lineHeight: 1.8,
           marginBottom: "1rem",
         }}
@@ -364,7 +361,7 @@ function EmptyState() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.65rem",
+          fontSize: "0.82rem",
           textAlign: "left",
           maxWidth: 380,
           margin: "0 auto",
@@ -398,12 +395,11 @@ function EmptyState() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           marginTop: "1.5rem",
-          opacity: 0.5,
         }}
       >
-        // si ya sabes la respuesta, no necesitas la herramienta
+        Si ya sabes la respuesta, no necesitas la herramienta
       </p>
     </div>
   );
@@ -469,17 +465,16 @@ function ResultsView({
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
-                letterSpacing: "0.1em",
+                fontSize: "0.78rem",
                 marginBottom: "0.2rem",
               }}
             >
-              RESULTADO
+              Resultado
             </div>
             <div
               style={{
                 color: "var(--text-0)",
-                fontSize: "0.85rem",
+                fontSize: "0.95rem",
                 fontWeight: 600,
               }}
             >
@@ -496,12 +491,11 @@ function ResultsView({
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.3rem",
-                  opacity: 0.7,
                 }}
               >
-                // ausencia de evidencia ≠ evidencia de ausencia
+                Ausencia de evidencia ≠ evidencia de ausencia
               </p>
             )}
           </div>
@@ -519,16 +513,15 @@ function ResultsView({
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           marginTop: "1.5rem",
-          opacity: 0.55,
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        // base de datos curada para anestesia · no exhaustiva<br />
-        // si la combinación no aparece, no significa que sea segura<br />
-        // los pacientes leen menos los insertos que los anestesiólogos
+        Base de datos curada para anestesia · no exhaustiva<br />
+        Si la combinación no aparece, no significa que sea segura<br />
+        Los pacientes leen menos los insertos que los anestesiólogos
       </p>
     </div>
   );
@@ -586,7 +579,7 @@ function PairResult({
           <span
             className="mono"
             style={{
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               color: "var(--text-3)",
               padding: "0.15rem 0.4rem",
               border: "1px solid var(--border)",
@@ -602,7 +595,7 @@ function PairResult({
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.65rem",
+              fontSize: "0.82rem",
               fontStyle: "italic",
             }}
           >
@@ -632,9 +625,8 @@ function InteractionDetail({ interaction }: { interaction: DrugInteraction }) {
           className="mono"
           style={{
             display: "inline-block",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             fontWeight: 700,
-            letterSpacing: "0.06em",
             color,
             border: `1px solid ${color}`,
             padding: "0.15rem 0.4rem",
@@ -644,13 +636,13 @@ function InteractionDetail({ interaction }: { interaction: DrugInteraction }) {
         </span>
       </div>
       {interaction.clinical_effect && (
-        <DetailBlock label="EFECTO" content={interaction.clinical_effect} />
+        <DetailBlock label="Efecto" content={interaction.clinical_effect} />
       )}
       {interaction.mechanism && (
-        <DetailBlock label="MECANISMO" content={interaction.mechanism} muted />
+        <DetailBlock label="Mecanismo" content={interaction.mechanism} muted />
       )}
       {interaction.management && (
-        <DetailBlock label="MANEJO" content={interaction.management} accent />
+        <DetailBlock label="Manejo" content={interaction.management} accent />
       )}
     </div>
   );
@@ -683,8 +675,7 @@ function DetailBlock({
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          letterSpacing: "0.1em",
+          fontSize: "0.78rem",
           marginBottom: "0.2rem",
         }}
       >
@@ -693,7 +684,7 @@ function DetailBlock({
       <p
         style={{
           color: muted ? "var(--text-2)" : "var(--text-1)",
-          fontSize: "0.72rem",
+          fontSize: "0.82rem",
           lineHeight: 1.6,
         }}
       >

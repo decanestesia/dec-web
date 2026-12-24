@@ -40,6 +40,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -310,11 +311,9 @@ export default function CrClClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   const needsHeight = weightMode === "ideal";
@@ -326,9 +325,6 @@ export default function CrClClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./crcl.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Aclaramiento de creatinina
         </h1>
@@ -336,32 +332,27 @@ export default function CrClClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           Cockcroft-Gault · estadio KDIGO · ajuste de dosis renal
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el riñón no lee la ficha técnica; tú sí"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           {/* Edad/peso/talla/sexo = paciente activo compartido (bidireccional) */}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}
           >
-            {"// edad · peso · talla · sexo usan el paciente activo (barra superior); editarlos aquí lo actualiza en todas las calculadoras"}
+            {"Edad · peso · talla · sexo usan el paciente activo (barra superior); editarlos aquí lo actualiza en todas las calculadoras"}
           </div>
 
           {/* Sexo (segmented) */}
@@ -386,7 +377,7 @@ export default function CrClClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: s === sex ? "var(--accent)" : "var(--bg-1)",
@@ -413,7 +404,7 @@ export default function CrClClient() {
               <label className="mono" style={labelStyle}>
                 Edad (años)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -428,7 +419,7 @@ export default function CrClClient() {
               <label className="mono" style={labelStyle}>
                 Peso (kg)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -443,7 +434,7 @@ export default function CrClClient() {
               <label className="mono" style={labelStyle}>
                 Cr sérica (mg/dL)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -478,7 +469,7 @@ export default function CrClClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: m === weightMode ? "var(--accent)" : "var(--bg-1)",
@@ -498,7 +489,7 @@ export default function CrClClient() {
               <label className="mono" style={labelStyle}>
                 Talla (cm) — para peso ideal/ajustado
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -514,15 +505,15 @@ export default function CrClClient() {
           {/* Nota de peso */}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}
           >
-            {"// en obesidad el peso real sobreestima el CrCl; usar peso ideal (Devine)"}
+            {"En obesidad el peso real sobreestima el CrCl; usar peso ideal (Devine)"}
             <br />
-            {"// o ajustado si el real supera 1.2× el ideal (obesos)"}
+            {"O ajustado si el real supera 1.2× el ideal (obesos)"}
             {chosenWeight !== null && chosenWeight.ibw !== null ? (
               <>
                 <br />
-                {`// IBW = ${chosenWeight.ibw.toFixed(
+                {`IBW = ${chosenWeight.ibw.toFixed(
                   1
                 )} kg · peso aplicado = ${chosenWeight.value.toFixed(1)} kg (${
                   chosenWeight.kind === "adjusted"
@@ -541,7 +532,7 @@ export default function CrClClient() {
       {crcl !== null && stage ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADO
+            <span className="dot" /> Resultado
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* CrCl grande */}
@@ -550,9 +541,7 @@ export default function CrClClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -592,7 +581,7 @@ export default function CrClClient() {
                     style={{
                       color: stage.color,
                       fontWeight: 700,
-                      fontSize: "0.85rem",
+                      fontSize: "0.95rem",
                     }}
                   >
                     Estadio {stage.code} — {stage.label}
@@ -600,7 +589,7 @@ export default function CrClClient() {
                   <span
                     className="mono"
                     style={{
-                      fontSize: "0.55rem",
+                      fontSize: "0.78rem",
                       padding: "0.1rem 0.4rem",
                       background: "var(--bg-3)",
                       color: "var(--text-2)",
@@ -615,7 +604,7 @@ export default function CrClClient() {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.78rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -633,9 +622,7 @@ export default function CrClClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.6rem",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
+                    fontSize: "0.78rem",
                   }}
                 >
                   Ajuste de dosis renal (ejemplos perioperatorios)
@@ -658,7 +645,7 @@ export default function CrClClient() {
                         style={{
                           color: n.color,
                           fontWeight: 700,
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                         }}
                       >
                         {n.drug}
@@ -666,7 +653,7 @@ export default function CrClClient() {
                       <p
                         style={{
                           color: "var(--text-1)",
-                          fontSize: "0.74rem",
+                          fontSize: "0.9rem",
                           lineHeight: 1.55,
                           margin: 0,
                         }}
@@ -682,13 +669,13 @@ export default function CrClClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.62rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                 }}
               >
-                {"// función renal conservada: sin ajustes renales mayores en los ejemplos listados"}
+                {"Función renal conservada: sin ajustes renales mayores en los ejemplos listados"}
                 <br />
-                {"// aun así, verifica siempre la ficha técnica del fármaco concreto"}
+                {"Aun así, verifica siempre la ficha técnica del fármaco concreto"}
               </div>
             )}
           </div>
@@ -701,7 +688,7 @@ export default function CrClClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -711,8 +698,8 @@ export default function CrClClient() {
           Ingresa edad (18–120 a), peso ({">"}0 kg), Cr sérica ({">"}0 mg/dL)
           {needsHeight ? " y talla (120–230 cm)" : ""} para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// datos fuera de rango fisiológico no computan"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>
       )}
@@ -720,14 +707,14 @@ export default function CrClClient() {
       {/* Limpiar */}
       <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.5rem" }}>
         <button type="button" onClick={clearAll} className="btn btn-outline btn-sm">
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
       {/* ==================== REFERENCIA: estadios KDIGO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> ESTADIOS DE FUNCIÓN RENAL (KDIGO 2012)
+          <span className="dot" /> Estadios de función renal (KDIGO 2024)
         </div>
         <div className="panel-body" style={{ padding: 0 }}>
           <div style={{ overflowX: "auto" }}>
@@ -743,9 +730,7 @@ export default function CrClClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -770,7 +755,7 @@ export default function CrClClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: s.color,
                         fontWeight: 700,
                         whiteSpace: "nowrap",
@@ -782,7 +767,7 @@ export default function CrClClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                         whiteSpace: "nowrap",
@@ -793,7 +778,7 @@ export default function CrClClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.74rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-1)",
                       }}
                     >
@@ -810,7 +795,7 @@ export default function CrClClient() {
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -818,7 +803,7 @@ export default function CrClClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -853,7 +838,7 @@ export default function CrClClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -861,6 +846,10 @@ export default function CrClClient() {
         <div style={{ color: "var(--text-2)", marginBottom: "0.3rem" }}>Fuentes</div>
         Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum
         creatinine. Nephron. 1976;16(1):31-41.
+        <br />
+        KDIGO CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and
+        Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314. PMID 38490803 ·
+        doi:10.1016/j.kint.2023.10.018 (actualiza la de 2012; estadios G1–G5 idénticos)
         <br />
         KDIGO CKD Work Group. KDIGO 2012 Clinical Practice Guideline for the
         Evaluation and Management of Chronic Kidney Disease. Kidney Int Suppl.
@@ -873,36 +862,13 @@ export default function CrClClient() {
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// Cockcroft-Gault — estimación, no medición directa del filtrado glomerular"}
-        <br />
-        {"// no sustituye el juicio clínico, la tendencia de la Cr ni la ficha técnica"}
-        <br />
-        {"// el riñón acumula el fármaco aunque tú hayas olvidado ajustar la dosis"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

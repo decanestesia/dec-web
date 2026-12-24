@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 // ============================================================
-// Algoritmo de referencia — DAS 2015: intubación difícil no anticipada (adulto)
+// Algoritmo de referencia — DAS 2025: intubación difícil no anticipada (adulto)
 // Server Component (referencia estática, sin estado).
 // EXACTITUD CLÍNICA: planes, límites de intentos y dosis tomados de
 // la guía de la Difficult Airway Society 2015. Cada dato lleva referencia.
@@ -14,11 +14,11 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "DAS 2015 — intubación difícil no anticipada · Algoritmo · DEC",
+  title: "DAS 2025 — intubación difícil no anticipada · Algoritmo",
   description:
-    "Algoritmo de la Difficult Airway Society 2015 (adulto) para intubación difícil no anticipada: Plan A (laringoscopia, máx 3+1 intentos), Plan B (dispositivo supraglótico 2ª gen), Plan C (mascarilla facial ± relajar, declarar CICO) y Plan D (cricotiroidotomía scalpel-bougie-tube). Declarar el fracaso, pedir ayuda, limitar intentos, capnografía. Frerk C, BJA 2015.",
+    "Algoritmo de la Difficult Airway Society 2025 (adulto) para intubación difícil no anticipada: Plan A (laringoscopia, máx 3+1 intentos), Plan B (dispositivo supraglótico 2ª gen), Plan C (mascarilla facial ± relajar, declarar CICO) y Plan D (cricotiroidotomía scalpel-bougie-tube). Declarar el fracaso, pedir ayuda, limitar intentos, capnografía. Frerk C, BJA 2015.",
   openGraph: {
-    title: "DAS 2015 — intubación difícil no anticipada · Algoritmo · DEC",
+    title: "DAS 2025 — intubación difícil no anticipada · Algoritmo · DEC",
     description:
       "Planes A–D de la Difficult Airway Society 2015 para vía aérea difícil no anticipada del adulto: laringoscopia, dispositivo supraglótico, mascarilla facial y cricotiroidotomía (scalpel-bougie-tube).",
     type: "article",
@@ -49,8 +49,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -77,9 +77,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -98,7 +96,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -133,7 +131,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -145,7 +143,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -155,7 +153,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -183,9 +181,7 @@ function PlanBadge({ letter, color, label }: { letter: string; color: string; la
           className="mono"
           style={{
             color: "var(--text-0)",
-            fontSize: "0.78rem",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
+            fontSize: "0.9rem",
             fontWeight: 700,
           }}
         >
@@ -202,43 +198,37 @@ function PlanBadge({ letter, color, label }: { letter: string; color: string; la
 export default function DASIntubacionDificilPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat das-intubacion-dificil.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
-          DAS 2015 — intubación difícil no anticipada
+          DAS 2025 — intubación difícil no anticipada
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           adulto · plan A laringoscopia · plan B supraglótico · plan C mascarilla · plan D cricotiroidotomía
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el algoritmo no es un adorno de la pared: es lo que declaras en voz alta cuando el plan A ya falló"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
-          <span className="tag tag-muted">DAS 2015</span>
+          <span className="tag tag-accent">Algoritmo</span>
+          <span className="tag tag-muted">DAS 2025</span>
           <span className="tag tag-muted">adulto</span>
-          <span className="tag tag-muted">Frerk · BJA 2015</span>
+          <span className="tag tag-muted">Ahmad · BJA 2026</span>
         </div>
       </header>
 
       <Callout variant="info">
-        Este es el algoritmo de la <b>Difficult Airway Society (DAS) 2015</b> para intubación difícil{" "}
+        Este es el algoritmo de la <b>Difficult Airway Society (DAS) 2025</b> para intubación difícil{" "}
         <b>no anticipada</b> en el adulto (no gestante). El objetivo global no es intubar a toda costa:
         es <b>mantener la oxigenación</b> mientras se escala de forma ordenada por los planes A→B→C→D.
         Cuatro principios cruzan todo el algoritmo: <b>pedir ayuda temprano</b>, <b>limitar el número de
         intentos</b>, <b>declarar el fracaso</b> de cada plan en voz alta, y <b>confirmar la vía aérea
-        con capnografía</b>.
+        con capnografía</b>. Los límites (3 + 1 en el Plan A, 3 en el B) y el equipo del Plan D no
+        cambian respecto a 2015; <b>la incisión del Plan D sí</b>.
       </Callout>
 
       {/* ========================================================= */}
@@ -249,12 +239,12 @@ export default function DASIntubacionDificilPage() {
             ["Pedir ayuda", "Llamar ayuda cualificada apenas se prevé o se declara dificultad; no esperar al deterioro. Verbalizar la transición de plan a todo el equipo."],
             ["Limitar intentos", "Cada intento traumatiza la vía aérea (edema, sangrado) y consume oxígeno. Contar los intentos en voz alta y respetar los límites de cada plan."],
             ["Declarar el fracaso", "Reconocer que un plan falló es la decisión clínica, no obcecarse. Pasar al siguiente plan es progreso, no derrota."],
-            ["Oxigenación primero", "El fin es oxigenar, no completar la intubación. Entre intentos: reoxigenar con mascarilla; considerar oxígeno nasal de alto flujo/apneico."],
+            ["Oxigenación primero", "El fin es oxigenar, no completar la intubación. DAS 2025 pide oxígeno al 100% de forma continua. Entre intentos: reoxigenar con mascarilla; considerar oxígeno nasal de alto flujo/apneico."],
             ["Capnografía", "El trazado continuo de EtCO₂ es obligatorio para confirmar la posición traqueal en TODOS los planes (tubo, dispositivo supraglótico, cricotiroidotomía)."],
             ["Despertar", "Si la ventilación es adecuada y el caso lo permite, despertar al paciente es una opción legítima y con frecuencia la más segura."],
           ]}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827-848 (principios generales y bloque central del algoritmo).</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827-848 (principios generales). · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006.</Src>
         <Callout variant="warn">
           La ausencia de trazado de <b>capnografía</b> tras la inserción de cualquier dispositivo obliga a
           asumir <b>mala posición</b> hasta demostrar lo contrario. La confirmación no es opcional: el tubo/
@@ -266,25 +256,26 @@ export default function DASIntubacionDificilPage() {
       <Section n="01" title="Plan A — laringoscopia e intubación traqueal">
         <PlanBadge letter="A" color="var(--accent)" label="Laringoscopia / intubación · objetivo: intubar la tráquea" />
         <P>
-          Inducción y bloqueo neuromuscular con laringoscopia directa o videolaringoscopia. La meta es
+          Inducción y bloqueo neuromuscular con videolaringoscopia. La meta es
           intubar optimizando <b>cada</b> intento; no repetir el mismo intento fallido esperando otro
-          resultado. Optimizaciones de primera línea: <b>videolaringoscopio</b>, <b>bougie</b>{" "}
-          (introductor) y <b>manipulación laríngea externa</b> (maniobra bimanual / BURP).
+          resultado. La base es el <b>videolaringoscopio</b> (DAS 2025). Si no se logra: <b>bougie</b>{" "}
+          o estilete, <b>manipulación laríngea externa</b> (bimanual / BURP), posición, y cambio de pala o
+          de dispositivo.
         </P>
         <Table
           headers={["Elemento", "Contenido"]}
           rows={[
             ["Límite de intentos", "Máximo 3 intentos + 1 intento adicional por un operador más experto = 3 + 1"],
             ["Optimizar posición", "Alineación oreja-esternón (\"sniffing\"/rampa en obesos); elevar cabecera"],
-            ["Optimizar visión", "Videolaringoscopio como opción precoz; manipulación laríngea externa (BURP)"],
+            ["Optimizar visión", "Videolaringoscopio desde el primer intento; manipulación laríngea externa (BURP) si hace falta"],
             ["Optimizar paso del tubo", "Bougie/introductor; relajación neuromuscular adecuada y confirmada"],
             ["Presión cricoidea", "Relajar o retirar si dificulta la laringoscopia o la ventilación"],
             ["Entre intentos", "Reoxigenar con mascarilla facial; mantener oxigenación apneica si se dispone"],
-            ["Confirmar", "Trazado continuo de capnografía (EtCO₂) tras la intubación"],
+            ["Confirmar", "Dos puntos (DAS 2025): trazado continuo de capnografía Y confirmación visual del tubo entre las cuerdas"],
           ]}
           accentCol={-1}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848 (Plan A).</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848. · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (Plan A).</Src>
         <Callout variant="danger">
           <b>Límite duro:</b> máximo <b>3 intentos</b> de laringoscopia, más <b>1</b> intento final por un
           operador más experimentado (<b>3 + 1</b>). Superarlo aumenta el trauma, el edema y el riesgo de
@@ -314,7 +305,7 @@ export default function DASIntubacionDificilPage() {
           ]}
           accentCol={-1}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848 (Plan B).</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848. · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (Plan B).</Src>
         <Callout variant="ok">
           <b>Si el DSG oxigena: PARE Y PIENSE.</b> Es un punto de decisión, no un pase automático a seguir.
           Las opciones son <b>despertar</b> al paciente, <b>intubar a través del DSG</b> guiado por
@@ -340,12 +331,12 @@ export default function DASIntubacionDificilPage() {
           rows={[
             ["Técnica", "Mascarilla a dos manos/dos personas; cánulas oro/nasofaríngeas; retirar presión cricoidea"],
             ["± Relajar", "Asegurar bloqueo neuromuscular completo: la parálisis puede facilitar la ventilación con mascarilla"],
-            ["Si ventila (éxito)", "Oxigenar y DESPERTAR al paciente es la conducta recomendada"],
+            ["Si ventila (éxito)", "Oxigenar y, con apoyo de un sénior, decidir: revertir el bloqueo y DESPERTAR, o acceso frontal del cuello (traqueostomía o cricotiroidotomía)"],
             ["Si NO ventila", "Situación \"no se puede intubar, no se puede oxigenar\" → DECLARAR CICO → Plan D"],
           ]}
           accentCol={-1}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848 (Plan C).</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848. · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (Plan C).</Src>
         <Callout variant="warn">
           <b>± Relajar:</b> ante mascarilla difícil, asegurar <b>bloqueo neuromuscular completo</b> antes de
           concluir que es imposible ventilar; la parálisis con frecuencia <b>mejora</b> la ventilación con
@@ -365,15 +356,15 @@ export default function DASIntubacionDificilPage() {
         <PlanBadge letter="D" color="var(--red)" label="CICO · cricotiroidotomía quirúrgica · objetivo: acceso frontal del cuello" />
         <P>
           Ante <b>CICO</b> declarado, la respuesta es el <b>acceso frontal del cuello</b> mediante{" "}
-          <b>cricotiroidotomía quirúrgica</b>. La técnica recomendada por DAS 2015 es la de{" "}
+          <b>cricotiroidotomía quirúrgica</b>. La técnica recomendada por DAS 2025 es la de{" "}
           <b>bisturí–bougie–tubo</b> (<i>scalpel-bougie-tube</i>), por su fiabilidad y rapidez frente a las
           técnicas de aguja/cánula estrecha.
         </P>
         <Table
           headers={["Paso", "Acción"]}
           rows={[
-            ["0 · Declarar y posicionar", "Declarar CICO; extender el cuello; identificar la membrana cricotiroidea. Pedir set de vía aérea quirúrgica."],
-            ["1 · Bisturí (Scalpel)", "Incisión transversal única en la membrana cricotiroidea (hoja n.º 10). Si la anatomía no es palpable: incisión vertical amplia en la línea media, seguida de disección roma con el dedo hasta identificar la membrana cricotiroidea."],
+            ["0 · Declarar y posicionar", "Declarar CICO; bloqueo neuromuscular completo; O₂ al 100% por la vía aérea superior; extender el cuello al máximo; identificar la membrana cricotiroidea. Pedir set de vía aérea quirúrgica."],
+            ["1 · Bisturí (Scalpel)", "Por defecto, incisión vertical de piel de 8–10 cm en la línea media, disección roma con los dedos hasta palpar la membrana y punción transversa en ella (hoja n.º 10). La punción transversa directa queda solo para la membrana evaluada antes como palpable o marcada con ecografía."],
             ["2 · Girar la hoja", "Rotar la hoja del bisturí 90° con el borde cortante hacia caudal, para mantener abierto el estoma."],
             ["3 · Bougie", "Deslizar un bougie por el estoma hacia la tráquea (siguiendo el filo del bisturí como guía)."],
             ["4 · Tubo (Tube)", "Avanzar sobre el bougie un tubo endotraqueal de balón de calibre 6.0 mm DI; retirar el bougie."],
@@ -381,9 +372,9 @@ export default function DASIntubacionDificilPage() {
           ]}
           accentCol={-1}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848 (Plan D; técnica scalpel-bougie-tube). Equipo mínimo: bisturí n.º 10, bougie, tubo 6.0 DI.</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115:827-848 (equipo: bisturí n.º 10, bougie, tubo 6.0 DI). · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (Plan D: incisión vertical por defecto).</Src>
         <Callout variant="danger">
-          <b>Set mínimo de rescate CICO (DAS 2015):</b> <b>bisturí n.º 10</b>, <b>bougie</b> y{" "}
+          <b>Set mínimo de rescate CICO (DAS 2025):</b> <b>bisturí n.º 10</b>, <b>bougie</b> y{" "}
           <b>tubo endotraqueal de 6.0 mm de diámetro interno</b> con balón. La técnica{" "}
           <b>scalpel-bougie-tube</b> es la de elección por su alta tasa de éxito. No cambiar de plan a mitad
           de camino: comprometerse con la cricotiroidotomía y ejecutarla.
@@ -403,7 +394,7 @@ export default function DASIntubacionDificilPage() {
           rows={[
             ["A", "Laringoscopia / intubación (VL, bougie, BURP)", "Máx. 3 + 1 intentos", "Declarar intubación fallida → B"],
             ["B", "Dispositivo supraglótico 2ª generación", "Máx. 3 intentos", "Declarar fallo → C"],
-            ["C", "Ventilación con mascarilla facial ± relajar", "Optimizar; despertar si ventila", "No oxigena → declarar CICO → D"],
+            ["C", "Ventilación con mascarilla facial ± relajar", "Optimizar; si ventila, despertar o FONA con apoyo sénior", "No oxigena → declarar CICO → D"],
             ["D", "Cricotiroidotomía quirúrgica (scalpel-bougie-tube)", "Bisturí n.º 10 · bougie · tubo 6.0 DI", "Acceso frontal + capnografía"],
           ]}
         />
@@ -418,8 +409,9 @@ export default function DASIntubacionDificilPage() {
       <Section n="06" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
+          <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
           <li>Frerk C, Mitchell VS, McNarry AF, Mendonca C, Bhagrath R, Patel A, O&apos;Sullivan EP, Woodall NM, Ahmad I; Difficult Airway Society intubation guidelines working group. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
         </ol>
       </Section>
@@ -428,19 +420,19 @@ export default function DASIntubacionDificilPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// algoritmo y límites de la guía Difficult Airway Society 2015 (Frerk C, BJA 2015)"}
+          {"Algoritmo y límites de la guía Difficult Airway Society 2025 (Ahmad I, BJA 2026) y su versión de 2015"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, entrenamiento práctico ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, entrenamiento práctico ni protocolo institucional"}
           <br />
-          {"// el algoritmo se entrena en simulación ANTES de necesitarlo: leerlo por primera vez durante un CICO es tarde"}
+          {"El algoritmo se entrena en simulación ANTES de necesitarlo: leerlo por primera vez durante un CICO es tarde"}
           <br />
-          {"// declarar el fracaso a tiempo salva más vías aéreas que cualquier laringoscopio"}
+          Declarar el fracaso a tiempo salva más vías aéreas que cualquier laringoscopio
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

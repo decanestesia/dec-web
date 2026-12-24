@@ -20,6 +20,7 @@ import { DosingSection } from "./DosingSection";
 import { AdministrationSection } from "./AdministrationSection";
 import ProGate from "@/components/ProGate";
 import { PRO_FEATURES } from "@/lib/gating";
+import { AnotarReciente } from "@/components/Recientes";
 
 export async function generateStaticParams() {
   const catalog = loadCatalogSync();
@@ -27,6 +28,8 @@ export async function generateStaticParams() {
 }
 
 export const revalidate = 300;
+
+const SEVERIDAD: Record<string, string> = { mild: "Leve", moderate: "Moderado", severe: "Grave", serious: "Grave", "life-threatening": "Potencialmente mortal", fatal: "Mortal" };
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -80,6 +83,7 @@ export default async function DrugDetailPage({ params }: Props) {
         margin: "0 auto",
       }}
     >
+      <AnotarReciente nombre={drug.name} href={`/farmacos/${slugify(drug.name)}`} />
       {/* Breadcrumb */}
       <nav
         className="mono"
@@ -88,7 +92,7 @@ export default async function DrugDetailPage({ params }: Props) {
           alignItems: "center",
           gap: "0.4rem",
           marginBottom: "1.5rem",
-          fontSize: "0.65rem",
+          fontSize: "0.82rem",
           color: "var(--text-3)",
           flexWrap: "wrap",
         }}
@@ -97,18 +101,18 @@ export default async function DrugDetailPage({ params }: Props) {
           href="/farmacos"
           style={{ color: "var(--accent)", textDecoration: "none" }}
         >
-          fármacos
+          Fármacos
         </Link>
         <span>/</span>
-        <span>{drug.category.toLowerCase()}</span>
+        <span>{drug.category}</span>
         <span>/</span>
-        <span style={{ color: "var(--text-1)" }}>{drug.name.toLowerCase()}</span>
+        <span style={{ color: "var(--text-1)" }}>{drug.name}</span>
       </nav>
 
       {/* Header */}
       <header style={{ marginBottom: "1.5rem" }}>
         <div style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem" }}>
-          <span style={{ fontSize: "1.8rem" }}>{drug.category_icon}</span>
+          
           <div style={{ flex: 1 }}>
             <h1 style={{ fontSize: "1.6rem", fontWeight: 700, lineHeight: 1.2 }}>
               {drug.name}
@@ -118,7 +122,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.65rem",
+                  fontSize: "0.82rem",
                   marginTop: "0.25rem",
                 }}
               >
@@ -128,11 +132,9 @@ export default async function DrugDetailPage({ params }: Props) {
             <div style={{ display: "flex", gap: "0.35rem", marginTop: "0.5rem", flexWrap: "wrap" }}>
               <span className="tag tag-accent">{drug.category}</span>
               {drug.infusion && drug.infusion.length > 0 && (
-                <span className="tag tag-accent mono">CALC</span>
+                <span className="tag tag-accent mono">Con calculadora</span>
               )}
-              {showMolecular && (
-                <span className="tag tag-accent mono">MOL</span>
-              )}
+              
               {showInteractions && (
                 <span
                   className="tag mono"
@@ -142,7 +144,7 @@ export default async function DrugDetailPage({ params }: Props) {
                     background: "transparent",
                   }}
                 >
-                  {hasContraindicatedInteraction ? "⚠ CI" : "INT"}
+                  {hasContraindicatedInteraction ? "Interacción contraindicada" : "Con interacciones"}
                 </span>
               )}
             </div>
@@ -168,7 +170,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 boxShadow: "0 0 6px var(--red)",
               }}
             />
-            ADVERTENCIA DE CAJA NEGRA — FDA
+            Advertencia de recuadro negro (FDA)
           </div>
           <div className="panel-body">
             {blackBoxWarnings.map((w, i) => (
@@ -176,7 +178,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 key={i}
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.7,
                   marginBottom:
                     i < blackBoxWarnings.length - 1 ? "0.5rem" : 0,
@@ -191,11 +193,11 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Description */}
       {drug.description && (
-        <Section title="DESCRIPCIÓN CLÍNICA">
+        <Section title="Descripción clínica">
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.85rem",
+              fontSize: "0.95rem",
               lineHeight: 1.7,
             }}
           >
@@ -206,11 +208,11 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Mechanism */}
       {drug.mechanism_of_action && (
-        <Section title="MECANISMO DE ACCIÓN">
+        <Section title="Mecanismo de acción">
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.85rem",
+              fontSize: "0.95rem",
               lineHeight: 1.7,
             }}
           >
@@ -230,7 +232,7 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Infusion calculator */}
       {drug.infusion && drug.infusion.length > 0 && (
-        <Section title="CALCULADORA DE INFUSIÓN">
+        <Section title="Calculadora de infusión">
           <InfusionCalculator
             drugName={drug.name}
             entries={drug.infusion}
@@ -242,7 +244,7 @@ export default async function DrugDetailPage({ params }: Props) {
           un no-Pro no ve esta sección; el paywall único vive en Farmacología. */}
       {showMolecular && detail?.molecular && (
         <ProGate feature={PRO_FEATURES.EXPANDED_DRUG_DETAIL} fallback={null}>
-          <Section title="ESTRUCTURA QUÍMICA">
+          <Section title="Estructura química">
             <MolecularSection
               drugName={drug.name}
               molecular={detail.molecular}
@@ -255,7 +257,7 @@ export default async function DrugDetailPage({ params }: Props) {
           (sin fallback → <Paywall/>) que cubre farmacología+molecular+marcas. */}
       {detail && detail.pharmacology.length > 0 && (
         <ProGate feature={PRO_FEATURES.EXPANDED_DRUG_DETAIL}>
-        <Section title="FARMACOLOGÍA">
+        <Section title="Farmacología">
           <div className="panel">
             <div className="panel-body" style={{ padding: 0 }}>
               {detail.pharmacology.map((p, i) => (
@@ -277,7 +279,7 @@ export default async function DrugDetailPage({ params }: Props) {
                   <span
                     style={{
                       color: "var(--text-0)",
-                      fontSize: "0.78rem",
+                      fontSize: "0.9rem",
                       textAlign: "right",
                       flex: 1,
                       minWidth: 0,
@@ -289,7 +291,7 @@ export default async function DrugDetailPage({ params }: Props) {
                         className="mono"
                         style={{
                           color: "var(--text-3)",
-                          fontSize: "0.65rem",
+                          fontSize: "0.82rem",
                           marginTop: "0.25rem",
                         }}
                       >
@@ -310,8 +312,8 @@ export default async function DrugDetailPage({ params }: Props) {
         <Section
           title={
             hasContraindicatedInteraction
-              ? "⚠ INTERACCIONES — INCLUYE CONTRAINDICADAS"
-              : "INTERACCIONES FARMACOLÓGICAS"
+              ? "Interacciones (incluye contraindicadas)"
+              : "Interacciones"
           }
         >
           <InteractionsSection
@@ -323,7 +325,7 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Adverse effects */}
       {detail && detail.adverse_effects.length > 0 && (
-        <Section title="EFECTOS ADVERSOS">
+        <Section title="Efectos adversos">
           <div className="panel">
             <div className="panel-body" style={{ padding: 0 }}>
               {sortAdverseEffects(detail.adverse_effects).map((ae, i) => (
@@ -342,11 +344,10 @@ export default async function DrugDetailPage({ params }: Props) {
                     title={ae.severity ?? ""}
                     style={{
                       flexShrink: 0,
-                      fontSize: "0.55rem",
+                      fontSize: "0.78rem",
                       fontWeight: 700,
-                      letterSpacing: "0.05em",
-                      textTransform: "uppercase",
-                      padding: "0.15rem 0.35rem",
+                      borderRadius: 6,
+                      padding: "0.15rem 0.45rem",
                       border: "1px solid",
                       borderColor: ae.severity
                         ? SEVERITY_COLOR[ae.severity]
@@ -358,13 +359,13 @@ export default async function DrugDetailPage({ params }: Props) {
                       textAlign: "center",
                     }}
                   >
-                    {(ae.severity ?? "?").slice(0, 4)}
+                    {ae.severity ? SEVERIDAD[ae.severity] ?? ae.severity : "Sin clasificar"}
                   </span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div
                       style={{
                         color: "var(--text-0)",
-                        fontSize: "0.78rem",
+                        fontSize: "0.9rem",
                         lineHeight: 1.4,
                       }}
                     >
@@ -374,7 +375,7 @@ export default async function DrugDetailPage({ params }: Props) {
                       className="mono"
                       style={{
                         color: "var(--text-3)",
-                        fontSize: "0.6rem",
+                        fontSize: "0.78rem",
                         marginTop: "0.15rem",
                       }}
                     >
@@ -396,7 +397,7 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Warnings & contraindications */}
       {otherWarnings.length > 0 && (
-        <Section title="ADVERTENCIAS Y CONTRAINDICACIONES">
+        <Section title="Advertencias y contraindicaciones">
           <div style={{ display: "grid", gap: "0.5rem" }}>
             {sortWarnings(otherWarnings).map((w, i) => (
               <div
@@ -429,12 +430,12 @@ export default async function DrugDetailPage({ params }: Props) {
                       background: "transparent",
                     }}
                   >
-                    {w.is_contraindication ? "CI" : "WARN"}
+                    {w.is_contraindication ? "Contraindicación" : "Advertencia"}
                   </span>
                   <p
                     style={{
                       color: "var(--text-1)",
-                      fontSize: "0.78rem",
+                      fontSize: "0.9rem",
                       lineHeight: 1.6,
                       flex: 1,
                     }}
@@ -450,7 +451,7 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Pregnancy & lactation */}
       {detail && detail.pregnancy && (
-        <Section title="EMBARAZO Y LACTANCIA">
+        <Section title="Embarazo y lactancia">
           <div className="panel">
             <div
               className="panel-body"
@@ -464,7 +465,7 @@ export default async function DrugDetailPage({ params }: Props) {
                     style={{
                       padding: "0.15rem 0.5rem",
                       fontWeight: 700,
-                      fontSize: "0.7rem",
+                      fontSize: "0.82rem",
                       color: "#000",
                       background: pregnancyColor(
                         detail.pregnancy.fda_old_category
@@ -479,7 +480,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.78rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                   }}
                 >
@@ -490,7 +491,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.78rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     paddingTop: "0.5rem",
                     borderTop: "1px solid var(--border)",
@@ -511,14 +512,14 @@ export default async function DrugDetailPage({ params }: Props) {
           único ya se muestra en la sección Farmacología. */}
       {detail && detail.brands.length > 0 && (
         <ProGate feature={PRO_FEATURES.EXPANDED_DRUG_DETAIL} fallback={null}>
-        <Section title="MARCAS COMERCIALES">
+        <Section title="Marcas comerciales">
           <div className="info-grid">
             {detail.brands.map((b, i) => (
               <div key={i}>
                 <span
                   style={{
                     color: "var(--text-0)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 600,
                   }}
                 >
@@ -526,7 +527,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 </span>
                 <span
                   className="mono"
-                  style={{ color: "var(--text-3)", fontSize: "0.6rem" }}
+                  style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
                 >
                   {b.manufacturer}
                   {b.country && ` · ${b.country}`}
@@ -540,7 +541,7 @@ export default async function DrugDetailPage({ params }: Props) {
 
       {/* Related */}
       {related.length > 0 && (
-        <Section title={`OTROS ${drug.category.toUpperCase()}`}>
+        <Section title={`Más en ${drug.category}`}>
           <div
             className="grid-panel"
             style={{
@@ -562,7 +563,7 @@ export default async function DrugDetailPage({ params }: Props) {
                 <div
                   style={{
                     color: "var(--text-0)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 500,
                   }}
                 >
@@ -572,7 +573,7 @@ export default async function DrugDetailPage({ params }: Props) {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.6rem",
+                    fontSize: "0.78rem",
                     marginTop: "0.2rem",
                   }}
                 >
@@ -596,11 +597,11 @@ export default async function DrugDetailPage({ params }: Props) {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.65rem",
+              fontSize: "0.82rem",
               lineHeight: 1.7,
             }}
           >
-            ⚕️ Información de referencia clínica. Verifique dosis, dilución y
+            Información de referencia clínica. Verifica dosis, dilución y
             vía antes de administrar. No sustituye el juicio profesional ni la
             ficha técnica oficial.{" "}
             <Link
@@ -631,10 +632,9 @@ function Section({
     <section style={{ marginBottom: "1.5rem" }}>
       <h2
         style={{
-          fontSize: "0.6rem",
-          fontWeight: 600,
-          letterSpacing: "0.12em",
-          color: "var(--text-3)",
+          fontSize: "1.1rem",
+          fontWeight: 650,
+          color: "var(--text-0)",
           marginBottom: "0.6rem",
           paddingBottom: "0.35rem",
           borderBottom: "1px solid var(--border)",

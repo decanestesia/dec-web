@@ -187,7 +187,7 @@ export function renderMarkdown(md: string): ReactNode {
             background: COLOR.bg2,
             border: `1px solid ${COLOR.border}`,
             padding: "0.85rem 1rem",
-            fontSize: "0.72rem",
+            fontSize: "0.82rem",
             color: COLOR.accent,
             overflowX: "auto",
             margin: "0 0 1rem",
@@ -209,7 +209,7 @@ export function renderMarkdown(md: string): ReactNode {
           ? { fontSize: "1.45rem", fontWeight: 800, color: COLOR.text0, margin: "2rem 0 0.85rem", lineHeight: 1.25 }
           : level === 2
             ? { fontSize: "1.15rem", fontWeight: 700, color: COLOR.text0, margin: "2rem 0 0.75rem" }
-            : { fontSize: "0.98rem", fontWeight: 700, color: COLOR.text0, margin: "1.5rem 0 0.6rem" };
+            : { fontSize: "1rem", fontWeight: 700, color: COLOR.text0, margin: "1.5rem 0 0.6rem" };
       const Tag = (`h${Math.min(level + 1, 6)}` as unknown) as keyof React.JSX.IntrinsicElements;
       blocks.push(
         <Tag key={`blk${key++}`} style={style}>
@@ -236,7 +236,7 @@ export function renderMarkdown(md: string): ReactNode {
             paddingLeft: "1rem",
             margin: "1.25rem 0",
             color: COLOR.text2,
-            fontSize: "0.85rem",
+            fontSize: "0.95rem",
             fontStyle: "italic",
           }}
         >
@@ -256,7 +256,7 @@ export function renderMarkdown(md: string): ReactNode {
       blocks.push(
         <ol
           key={`blk${key++}`}
-          style={{ margin: "0 0 1rem", paddingLeft: "1.3rem", color: COLOR.text1, fontSize: "0.88rem", lineHeight: 1.7 }}
+          style={{ margin: "0 0 1rem", paddingLeft: "1.3rem", color: COLOR.text1, fontSize: "0.95rem", lineHeight: 1.7 }}
         >
           {items.map((it, ix) => (
             <li key={ix} style={{ marginBottom: "0.4rem" }}>
@@ -278,7 +278,7 @@ export function renderMarkdown(md: string): ReactNode {
       blocks.push(
         <ul
           key={`blk${key++}`}
-          style={{ margin: "0 0 1rem", paddingLeft: "1.1rem", color: COLOR.text1, fontSize: "0.88rem", lineHeight: 1.7 }}
+          style={{ margin: "0 0 1rem", paddingLeft: "1.1rem", color: COLOR.text1, fontSize: "0.95rem", lineHeight: 1.7 }}
         >
           {items.map((it, ix) => (
             <li key={ix} style={{ marginBottom: "0.4rem" }}>
@@ -320,7 +320,7 @@ export function renderMarkdown(md: string): ReactNode {
           {imgOnly[1] && (
             <figcaption
               className="mono"
-              style={{ color: COLOR.text3, fontSize: "0.66rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
+              style={{ color: COLOR.text3, fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
             >
               {imgOnly[1]}
             </figcaption>
@@ -349,7 +349,7 @@ export function renderMarkdown(md: string): ReactNode {
     blocks.push(
       <p
         key={`blk${key++}`}
-        style={{ color: COLOR.text1, fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}
+        style={{ color: COLOR.text1, fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}
       >
         {renderInline(paraLines.join(" "), `p${key}`)}
       </p>

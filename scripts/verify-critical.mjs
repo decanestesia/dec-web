@@ -356,23 +356,33 @@ function trimNumber(v) {
 }
 function computedDose(drug, weightKg) {
   if (drug.perKg == null) return drug.adultDose;
+  if (drug.adultFixed != null && weightKg >= 40) {
+    return `${trimNumber(drug.adultFixed)} ${drug.unit} (adulto)`;
+  }
   const raw = drug.perKg * weightKg;
+  const tope = drug.pedMax ?? drug.maxDose;
   let d = raw;
-  if (drug.maxDose != null) d = Math.min(d, drug.maxDose);
+  if (tope != null) d = Math.min(d, tope);
+  if (drug.minDose != null) d = Math.max(d, drug.minDose);
   let rounded;
   if (d < 1) rounded = Math.round(d * 100) / 100;
   else if (d < 10) rounded = Math.round(d * 10) / 10;
   else rounded = Math.round(d);
-  const capped = drug.maxDose != null && raw >= drug.maxDose ? " (máx)" : "";
+  const capped =
+    tope != null && raw >= tope
+      ? " (máx)"
+      : drug.minDose != null && raw < drug.minDose
+        ? " (mín)"
+        : "";
   return `${trimNumber(rounded)} ${drug.unit}${capped}`;
 }
 
 // Réplica de las entradas relevantes (valores clonados de CodigoClient.tsx).
 const DRUGS = {
-  adrenalinaParo: { name: "Adrenalina (paro)", perKg: 0.01, unit: "mg", maxDose: 1, adultDose: "1 mg c/3-5 min" },
-  amiodaronaParo: { name: "Amiodarona (paro)", perKg: 5, unit: "mg", maxDose: 300, adultDose: "300 mg, luego 150 mg" },
-  atropina: { name: "Atropina", perKg: 0.02, unit: "mg", maxDose: 1, adultDose: "0.5-1 mg" },
-  adenosina: { name: "Adenosina", perKg: 0.1, unit: "mg", maxDose: 6, adultDose: "6 mg" },
+  adrenalinaParo: { name: "Adrenalina (paro)", perKg: 0.01, unit: "mg", maxDose: 1, adultFixed: 1, adultDose: "1 mg c/3-5 min" },
+  amiodaronaParo: { name: "Amiodarona (paro)", perKg: 5, unit: "mg", maxDose: 300, adultFixed: 300, adultDose: "300 mg, luego 150 mg" },
+  atropina: { name: "Atropina", perKg: 0.02, unit: "mg", maxDose: 1, minDose: 0.1, pedMax: 0.5, adultFixed: 1, adultDose: "1 mg c/3-5 min" },
+  adenosina: { name: "Adenosina", perKg: 0.1, unit: "mg", maxDose: 6, adultFixed: 6, adultDose: "6 mg, luego 12 mg" },
   calcio: { name: "Calcio (cloruro)", perKg: 10, unit: "mg", maxDose: 1000, adultDose: "0.5-1 g" },
   succinilcolina: { name: "Succinilcolina", perKg: 1.5, unit: "mg", maxDose: null, adultDose: "1-1.5 mg/kg" },
   hidrocortisona: { name: "Hidrocortisona", perKg: null, unit: "mg", maxDose: null, adultDose: "200 mg" },
@@ -380,40 +390,32 @@ const DRUGS = {
 
 const W = 88; // kg — paciente del enunciado
 
-// --- Adrenalina en paro, 88 kg ---
-// ANCLA: 0.01 mg/kg · 88 = 0.88 mg (bajo el tope de 1 mg → sin "máx").
-// Fuente dosis: EmergencyDrugData.swift (paridad) · ACLS/PALS.
+// --- Adulto (≥ 40 kg): dosis FIJA de paro, nunca mg/kg ---
+// Un adulto de 70 kg con 0.01 mg/kg recibiría 0.7 mg de adrenalina en vez de 1 mg.
 {
-  const raw = DRUGS.adrenalinaParo.perKg * W;
-  assertNear("Adrenalina paro 88 kg (numérico)", raw, 0.88, 1e-9, " mg");
-  assertEq("Adrenalina paro 88 kg (texto)", computedDose(DRUGS.adrenalinaParo, W), "0.88 mg");
+  for (const kg of [40, 70, W, 120]) {
+    assertEq(`Adrenalina paro ${kg} kg`, computedDose(DRUGS.adrenalinaParo, kg), "1 mg (adulto)");
+    assertEq(`Amiodarona paro ${kg} kg`, computedDose(DRUGS.amiodaronaParo, kg), "300 mg (adulto)");
+    assertEq(`Atropina ${kg} kg`, computedDose(DRUGS.atropina, kg), "1 mg (adulto)");
+    assertEq(`Adenosina ${kg} kg`, computedDose(DRUGS.adenosina, kg), "6 mg (adulto)");
+  }
 }
 
-// --- Tope de adrenalina: a 120 kg se capa a 1 mg con etiqueta "(máx)" ---
+// --- Niño (< 40 kg): por peso, con mínimo y máximo pediátricos ---
 {
-  assertEq("Adrenalina 120 kg respeta tope 1 mg", computedDose(DRUGS.adrenalinaParo, 120), "1 mg (máx)");
+  assertEq("Adrenalina 10 kg", computedDose(DRUGS.adrenalinaParo, 10), "0.1 mg");
+  assertEq("Adrenalina 3 kg", computedDose(DRUGS.adrenalinaParo, 3), "0.03 mg");
+  assertEq("Amiodarona 20 kg", computedDose(DRUGS.amiodaronaParo, 20), "100 mg");
+  assertEq("Atropina 3 kg respeta el mínimo", computedDose(DRUGS.atropina, 3), "0.1 mg (mín)");
+  assertEq("Atropina 10 kg", computedDose(DRUGS.atropina, 10), "0.2 mg");
+  assertEq("Atropina 30 kg respeta el máximo pediátrico", computedDose(DRUGS.atropina, 30), "0.5 mg (máx)");
+  assertEq("Adenosina 20 kg", computedDose(DRUGS.adenosina, 20), "2 mg");
 }
 
-// --- Amiodarona: 5 mg/kg pero tope 300 mg ---
-// A 88 kg: 5·88 = 440 mg → capado a 300 mg (máx). El tope clínico DEBE
-// respetarse (una amiodarona de 440 mg en bolo sería sobredosis).
+// --- Otros ---
 {
-  const raw = DRUGS.amiodaronaParo.perKg * W; // 440
-  assertTrue("Amiodarona raw supera el tope (440>300)", raw > DRUGS.amiodaronaParo.maxDose);
-  assertEq("Amiodarona 88 kg capada a 300 mg", computedDose(DRUGS.amiodaronaParo, W), "300 mg (máx)");
-}
-
-// --- Otros topes clínicos ---
-{
-  // Atropina 0.02·88 = 1.76 → tope 1 mg.
-  assertEq("Atropina 88 kg capada a 1 mg", computedDose(DRUGS.atropina, W), "1 mg (máx)");
-  // Adenosina 0.1·88 = 8.8 → tope 6 mg.
-  assertEq("Adenosina 88 kg capada a 6 mg", computedDose(DRUGS.adenosina, W), "6 mg (máx)");
-  // Calcio 10·88 = 880 mg (bajo el tope 1000 → sin máx).
   assertEq("Calcio 88 kg = 880 mg (sin tope)", computedDose(DRUGS.calcio, W), "880 mg");
-  // Succinilcolina 1.5·88 = 132 mg (sin tope).
   assertEq("Succinilcolina 88 kg = 132 mg (sin tope)", computedDose(DRUGS.succinilcolina, W), "132 mg");
-  // Hidrocortisona: perKg null → devuelve dosis fija de adulto.
   assertEq("Hidrocortisona (perKg null) → dosis fija adulto", computedDose(DRUGS.hidrocortisona, W), "200 mg");
 }
 
@@ -452,8 +454,10 @@ section("3b. Guarda anti-deriva (fingerprint de CodigoClient.tsx)");
     ['Adrenalina (paro) perKg 0.01 / max 1', /"Adrenalina \(paro\)"[^}]*perKg:\s*0\.01[^}]*maxDose:\s*1\b/],
     ['Amiodarona (paro) perKg 5 / max 300', /"Amiodarona \(paro\)"[^}]*perKg:\s*5\b[^}]*maxDose:\s*300\b/],
     ['Atropina perKg 0.02 / max 1', /"Atropina"[^}]*perKg:\s*0\.02[^}]*maxDose:\s*1\b/],
-    ['computedDose usa Math.min(d, maxDose)', /Math\.min\(d,\s*drug\.maxDose\)/],
-    ['computedDose etiqueta "(máx)"', /raw\s*>=\s*drug\.maxDose/],
+    ['computedDose usa el tope pediátrico o maxDose', /drug\.pedMax \?\? drug\.maxDose[\s\S]{0,80}Math\.min\(d,\s*tope\)/],
+    ['computedDose da dosis fija desde 40 kg', /drug\.adultFixed != null && weightKg >= 40/],
+    ['computedDose respeta el mínimo', /Math\.max\(d,\s*drug\.minDose\)/],
+    ['computedDose etiqueta "(máx)"', /raw\s*>=\s*tope/],
   ];
   for (const [name, re] of anchors) {
     assertTrue(`ancla presente: ${name}`, re.test(src), "el fuente cambió — resincroniza la réplica de la sección 3");

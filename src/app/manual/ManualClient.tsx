@@ -52,21 +52,18 @@ export function ManualClient() {
   return (
     <div className="wrap" style={{ paddingTop: "2rem", paddingBottom: "4rem", maxWidth: 900 }}>
       {/* ── Encabezado ─────────────────────────────────────────────── */}
-      <div className="prompt mono blink" style={{ marginBottom: "1rem" }}>
-        <b>$</b> man dec
-      </div>
 
       <header style={{ marginBottom: "1.5rem" }}>
         <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: "0.6rem" }}>
           Manual del sistema
         </h1>
-        <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.6, maxWidth: 640 }}>
+        <p style={{ color: "var(--text-1)", fontSize: "1rem", lineHeight: 1.6, maxWidth: 640 }}>
           Índice vivo de DEC. Cada módulo del sistema —qué es, qué hace y cómo se usa— generado
           automáticamente del registro central de secciones. Si agregamos o cambiamos una
           herramienta, este manual se actualiza solo.
         </p>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", marginTop: "0.5rem", opacity: 0.6 }}>
-          {"// una sola fuente de verdad · navbar, portada y manual derivan de aquí"}
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.5rem", }}>
+          Una sola fuente de verdad · navbar, portada y manual derivan de aquí
         </p>
       </header>
 
@@ -77,19 +74,19 @@ export function ManualClient() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="filtrar el manual… (ej: crisis, propofol, RCRI, eeg)"
+          placeholder="Filtrar el manual… (ej: crisis, propofol, RCRI, eeg)"
           aria-label="Filtrar secciones del manual"
           autoComplete="off"
         />
       </div>
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", marginBottom: "1.75rem" }}>
+      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginBottom: "1.75rem" }}>
         {shown === total ? `${total} secciones` : `${shown} de ${total} secciones`}
       </p>
 
       {/* ── Sin resultados ─────────────────────────────────────────── */}
       {groups.length === 0 && (
         <div className="panel" style={{ padding: "1.5rem", textAlign: "center" }}>
-          <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.8rem" }}>
+          <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.9rem" }}>
             sin coincidencias para <span style={{ color: "var(--accent)" }}>&quot;{query}&quot;</span>
           </p>
         </div>
@@ -99,10 +96,10 @@ export function ManualClient() {
       {groups.map(({ cat, items }) => (
         <section key={cat.key} style={{ marginBottom: "2.5rem" }}>
           <div style={{ marginBottom: "0.9rem", borderBottom: "1px solid var(--border)", paddingBottom: "0.5rem" }}>
-            <h2 className="mono" style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--accent)" }}>
+            <h2 className="mono" style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--accent)" }}>
               {cat.label}
             </h2>
-            <p style={{ color: "var(--text-3)", fontSize: "0.72rem", marginTop: "0.25rem" }}>{cat.desc}</p>
+            <p style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.25rem" }}>{cat.desc}</p>
           </div>
 
           <div style={{ display: "grid", gap: "1px", background: "var(--border)", border: "1px solid var(--border)" }}>
@@ -119,7 +116,7 @@ export function ManualClient() {
           <span className="dot" style={{ background: "var(--amber)", boxShadow: "0 0 6px var(--amber)" }} /> nota
         </div>
         <div className="panel-body">
-          <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.68rem", lineHeight: 1.7 }}>
+          <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
             DEC es una herramienta de apoyo a la decisión clínica. Verifica siempre dosis, dilución y
             vía antes de tocar al paciente — la firma en la hoja de anestesia sigue siendo tuya.
           </p>
@@ -142,21 +139,21 @@ function ManualEntry({ section: s }: { section: Section }) {
           {s.icon && <span style={{ fontSize: "1.05rem" }}>{s.icon}</span>}
           <span
             style={{
-              fontSize: "0.92rem",
+              fontSize: "1rem",
               fontWeight: 700,
               color: s.urgent ? "var(--red)" : "var(--text-0)",
             }}
           >
             {s.title}
           </span>
-          <code className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem" }}>{s.slug}</code>
+          <code className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>{s.slug}</code>
           {s.isNew && (
-            <span className="tag tag-accent mono" style={{ fontSize: "0.5rem" }}>nuevo</span>
+            <span className="tag tag-accent mono" style={{ fontSize: "0.78rem" }}>nuevo</span>
           )}
           {s.urgent && (
             <span
               className="tag mono"
-              style={{ fontSize: "0.5rem", color: "var(--red)", borderColor: "var(--red)", background: "transparent" }}
+              style={{ fontSize: "0.78rem", color: "var(--red)", borderColor: "var(--red)", background: "transparent" }}
             >
               crisis
             </span>
@@ -164,7 +161,7 @@ function ManualEntry({ section: s }: { section: Section }) {
         </div>
 
         {/* Descripción del manual */}
-        <p style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65, marginBottom: "0.55rem" }}>
+        <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65, marginBottom: "0.55rem" }}>
           {s.manual}
         </p>
 
@@ -185,8 +182,7 @@ function ManualEntry({ section: s }: { section: Section }) {
                 key={p}
                 className="mono"
                 style={{
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.04em",
+                  fontSize: "0.78rem",
                   color: "var(--text-3)",
                   border: "1px solid var(--border-hi)",
                   padding: "1px 5px",
@@ -197,7 +193,7 @@ function ManualEntry({ section: s }: { section: Section }) {
               </span>
             ))}
           </div>
-          <span className="mono" style={{ color: "var(--accent)", fontSize: "0.66rem" }}>abrir →</span>
+          <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>abrir →</span>
         </div>
       </Link>
     </div>

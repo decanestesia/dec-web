@@ -22,7 +22,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Bloqueos regionales — referencia guiada por ecografía · DEC",
+  title: "Bloqueos regionales — referencia guiada por ecografía",
   description:
     "Referencia estructurada de bloqueos regionales guiados por ecografía: TAP (15-20 mL/lado), ESP erector espinae (20-30 mL), PECS I/II y serrato (10-20 mL), cuadrado lumbar, interescalénico (10-20 mL, ojo n. frénico), supraclavicular/infraclavicular/axilar, femoral y canal aductor (15-20 mL), ciático poplíteo, paravertebral. Dosis máximas de anestésico local (ropivacaína ~3 mg/kg, bupivacaína ~2 mg/kg, lidocaína 4.5/7 mg/kg), aspiración, dosis test, monitorización y kit de emulsión lipídica para LAST. Guías ASRA y NYSORA.",
   openGraph: {
@@ -57,8 +57,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -85,9 +85,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -106,7 +104,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -141,7 +139,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -153,7 +151,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -163,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -176,31 +174,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function BloqueosRegionalesPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat bloqueos-regionales.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Bloqueos regionales — referencia
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           plano · indicación · volumen típico · dosis máxima de AL · aspiración · dosis test · lípidos para LAST
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// la aguja va donde ves la punta, no donde crees que está: sin punta en pantalla, no inyectes"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">ASRA</span>
           <span className="tag tag-muted">NYSORA</span>
           <span className="tag tag-muted">Miller</span>
@@ -604,15 +594,15 @@ export default function BloqueosRegionalesPage() {
             ["1 · Parar y pedir ayuda", "Detener la inyección; pedir ayuda y el kit de emulsión lipídica."],
             ["2 · Vía aérea / O₂", "O₂ 100%, ventilar; evitar hipoxia, hipercapnia y acidosis (potencian la toxicidad)."],
             ["3 · Controlar convulsiones", "Benzodiacepina (midazolam); evitar dosis altas de propofol si hay inestabilidad CV."],
-            ["4 · Emulsión lipídica 20%", "Bolo 1.5 mL/kg (peso magro) en ~2–3 min, luego infusión 0.25 mL/kg/min. Repetir el bolo 1–2 veces si persiste el colapso y ↑ la infusión a 0.5 mL/kg/min."],
+            ["4 · Emulsión lipídica 20%", "≥ 70 kg: 100 mL en 2–3 min y luego 200–250 mL en 15–20 min. < 70 kg: 1.5 mL/kg en 2–3 min y luego 0.25 mL/kg/min. Si sigue inestable, repetir el bolo o duplicar la infusión."],
+            ["4b · Mantener", "Continuar la infusión ≥ 15 min tras la estabilidad hemodinámica."],
             ["5 · Soporte CV / RCP", "RCP si paro; adrenalina en dosis REDUCIDAS (≤ 1 mcg/kg); evitar vasopresina, bloqueadores de canales de Ca/β y anestésicos locales."],
             ["6 · Tras estabilizar", "Monitorización prolongada (≥ 4–6 h; más si hubo inestabilidad CV); considerar bypass cardiopulmonar si refractario."],
           ]}
         />
-        <Src>Neal JM, et al. ASRA LAST Checklist / Advisory. Reg Anesth Pain Med 2018;43(2):113-123.</Src>
+        <Src>Neal JM, et al. ASRA LAST checklist: 2020 version. Reg Anesth Pain Med 2021;46(1):81-82. PMID 33148630 · doi:10.1136/rapm-2020-101986 · Neal JM, et al. Reg Anesth Pain Med 2018;43(2):113-123. PMID 29356773 · doi:10.1097/aap.0000000000000720</Src>
         <Callout variant="danger">
-          <b>Emulsión lipídica: bolo 1.5 mL/kg + infusión 0.25 mL/kg/min.</b> Límite superior sugerido
-          ~12 mL/kg. En el paro por LAST, la adrenalina se usa en <b>dosis bajas</b> (≤ 1 mcg/kg) y se{" "}
+          <b>Emulsión lipídica: ≥ 70 kg, 100 mL en bolo; &lt; 70 kg, 1.5 mL/kg.</b> Dosis máxima 12 mL/kg. En el paro por LAST, la adrenalina se usa en <b>dosis bajas</b> (≤ 1 mcg/kg) y se{" "}
           <b>evita</b> vasopresina; la RCP puede requerir ser prolongada. Tener el kit y su dosis
           calculada por peso <b>antes</b> de cada bloqueo.
         </Callout>
@@ -622,7 +612,7 @@ export default function BloqueosRegionalesPage() {
       <Section n="14" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Neal JM, Barrington MJ, Fettiplace MR, et al. The Third American Society of Regional Anesthesia and Pain Medicine Practice Advisory on Local Anesthetic Systemic Toxicity (LAST). Reg Anesth Pain Med 2018;43(2):113-123.</li>
           <li>Hadzic A (ed.). Hadzic&apos;s Textbook of Regional Anesthesia and Acute Pain Management (NYSORA), 2.ª ed. New York: McGraw-Hill; 2017.</li>
@@ -638,19 +628,19 @@ export default function BloqueosRegionalesPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// volúmenes y dosis de literatura aceptada (ASRA · NYSORA · Miller · Stoelting)"}
+          {"Volúmenes y dosis de literatura aceptada (ASRA · NYSORA · Miller · Stoelting)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, ecoguía en tiempo real ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, ecoguía en tiempo real ni protocolo institucional"}
           <br />
-          {"// el volumen del rango NO manda: manda la dosis en mg/kg — calcúlala antes de cargar la jeringa"}
+          {"El volumen del rango NO manda: manda la dosis en mg/kg — calcúlala antes de cargar la jeringa"}
           <br />
-          {"// lípidos al 20% en la sala ANTES del bloqueo: el mejor momento para tenerlos no es cuando ya convulsiona"}
+          Lípidos al 20% en la sala ANTES del bloqueo: el mejor momento para tenerlos no es cuando ya convulsiona
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

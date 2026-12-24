@@ -39,14 +39,14 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <div className="wrap" style={{ paddingTop: "2rem", paddingBottom: "3rem", maxWidth: 720, margin: "0 auto" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-        <Link href="/blog" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
+        <Link href="/blog" className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem", textDecoration: "none" }}>
           ← /blog
         </Link>
         {mayPublish && post.source === "supabase" && (
           <Link
             href={`/blog/editar/${post.id}`}
             className="mono"
-            style={{ color: "var(--accent)", fontSize: "0.7rem", textDecoration: "none" }}
+            style={{ color: "var(--accent)", fontSize: "0.82rem", textDecoration: "none" }}
           >
             editar ✎
           </Link>
@@ -58,13 +58,13 @@ export default async function BlogPostPage({ params }: Props) {
           {post.tags.map((t) => (
             <span key={t} className="tag tag-accent">{t}</span>
           ))}
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>{post.date}</span>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>· {post.readTime}</span>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>{post.date}</span>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>· {post.readTime}</span>
         </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)", marginBottom: "0.5rem" }}>
           {post.title}
         </h1>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.68rem" }}>por {post.author}</p>
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem" }}>por {post.author}</p>
       </header>
 
       {post.source === "supabase" && post.coverImage && (
@@ -86,8 +86,8 @@ export default async function BlogPostPage({ params }: Props) {
       </article>
 
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", lineHeight: 1.7, opacity: 0.7 }}>
-          {"// contenido educativo — no sustituye el juicio clínico ni las guías institucionales"}
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.7, }}>
+          Contenido educativo — no sustituye el juicio clínico ni las guías institucionales
         </p>
         <Link href="/blog" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
           ← más artículos

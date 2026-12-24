@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import CrClClient from "./CrClClient";
 
 export const metadata: Metadata = {
-  title: "Aclaramiento de creatinina (Cockcroft-Gault) — DEC",
+  title: "Aclaramiento de creatinina (Cockcroft-Gault)",
   description:
     "Calculadora de aclaramiento de creatinina por Cockcroft-Gault: CrCl = (140 − edad) × peso × (0.85 si mujer) / (72 × Cr). Estadio KDIGO e implicaciones de ajuste de dosis renal (gabapentina, morfina, HBPM, sugammadex). Cockcroft & Gault, Nephron 1976.",
   openGraph: {

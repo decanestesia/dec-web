@@ -7,7 +7,7 @@
 import { LegalShell, LegalSection, Callout } from "../_components/LegalShell";
 
 export const metadata = {
-  title: "Política de Privacidad — DEC Anestesia",
+  title: "Política de Privacidad",
   description:
     "Cómo DEC recolecta, usa, comparte y protege tus datos personales.",
 };
@@ -53,7 +53,7 @@ export default function PrivacidadPage() {
         nombre opcional, identificador interno y estado de suscripción.{" "}
         <strong>No vendemos tus datos a terceros</strong>. Compartimos datos
         únicamente con proveedores que ejecutan servicios esenciales (Supabase,
-        Lemon Squeezy, Apple, Google). Tienes derecho a acceder, rectificar y
+        Apple, Google). Tienes derecho a acceder, rectificar y
         eliminar tu información en cualquier momento escribiendo a{" "}
         <a href="mailto:privacidad@decanestesia.com">privacidad@decanestesia.com</a>.
       </Callout>
@@ -146,8 +146,8 @@ export default function PrivacidadPage() {
             </tr>
             <tr>
               <td>Suscripción</td>
-              <td>Tier activo, fechas, estado, IDs de transacción de Lemon Squeezy y Apple</td>
-              <td>Gestionar acceso Pro</td>
+              <td>Tier activo, fechas, estado, ID de transacción de Apple, si hubiera compras</td>
+              <td>Gestionar tu acceso</td>
             </tr>
             <tr>
               <td>Sesiones</td>
@@ -224,9 +224,8 @@ export default function PrivacidadPage() {
             cuenta, autenticarte, sincronizar entre dispositivos.
           </li>
           <li>
-            <strong>Procesamiento de pagos</strong>: gestionar suscripciones,
-            renovaciones, reembolsos. El procesamiento financiero se realiza
-            a través de Lemon Squeezy (web) y Apple (iOS).
+            <strong>Pagos, si llegaran a existir</strong>: hoy DEC es gratis y no
+            tratamos datos de pago.
           </li>
           <li>
             <strong>Soporte al cliente</strong>: responder consultas, reportes
@@ -307,12 +306,6 @@ export default function PrivacidadPage() {
               <td>Hosting web</td>
               <td>Direcciones IP, logs de acceso</td>
               <td>Red global (CDN)</td>
-            </tr>
-            <tr>
-              <td>Lemon Squeezy (Merchant of Record)</td>
-              <td>Procesamiento de pagos web</td>
-              <td>Email, nombre, datos de tarjeta (procesados por LS, no recibidos por DEC)</td>
-              <td>EE.UU., UE</td>
             </tr>
             <tr>
               <td>Apple Inc.</td>
@@ -719,9 +712,9 @@ export default function PrivacidadPage() {
           seguro.
         </p>
         <p>
-          // no vendemos tus datos; vendemos una herramienta clínica útil.<br />
-          // el modelo de negocio basado en publicidad de datos sensibles es exactamente lo que evitamos.<br />
-          // privacidad por diseño no es marketing: es economía honesta.
+          No vendemos tus datos; vendemos una herramienta clínica útil.<br />
+          El modelo de negocio basado en publicidad de datos sensibles es exactamente lo que evitamos.<br />
+          Privacidad por diseño no es marketing: es economía honesta.
         </p>
       </div>
     </LegalShell>

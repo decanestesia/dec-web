@@ -38,6 +38,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -179,7 +180,7 @@ function interpretMets(mets: number): MetsInterpretation {
     ok: false,
     headline: `Capacidad funcional pobre (< ${METS_THRESHOLD} METs)`,
     detail:
-      "< 4 METs (o desconocida): capacidad funcional limitada asociada a mayor riesgo perioperatorio. En cirugía de riesgo elevado, valorar si una prueba de estrés cambiaría el manejo (ACC/AHA 2014).",
+      "< 4 METs (o desconocida): capacidad funcional limitada asociada a mayor riesgo perioperatorio. En cirugía de riesgo elevado, valorar si una prueba de estrés cambiaría el manejo (AHA/ACC 2024).",
     color: "var(--amber)",
   };
 }
@@ -248,11 +249,9 @@ export default function RiesgoCardiacoClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -262,9 +261,6 @@ export default function RiesgoCardiacoClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./riesgo-cardiaco.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Riesgo cardíaco perioperatorio
         </h1>
@@ -272,18 +268,13 @@ export default function RiesgoCardiacoClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           RCRI (Índice de Lee revisado) + capacidad funcional en METs — cirugía
           no cardíaca
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el corazón no firma el consentimiento informado"}
-          </span>
         </p>
       </div>
 
@@ -331,7 +322,7 @@ export default function RiesgoCardiacoClient() {
                     }`,
                     background: active ? "var(--accent)" : "transparent",
                     color: active ? "#000" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     lineHeight: 1,
                   }}
@@ -343,7 +334,7 @@ export default function RiesgoCardiacoClient() {
                   <span
                     style={{
                       color: active ? "var(--text-0)" : "var(--text-1)",
-                      fontSize: "0.85rem",
+                      fontSize: "0.95rem",
                       fontWeight: 600,
                     }}
                   >
@@ -351,9 +342,9 @@ export default function RiesgoCardiacoClient() {
                   </span>
                   <span
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.58rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
                   >
-                    {"// " + f.hint}
+                    {f.hint}
                   </span>
                 </span>
 
@@ -361,7 +352,7 @@ export default function RiesgoCardiacoClient() {
                   className="mono"
                   style={{
                     color: active ? "var(--accent)" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     whiteSpace: "nowrap",
                   }}
@@ -384,7 +375,7 @@ export default function RiesgoCardiacoClient() {
             <label className="mono" style={labelStyle}>
               METs estimados
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -400,13 +391,13 @@ export default function RiesgoCardiacoClient() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
             }}
           >
-            {"// 1 MET = reposo · 4 METs = subir 2 pisos / caminar cuesta arriba"}
+            {"1 MET = reposo · 4 METs = subir 2 pisos / caminar cuesta arriba"}
             <br />
-            {"// umbral < 4 METs = capacidad funcional pobre → riesgo aumentado (ACC/AHA 2014)"}
+            {"Umbral < 4 METs = capacidad funcional pobre → riesgo aumentado (AHA/ACC 2024)"}
           </div>
         </div>
       </div>
@@ -414,7 +405,7 @@ export default function RiesgoCardiacoClient() {
       {/* ==================== RESULTADO ==================== */}
       <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> RESULTADO
+          <span className="dot" /> Resultado
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Score + evento % grande */}
@@ -438,9 +429,7 @@ export default function RiesgoCardiacoClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -471,9 +460,7 @@ export default function RiesgoCardiacoClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -514,7 +501,7 @@ export default function RiesgoCardiacoClient() {
                   style={{
                     color: riskClass.color,
                     fontWeight: 700,
-                    fontSize: "0.85rem",
+                    fontSize: "0.95rem",
                   }}
                 >
                   {riskClass.band}
@@ -522,7 +509,7 @@ export default function RiesgoCardiacoClient() {
                 <span
                   className="mono"
                   style={{
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     padding: "0.1rem 0.4rem",
                     background: "var(--bg-3)",
                     color: "var(--text-2)",
@@ -537,7 +524,7 @@ export default function RiesgoCardiacoClient() {
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -565,7 +552,7 @@ export default function RiesgoCardiacoClient() {
                   style={{
                     color: metsInterp.color,
                     fontWeight: 700,
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                   }}
                 >
                   {metsInterp.headline}
@@ -573,7 +560,7 @@ export default function RiesgoCardiacoClient() {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -593,7 +580,7 @@ export default function RiesgoCardiacoClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          reiniciar
+          Reiniciar
         </button>
       </div>
 
@@ -620,9 +607,7 @@ export default function RiesgoCardiacoClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -657,7 +642,7 @@ export default function RiesgoCardiacoClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-0)",
                           fontWeight: 700,
                           whiteSpace: "nowrap",
@@ -669,7 +654,7 @@ export default function RiesgoCardiacoClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.74rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-2)",
                           whiteSpace: "nowrap",
                         }}
@@ -680,7 +665,7 @@ export default function RiesgoCardiacoClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: rc.color,
                           fontWeight: 700,
                           whiteSpace: "nowrap",
@@ -691,7 +676,7 @@ export default function RiesgoCardiacoClient() {
                       <td
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.74rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-1)",
                           whiteSpace: "nowrap",
                         }}
@@ -711,20 +696,20 @@ export default function RiesgoCardiacoClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// evento cardíaco mayor: IAM, edema pulmonar, FV / paro, bloqueo AV completo"}
+          {"Evento cardíaco mayor: IAM, edema pulmonar, FV / paro, bloqueo AV completo"}
           <br />
-          {"// riesgo poblacional del índice — el paciente concreto puede diferir"}
+          {"Riesgo poblacional del índice — el paciente concreto puede diferir"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -732,7 +717,7 @@ export default function RiesgoCardiacoClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -745,7 +730,7 @@ export default function RiesgoCardiacoClient() {
               Combina el índice con la <strong>capacidad funcional</strong>: una
               capacidad ≥ 4 METs suele permitir proceder sin pruebas adicionales;
               una capacidad {"< 4"} METs o desconocida en cirugía de riesgo eleva
-              la sospecha (ACC/AHA 2014).
+              la sospecha (AHA/ACC 2024).
             </li>
             <li style={{ marginBottom: "0.4rem" }}>
               Los eventos considerados son <strong>IAM, edema agudo de pulmón,
@@ -767,7 +752,7 @@ export default function RiesgoCardiacoClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -779,43 +764,22 @@ export default function RiesgoCardiacoClient() {
         validation of a simple index for prediction of cardiac risk of major
         noncardiac surgery. Circulation. 1999;100(10):1043-1049.
         <br />
+        Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. J Am Coll Cardiol 2024;84(19):1869-1969. PMID 39320289 · doi:10.1016/j.jacc.2024.06.013
+        <br />
         Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline
         on Perioperative Cardiovascular Evaluation and Management of Patients
         Undergoing Noncardiac Surgery. J Am Coll Cardiol.
-        2014;64(22):e77-e137.
+        2014;64(22):e77-e137 (reemplazada por la de 2024).
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// RCRI + METs — riesgo poblacional de literatura aceptada, no destino"}
-        <br />
-        {"// no sustituye la valoración individual ni la optimización preoperatoria"}
-        <br />
-        {"// el índice estratifica; el paro cardíaco no consulta el índice"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

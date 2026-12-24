@@ -31,6 +31,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -175,17 +176,16 @@ function compute(
 
 // ------------------------------------------------------------
 // Emulsión lipídica 20% — dosificación por peso (ASRA 2020).
-//  Bolo:       1.5 mL/kg (peso magro) en ~2–3 min
+//  ≥ 70 kg:    100 mL en 2–3 min → 200–250 mL en 15–20 min (volúmenes fijos)
+//  < 70 kg:    1.5 mL/kg en 2–3 min → 0.25 mL/kg/min
 //  Infusión:   0.25 mL/kg/min
-//  Re-bolo:    puede repetirse 1–2 veces si persiste inestabilidad
-//  Doblar infusión a 0.5 mL/kg/min si la PA sigue baja
-//  Máx aprox.: ~12 mL/kg en la primera media hora
-// El peso también se plafona a 70 kg por convención (paciente de
-// referencia); en obesidad usar peso corporal magro.
+//  Inestable:  repetir el bolo o duplicar la infusión
+//  Máximo:     12 mL/kg (aquí sobre 70 kg como tope)
 // ------------------------------------------------------------
 interface LipidRescue {
   dosingWeightKg: number;
-  bolusMl: number; // 1.5 mL/kg
+  fijo: boolean; // ≥ 70 kg: volúmenes fijos del checklist
+  bolusMl: number;
   infusionMlPerMin: number; // 0.25 mL/kg/min
   infusionDoubledMlPerMin: number; // 0.5 mL/kg/min
   maxDoseMl: number; // ~12 mL/kg techo aproximado
@@ -196,7 +196,8 @@ function lipidRescue(weightKg: number | null): LipidRescue | null {
   const dosingWeightKg = Math.min(weightKg, WEIGHT_CAP_KG);
   return {
     dosingWeightKg,
-    bolusMl: 1.5 * dosingWeightKg,
+    fijo: weightKg >= WEIGHT_CAP_KG,
+    bolusMl: weightKg >= WEIGHT_CAP_KG ? 100 : 1.5 * dosingWeightKg,
     infusionMlPerMin: 0.25 * dosingWeightKg,
     infusionDoubledMlPerMin: 0.5 * dosingWeightKg,
     maxDoseMl: 12 * dosingWeightKg,
@@ -239,7 +240,7 @@ export default function AnestesicosLocalesClient() {
     [agent, dosingBasisKg, concentrationPercent, withEpi]
   );
 
-  const lipid = useMemo(() => lipidRescue(dosingBasisKg), [dosingBasisKg]);
+  const lipid = useMemo(() => lipidRescue(inputWeightKg), [inputWeightKg]);
 
   const clearAll = () => {
     setActive({ weightKg: null });
@@ -248,11 +249,9 @@ export default function AnestesicosLocalesClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -262,9 +261,6 @@ export default function AnestesicosLocalesClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./anestesicos-locales.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Anestésicos locales — dosis máxima
         </h1>
@@ -272,25 +268,20 @@ export default function AnestesicosLocalesClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           dosis máx por peso · mg y volumen (mL) por concentración · prevención
           de LAST
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el techo por kg no es una promesa; el sitio vascular no lee la ficha"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -305,7 +296,7 @@ export default function AnestesicosLocalesClient() {
               <label className="mono" style={labelStyle}>
                 Peso (kg)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -319,16 +310,16 @@ export default function AnestesicosLocalesClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.52rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.5,
                   marginTop: "0.3rem",
                 }}
               >
-                usa el paciente activo (barra superior)
+                Usa el paciente activo (barra superior)
                 {usingLean ? (
                   <>
                     <br />
-                    {`// dosifica sobre peso magro (LBM ${derived.lean!.toFixed(1)} kg)`}
+                    {`dosifica sobre peso magro (LBM ${derived.lean!.toFixed(1)} kg)`}
                   </>
                 ) : null}
               </div>
@@ -364,7 +355,7 @@ export default function AnestesicosLocalesClient() {
                 — 1% = 10 mg/mL
               </span>
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -396,7 +387,7 @@ export default function AnestesicosLocalesClient() {
                       className="mono"
                       style={{
                         padding: "0.2rem 0.5rem",
-                        fontSize: "0.6rem",
+                        fontSize: "0.78rem",
                         cursor: "pointer",
                         border: `1px solid ${
                           active ? "var(--cyan)" : "var(--border)"
@@ -441,7 +432,7 @@ export default function AnestesicosLocalesClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background:
@@ -459,7 +450,7 @@ export default function AnestesicosLocalesClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                   marginTop: "0.4rem",
                 }}
@@ -468,7 +459,7 @@ export default function AnestesicosLocalesClient() {
                 {withEpi && agent.epiDebated ? (
                   <>
                     <br />
-                    {"// techo con epi discutido — se aplica el valor conservador de literatura"}
+                    {"Techo con epi discutido — se aplica el valor conservador de literatura"}
                   </>
                 ) : null}
               </div>
@@ -481,7 +472,7 @@ export default function AnestesicosLocalesClient() {
       {result ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> DOSIS MÁXIMA
+            <span className="dot" /> Dosis máxima
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* Volumen máximo — dato protagonista */}
@@ -490,9 +481,7 @@ export default function AnestesicosLocalesClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -506,7 +495,7 @@ export default function AnestesicosLocalesClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.3rem",
                 }}
               >
@@ -554,13 +543,13 @@ export default function AnestesicosLocalesClient() {
                     alignItems: "flex-start",
                   }}
                 >
-                  <span style={{ color: "var(--amber)", fontSize: "0.9rem" }}>
+                  <span style={{ color: "var(--amber)", fontSize: "0.95rem" }}>
                     ⚠
                   </span>
                   <p
                     style={{
                       color: "var(--text-1)",
-                      fontSize: "0.72rem",
+                      fontSize: "0.82rem",
                       lineHeight: 1.6,
                       margin: 0,
                     }}
@@ -583,7 +572,7 @@ export default function AnestesicosLocalesClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -592,8 +581,8 @@ export default function AnestesicosLocalesClient() {
         >
           Ingresa peso ({">"}0 kg), agente y concentración (%) para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// sin concentración no hay volumen; solo un mg suelto"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            
           </span>
         </div>
       )}
@@ -605,7 +594,7 @@ export default function AnestesicosLocalesClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -628,9 +617,7 @@ export default function AnestesicosLocalesClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -645,7 +632,7 @@ export default function AnestesicosLocalesClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                       }}
@@ -656,7 +643,7 @@ export default function AnestesicosLocalesClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--accent)",
                         fontWeight: 700,
                         whiteSpace: "nowrap",
@@ -668,7 +655,7 @@ export default function AnestesicosLocalesClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color:
                           a.maxEpi > a.maxPlain ? "var(--cyan)" : "var(--text-2)",
                         fontWeight: 700,
@@ -681,7 +668,7 @@ export default function AnestesicosLocalesClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.68rem",
+                        fontSize: "0.82rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -699,28 +686,28 @@ export default function AnestesicosLocalesClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// * bupivacaína: techo con epi (2.5–3 mg/kg) discutido; la epi baja absorción, no cardiotoxicidad"}
+          {"* bupivacaína: techo con epi (2.5–3 mg/kg) discutido; la epi baja absorción, no cardiotoxicidad"}
           <br />
-          {"// dosis máx = techo de referencia del adulto sano, NO garantía de seguridad"}
+          {"Dosis máx = techo de referencia del adulto sano, NO garantía de seguridad"}
           <br />
-          {"// 1% = 10 mg/mL · 2% = 20 mg/mL · 0.5% = 5 mg/mL"}
+          {"1% = 10 mg/mL · 2% = 20 mg/mL · 0.5% = 5 mg/mL"}
         </div>
       </div>
 
       {/* ==================== RECONOCIMIENTO DE LAST ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> RECONOCIMIENTO DE LAST
+          <span className="dot" /> Reconocimiento de LAST
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.6,
               margin: 0,
             }}
@@ -749,9 +736,7 @@ export default function AnestesicosLocalesClient() {
                   className="mono"
                   style={{
                     color: "var(--amber)",
-                    fontSize: "0.62rem",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
+                    fontSize: "0.78rem",
                     marginBottom: "0.4rem",
                   }}
                 >
@@ -762,7 +747,7 @@ export default function AnestesicosLocalesClient() {
                     margin: 0,
                     paddingLeft: "1rem",
                     color: "var(--text-1)",
-                    fontSize: "0.72rem",
+                    fontSize: "0.82rem",
                     lineHeight: 1.6,
                   }}
                 >
@@ -785,9 +770,7 @@ export default function AnestesicosLocalesClient() {
                   className="mono"
                   style={{
                     color: "var(--red)",
-                    fontSize: "0.62rem",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
+                    fontSize: "0.78rem",
                     marginBottom: "0.4rem",
                   }}
                 >
@@ -798,7 +781,7 @@ export default function AnestesicosLocalesClient() {
                     margin: 0,
                     paddingLeft: "1rem",
                     color: "var(--text-1)",
-                    fontSize: "0.72rem",
+                    fontSize: "0.82rem",
                     lineHeight: 1.6,
                   }}
                 >
@@ -815,11 +798,11 @@ export default function AnestesicosLocalesClient() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
             }}
           >
-            {"// prevención: dosis fraccionada, aspiración antes de inyectar, dosis de prueba con epi, guía ecográfica, monitorización continua"}
+            {"Prevención: dosis fraccionada, aspiración antes de inyectar, dosis de prueba con epi, guía ecográfica, monitorización continua"}
           </div>
         </div>
       </div>
@@ -836,7 +819,7 @@ export default function AnestesicosLocalesClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.76rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -876,55 +859,51 @@ export default function AnestesicosLocalesClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                 }}
               >
                 Dosis para {lipid.dosingWeightKg.toFixed(0)} kg
-                {dosingBasisKg !== null && dosingBasisKg > WEIGHT_CAP_KG
-                  ? " (plafonado 70 kg / peso magro)"
+                {lipid.fijo
+                  ? " o más"
                   : ""}
               </div>
               <div style={{ display: "grid", gap: "0.6rem" }}>
                 <ResultRow
                   title="Bolo IV"
                   value={`${lipid.bolusMl.toFixed(0)} mL`}
-                  badge="1.5 mL/kg en ~2–3 min"
+                  badge={lipid.fijo ? "volumen fijo · en 2–3 min" : "1.5 mL/kg · en 2–3 min"}
                 />
                 <ResultRow
                   title="Infusión"
-                  value={`${lipid.infusionMlPerMin.toFixed(1)} mL/min`}
-                  badge="0.25 mL/kg/min"
+                  value={lipid.fijo ? "200–250 mL" : `${lipid.infusionMlPerMin.toFixed(1)} mL/min`}
+                  badge={lipid.fijo ? "en 15–20 min" : "0.25 mL/kg/min"}
                 />
                 <ResultRow
-                  title="Infusión doblada"
-                  value={`${lipid.infusionDoubledMlPerMin.toFixed(1)} mL/min`}
-                  badge="0.5 mL/kg/min si PA baja"
+                  title="Si sigue inestable"
+                  value={lipid.fijo ? "Repetir el bolo o duplicar la infusión" : `${lipid.infusionDoubledMlPerMin.toFixed(1)} mL/min`}
+                  badge={lipid.fijo ? "ASRA 2020" : "0.5 mL/kg/min, o repetir el bolo"}
                 />
                 <ResultRow
-                  title="Dosis máx aprox."
+                  title="Dosis máxima"
                   value={`~${lipid.maxDoseMl.toFixed(0)} mL`}
-                  badge="~12 mL/kg / 30 min"
+                  badge="12 mL/kg"
                 />
               </div>
               <div
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                 }}
               >
-                {"// re-bolo 1.5 mL/kg 1–2 veces si persiste inestabilidad; mantén la infusión ≥ 10 min tras estabilizar"}
-                <br />
-                {"// dosifica sobre peso corporal magro; peso > 70 kg se plafona"}
+                {"Mantén la infusión al menos 15 min tras la estabilidad hemodinámica."}
               </div>
             </>
           ) : (
             <div
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.65rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.82rem" }}
             >
               Ingresa el peso arriba para calcular el bolo e infusión de emulsión
               lipídica.
@@ -936,7 +915,7 @@ export default function AnestesicosLocalesClient() {
       {/* ==================== NOTAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -944,7 +923,7 @@ export default function AnestesicosLocalesClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -978,7 +957,7 @@ export default function AnestesicosLocalesClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -1003,32 +982,23 @@ export default function AnestesicosLocalesClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// dosis máximas de literatura aceptada — techo de referencia, no salvoconducto"}
+        {"Dosis máximas de literatura aceptada — techo de referencia, no salvoconducto"}
         <br />
-        {"// no sustituye monitorización, aspiración, dosis fraccionada ni juicio clínico"}
+        {"No sustituye monitorización, aspiración, dosis fraccionada ni juicio clínico"}
         <br />
-        {"// el kit de lípidos se saca antes del bloqueo, no cuando ya convulsiona"}
+        El kit de lípidos se saca antes del bloqueo, no cuando ya convulsiona
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );
@@ -1050,7 +1020,7 @@ function ResultRow({
     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
       <span
         className="mono"
-        style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+        style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
       >
         {title}
       </span>
@@ -1058,7 +1028,7 @@ function ResultRow({
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             padding: "0.1rem 0.4rem",
             background: "var(--bg-3)",
             color: "var(--text-2)",
@@ -1076,7 +1046,7 @@ function ResultRow({
         style={{
           color: "var(--accent)",
           fontWeight: 600,
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           whiteSpace: "nowrap",
           textAlign: "right",
         }}

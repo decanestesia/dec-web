@@ -1,155 +1,38 @@
 import Link from "next/link";
 import { FooterQuip } from "./FooterQuip";
 
+const COLUMNAS: { titulo: string; enlaces: [string, string][] }[] = [
+  {
+    titulo: "Herramientas",
+    enlaces: [["/farmacos", "Fármacos"], ["/calculadoras", "Calculadoras"], ["/guias", "Guías"], ["/algoritmos", "Algoritmos"], ["/codigo", "Código azul"]],
+  },
+  {
+    titulo: "DEC",
+    enlaces: [["/about", "Acerca del autor"], ["/blog", "Blog"], ["/pro", "¿Es gratis?"], ["/soporte", "Soporte y ayuda"], ["mailto:errores@decanestesia.com", "Reportar un error"]],
+  },
+  {
+    titulo: "Legal",
+    enlaces: [["/legal/aviso-medico", "Aviso médico"], ["/legal/terminos", "Términos"], ["/legal/privacidad", "Privacidad"], ["/legal/cookies", "Cookies"]],
+  },
+];
+
 export function Footer() {
   return (
-    <footer
-      style={{
-        marginTop: "4rem",
-        paddingTop: "2rem",
-        paddingBottom: "2rem",
-        borderTop: "1px solid var(--border)",
-        background: "var(--bg-1)",
-      }}
-    >
-      <div
-        className="wrap"
-        style={{
-          display: "flex",
-          gap: "2rem",
-          flexWrap: "wrap",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-        }}
-      >
-        {/* Columna 1: marca */}
-        <div style={{ minWidth: 200 }}>
-          <div
-            className="mono"
-            style={{
-              color: "var(--accent)",
-              fontSize: "0.7rem",
-              fontWeight: 700,
-              letterSpacing: "0.08em",
-              marginBottom: "0.4rem",
-            }}
-          >
-            ▸ DEC
-          </div>
-          <p
-            style={{
-              fontSize: "0.7rem",
-              color: "var(--text-3)",
-              lineHeight: 1.6,
-              marginBottom: "0.6rem",
-            }}
-          >
-            Diluciones, Dosis & Cálculos Anestésicos.
-            <br />
-            Para anestesiólogos que prefieren calcular antes que adivinar.
-          </p>
-          <p
-            className="mono"
-            style={{
-              fontSize: "0.6rem",
-              color: "var(--text-3)",
-              opacity: 0.6,
-            }}
-          >
-            // © 2026 · Dr. Jophiel Espaillat Caldentey
-          </p>
+    <footer className="pie no-print">
+      <div className="wrap pie-columnas">
+        <div className="pie-marca">
+          <strong>DEC</strong>
+          <p>Diluciones, Dosis &amp; Cálculos Anestésicos. Referencia de apoyo para profesionales de la salud; no sustituye el juicio clínico.</p>
+          <p>© 2026 Dr. Jophiel Espaillat Caldentey</p>
         </div>
-
-        {/* Columna 2: producto */}
-        <div>
-          <FooterTitle>producto</FooterTitle>
-          <FooterLink href="/farmacos">fármacos</FooterLink>
-          <FooterLink href="/calculadora">calculadora</FooterLink>
-          <FooterLink href="/interacciones">interacciones</FooterLink>
-          <FooterLink href="/blog">blog</FooterLink>
-        </div>
-
-        {/* Columna 3: legales */}
-        <div>
-          <FooterTitle>legal</FooterTitle>
-          <FooterLink href="/legal/aviso-medico">aviso médico</FooterLink>
-          <FooterLink href="/legal/privacidad">privacidad</FooterLink>
-          <FooterLink href="/legal/terminos">términos</FooterLink>
-          <FooterLink href="/legal/cookies">cookies</FooterLink>
-        </div>
-
-        {/* Columna 4: contacto */}
-        <div>
-          <FooterTitle>contacto</FooterTitle>
-          <FooterLink href="/soporte">soporte y ayuda</FooterLink>
-          <FooterLink href="mailto:soporte@decanestesia.com" external>
-            soporte@decanestesia.com
-          </FooterLink>
-          <FooterLink href="mailto:errores@decanestesia.com" external>
-            reportar error
-          </FooterLink>
-          <FooterLink href="/about">acerca de</FooterLink>
-        </div>
+        {COLUMNAS.map((c) => (
+          <nav key={c.titulo} aria-label={c.titulo}>
+            <h2>{c.titulo}</h2>
+            {c.enlaces.map(([href, t]) => <Link key={href} href={href}>{t}</Link>)}
+          </nav>
+        ))}
       </div>
-
-      {/* Línea final con humor negro */}
-      <div
-        className="wrap"
-        style={{
-          marginTop: "2rem",
-          paddingTop: "1rem",
-          borderTop: "1px solid var(--border)",
-          textAlign: "center",
-        }}
-      >
-        <FooterQuip />
-      </div>
+      <div className="wrap"><FooterQuip /></div>
     </footer>
-  );
-}
-
-function FooterTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h4
-      className="mono"
-      style={{
-        fontSize: "0.6rem",
-        color: "var(--text-3)",
-        letterSpacing: "0.1em",
-        marginBottom: "0.5rem",
-        textTransform: "uppercase",
-      }}
-    >
-      {children}
-    </h4>
-  );
-}
-
-function FooterLink({
-  href,
-  children,
-  external = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  external?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      style={{
-        display: "block",
-        fontSize: "0.7rem",
-        color: "var(--text-2)",
-        textDecoration: "none",
-        marginBottom: "0.3rem",
-        transition: "color 0.15s",
-      }}
-      className="footer-link"
-    >
-      {children}
-    </Link>
   );
 }

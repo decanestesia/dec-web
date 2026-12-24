@@ -110,15 +110,14 @@ export function InteractionsSection({ interactions, drugName }: Props) {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           marginTop: "0.75rem",
-          opacity: 0.6,
           textAlign: "center",
           lineHeight: 1.6,
         }}
       >
         // {drugName} · interacciones críticas curadas para anestesia<br />
-        // no es una lista exhaustiva — el inserto siempre gana por puntos
+        No es una lista exhaustiva — el inserto siempre gana por puntos
       </p>
     </div>
   );
@@ -143,8 +142,7 @@ function FilterChip({
       className="mono"
       style={{
         padding: "0.25rem 0.55rem",
-        fontSize: "0.6rem",
-        letterSpacing: "0.05em",
+        fontSize: "0.78rem",
         background: active ? c : "var(--bg-1)",
         color: active ? "#000" : "var(--text-2)",
         border: "1px solid",
@@ -199,9 +197,8 @@ function InteractionRow({
           className="mono"
           style={{
             flexShrink: 0,
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             fontWeight: 700,
-            letterSpacing: "0.06em",
             color,
             border: `1px solid ${color}`,
             padding: "0.15rem 0.4rem",
@@ -216,7 +213,7 @@ function InteractionRow({
           <div
             style={{
               color: "var(--text-0)",
-              fontSize: "0.85rem",
+              fontSize: "0.95rem",
               fontWeight: 600,
               lineHeight: 1.3,
             }}
@@ -241,7 +238,7 @@ function InteractionRow({
             <div
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.7rem",
+                fontSize: "0.82rem",
                 marginTop: "0.2rem",
                 lineHeight: 1.5,
                 display: "-webkit-box",
@@ -259,7 +256,7 @@ function InteractionRow({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             flexShrink: 0,
             transform: isExpanded ? "rotate(90deg)" : "none",
             transition: "transform 0.15s",
@@ -279,18 +276,18 @@ function InteractionRow({
           }}
         >
           {interaction.mechanism && (
-            <Block label="MECANISMO" content={interaction.mechanism} />
+            <Block label="Mecanismo" content={interaction.mechanism} />
           )}
           {interaction.clinical_effect && (
             <Block
-              label="EFECTO CLÍNICO"
+              label="Efecto clínico"
               content={interaction.clinical_effect}
               accent
             />
           )}
           {interaction.management && (
             <Block
-              label="MANEJO ANESTÉSICO"
+              label="Manejo anestésico"
               content={interaction.management}
               accent
             />
@@ -321,8 +318,7 @@ function Block({
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          letterSpacing: "0.1em",
+          fontSize: "0.78rem",
           marginBottom: "0.25rem",
         }}
       >
@@ -331,7 +327,7 @@ function Block({
       <p
         style={{
           color: "var(--text-1)",
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           lineHeight: 1.6,
         }}
       >

@@ -48,6 +48,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -359,11 +360,9 @@ export default function ReversionNMClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -373,9 +372,6 @@ export default function ReversionNMClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./reversion-nm.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Reversión de bloqueo neuromuscular
         </h1>
@@ -383,24 +379,19 @@ export default function ReversionNMClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           reversor y dosis según profundidad (TOF/PTC) y clase de relajante
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el bloqueo residual no avisa: lo hace el estimulador"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.9rem" }}>
           {/* Peso */}
@@ -408,7 +399,7 @@ export default function ReversionNMClient() {
             <label className="mono" style={labelStyle}>
               Peso (kg)
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -422,16 +413,16 @@ export default function ReversionNMClient() {
             {!weightValid && weightText.trim().length > 0 ? (
               <div
                 className="mono"
-                style={{ color: "var(--red)", fontSize: "0.55rem", marginTop: "0.3rem" }}
+                style={{ color: "var(--red)", fontSize: "0.78rem", marginTop: "0.3rem" }}
               >
-                {"// peso fuera de rango (0–300 kg)"}
+                {"Peso fuera de rango (0–300 kg)"}
               </div>
             ) : null}
             <div
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem", opacity: 0.75 }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem", }}
             >
-              {"// usa el paciente activo (barra superior) · peso real"}
+              {"Usa el paciente activo (barra superior) · peso real"}
             </div>
           </div>
 
@@ -459,7 +450,7 @@ export default function ReversionNMClient() {
                     className="mono"
                     style={{
                       padding: "0.55rem 0.5rem",
-                      fontSize: "0.7rem",
+                      fontSize: "0.82rem",
                       cursor: "pointer",
                       border: "none",
                       textAlign: "left",
@@ -472,7 +463,7 @@ export default function ReversionNMClient() {
                     <span
                       style={{
                         display: "block",
-                        fontSize: "0.5rem",
+                        fontSize: "0.78rem",
                         marginTop: "0.15rem",
                         opacity: active ? 0.75 : 0.6,
                       }}
@@ -485,9 +476,9 @@ export default function ReversionNMClient() {
             </div>
             <div
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.35rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.35rem" }}
             >
-              {"// " + relaxant.note}
+              {relaxant.note}
             </div>
           </div>
 
@@ -515,7 +506,7 @@ export default function ReversionNMClient() {
                     className="mono"
                     style={{
                       padding: "0.55rem 0.5rem",
-                      fontSize: "0.7rem",
+                      fontSize: "0.82rem",
                       cursor: "pointer",
                       border: "none",
                       textAlign: "left",
@@ -528,7 +519,7 @@ export default function ReversionNMClient() {
                     <span
                       style={{
                         display: "block",
-                        fontSize: "0.5rem",
+                        fontSize: "0.78rem",
                         marginTop: "0.15rem",
                         opacity: active ? 0.75 : 0.6,
                       }}
@@ -546,7 +537,7 @@ export default function ReversionNMClient() {
       {/* ==================== RESULTADO ==================== */}
       <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> RECOMENDACIÓN
+          <span className="dot" /> Recomendación
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Reversor grande */}
@@ -555,9 +546,7 @@ export default function ReversionNMClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
+                fontSize: "0.78rem",
                 marginBottom: "0.3rem",
               }}
             >
@@ -568,9 +557,9 @@ export default function ReversionNMClient() {
               style={{ color: rec.color, fontSize: "1.5rem" }}
             >
               {rec.reverser === "sugammadex"
-                ? "SUGAMMADEX"
+                ? "Sugammadex"
                 : rec.reverser === "neostigmina"
-                ? "NEOSTIGMINA"
+                ? "Neostigmina"
                 : "— ESPERAR —"}
             </div>
           </div>
@@ -597,7 +586,7 @@ export default function ReversionNMClient() {
                   style={{
                     color: rec.color,
                     fontWeight: 700,
-                    fontSize: "0.85rem",
+                    fontSize: "0.95rem",
                   }}
                 >
                   {rec.headline}
@@ -605,7 +594,7 @@ export default function ReversionNMClient() {
                 <span
                   className="mono"
                   style={{
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     padding: "0.1rem 0.4rem",
                     background: "var(--bg-3)",
                     color: "var(--text-2)",
@@ -623,13 +612,13 @@ export default function ReversionNMClient() {
                 <div style={{ display: "grid", gap: "0.35rem" }}>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.55rem", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.05em" }}
+                    style={{ fontSize: "0.78rem", color: "var(--text-3)" }}
                   >
                     Dosis
                   </div>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.9rem", color: "var(--text-0)", fontWeight: 700 }}
+                    style={{ fontSize: "0.95rem", color: "var(--text-0)", fontWeight: 700 }}
                   >
                     {rec.doseLine}
                   </div>
@@ -640,13 +629,13 @@ export default function ReversionNMClient() {
                 <div style={{ display: "grid", gap: "0.35rem" }}>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.55rem", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.05em" }}
+                    style={{ fontSize: "0.78rem", color: "var(--text-3)" }}
                   >
                     Volumen aprox.
                   </div>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.8rem", color: "var(--cyan)", fontWeight: 600 }}
+                    style={{ fontSize: "0.9rem", color: "var(--cyan)", fontWeight: 600 }}
                   >
                     {rec.volumeLine}
                   </div>
@@ -657,13 +646,13 @@ export default function ReversionNMClient() {
                 <div style={{ display: "grid", gap: "0.35rem" }}>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.55rem", color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.05em" }}
+                    style={{ fontSize: "0.78rem", color: "var(--text-3)" }}
                   >
                     Anticolinérgico
                   </div>
                   <div
                     className="mono"
-                    style={{ fontSize: "0.8rem", color: "var(--text-1)", fontWeight: 600 }}
+                    style={{ fontSize: "0.9rem", color: "var(--text-1)", fontWeight: 600 }}
                   >
                     {rec.anticholinergicLine}
                   </div>
@@ -673,7 +662,7 @@ export default function ReversionNMClient() {
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                   margin: "0.2rem 0 0",
                 }}
@@ -688,7 +677,7 @@ export default function ReversionNMClient() {
             <div
               className="mono"
               style={{
-                fontSize: "0.6rem",
+                fontSize: "0.78rem",
                 color: "var(--red)",
                 lineHeight: 1.6,
                 border: "1px dashed var(--red)",
@@ -696,9 +685,9 @@ export default function ReversionNMClient() {
                 background: "var(--bg-1)",
               }}
             >
-              {"// no revertir con neostigmina antes de la profundidad mínima (TOF-ratio ≥ 0.4) — en bloqueo profundo/intenso es inefectiva"}
+              {"No revertir con neostigmina antes de la profundidad mínima (TOF-ratio ≥ 0.4) — en bloqueo profundo/intenso es inefectiva"}
               <br />
-              {"// sugammadex no aplica a benzilisoquinolínicos — mantener soporte y esperar"}
+              {"Sugammadex no aplica a benzilisoquinolínicos — mantener soporte y esperar"}
             </div>
           ) : null}
         </div>
@@ -711,7 +700,7 @@ export default function ReversionNMClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          reiniciar
+          Reiniciar
         </button>
       </div>
 
@@ -734,9 +723,7 @@ export default function ReversionNMClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -772,7 +759,7 @@ export default function ReversionNMClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                         whiteSpace: "nowrap",
@@ -783,7 +770,7 @@ export default function ReversionNMClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.72rem",
+                        fontSize: "0.82rem",
                         color: "var(--text-1)",
                       }}
                     >
@@ -793,7 +780,7 @@ export default function ReversionNMClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--accent)",
                         fontWeight: 700,
                         whiteSpace: "nowrap",
@@ -820,7 +807,7 @@ export default function ReversionNMClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -850,7 +837,7 @@ export default function ReversionNMClient() {
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -858,7 +845,7 @@ export default function ReversionNMClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -891,7 +878,7 @@ export default function ReversionNMClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -939,32 +926,23 @@ export default function ReversionNMClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// dosis de prospecto y guía aceptada — verifica peso, vial y monitoreo"}
+        {"Dosis de prospecto y guía aceptada — verifica peso, vial y monitoreo"}
         <br />
-        {"// no sustituye el estimulador de nervio ni el juicio clínico"}
+        {"No sustituye el estimulador de nervio ni el juicio clínico"}
         <br />
-        {"// el bloqueo residual no se ve; se mide"}
+        El bloqueo residual no se ve; se mide
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

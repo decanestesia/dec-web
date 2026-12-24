@@ -40,6 +40,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -134,11 +135,9 @@ export default function FluidoterapiaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   const resultRowStyle: React.CSSProperties = {
@@ -157,9 +156,6 @@ export default function FluidoterapiaClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./fluidoterapia.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Fluidoterapia perioperatoria
         </h1>
@@ -167,24 +163,19 @@ export default function FluidoterapiaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           mantenimiento 4-2-1 · déficit por ayuno · Parkland · referencia de pérdidas por trauma
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el tercer espacio no aparece en ningún manómetro"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           <div
@@ -199,7 +190,7 @@ export default function FluidoterapiaClient() {
               <label className="mono" style={labelStyle}>
                 Peso (kg)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -213,12 +204,11 @@ export default function FluidoterapiaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.5rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.25rem",
-                  opacity: 0.75,
                 }}
               >
-                usa el paciente activo (barra superior) · peso real
+                Usa el paciente activo (barra superior) · peso real
               </div>
             </div>
 
@@ -227,7 +217,7 @@ export default function FluidoterapiaClient() {
               <label className="mono" style={labelStyle}>
                 Ayuno (h)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -244,7 +234,7 @@ export default function FluidoterapiaClient() {
               <label className="mono" style={labelStyle}>
                 %SCQ (opcional)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -267,7 +257,7 @@ export default function FluidoterapiaClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -276,8 +266,8 @@ export default function FluidoterapiaClient() {
         >
           Ingresa el peso ({">"}0 kg) para calcular mantenimiento y déficit.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// %SCQ es opcional (solo para Parkland en quemados)"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"%SCQ es opcional (solo para Parkland en quemados)"}
           </span>
         </div>
       ) : (
@@ -298,7 +288,7 @@ export default function FluidoterapiaClient() {
                   </div>
                   <div
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem" }}
                   >
                     ≈ {round(maintenance * 24)} mL/24 h
                   </div>
@@ -310,46 +300,46 @@ export default function FluidoterapiaClient() {
           {/* ============ (2) DÉFICIT POR AYUNO ============ */}
           <div className="panel" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> DÉFICIT POR AYUNO
+              <span className="dot" /> Déficit por ayuno
             </div>
             <div className="panel-body" style={{ display: "grid", gap: "0.4rem" }}>
               {fasting !== null && fastingHours !== null && fastingHours > 0 ? (
                 <>
                   <div style={resultRowStyle}>
-                    <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.7rem" }}>
+                    <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem" }}>
                       Déficit total ({fastingHours} h de ayuno)
                     </span>
-                    <span className="mono" style={{ color: "var(--text-0)", fontSize: "0.9rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--text-0)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(fasting.deficit)} mL
                     </span>
                   </div>
                   <div
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}
                   >
-                    {"// reposición (esquema de Furman, pediátrico): 50 % en 1ª h · 25 % en 2ª h · 25 % en 3ª h + mantenimiento horario"}
+                    {"Reposición (esquema de Furman, pediátrico): 50 % en 1ª h · 25 % en 2ª h · 25 % en 3ª h + mantenimiento horario"}
                   </div>
                   <div style={resultRowStyle}>
-                    <span style={{ color: "var(--text-1)", fontSize: "0.78rem" }}>
-                      1ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>(50 % déf. + mant.)</span>
+                    <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
+                      1ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>(50 % déf. + mant.)</span>
                     </span>
-                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.85rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(fasting.h1)} mL
                     </span>
                   </div>
                   <div style={resultRowStyle}>
-                    <span style={{ color: "var(--text-1)", fontSize: "0.78rem" }}>
-                      2ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>(25 % déf. + mant.)</span>
+                    <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
+                      2ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>(25 % déf. + mant.)</span>
                     </span>
-                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.85rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(fasting.h2)} mL
                     </span>
                   </div>
                   <div style={resultRowStyle}>
-                    <span style={{ color: "var(--text-1)", fontSize: "0.78rem" }}>
-                      3ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>(25 % déf. + mant.)</span>
+                    <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
+                      3ª hora <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>(25 % déf. + mant.)</span>
                     </span>
-                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.85rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(fasting.h3)} mL
                     </span>
                   </div>
@@ -357,9 +347,9 @@ export default function FluidoterapiaClient() {
               ) : (
                 <div
                   className="mono"
-                  style={{ color: "var(--text-3)", fontSize: "0.65rem", padding: "0.4rem 0" }}
+                  style={{ color: "var(--text-3)", fontSize: "0.82rem", padding: "0.4rem 0" }}
                 >
-                  {"// ingresa las horas de ayuno para estimar el déficit"}
+                  {"Ingresa las horas de ayuno para estimar el déficit"}
                 </div>
               )}
             </div>
@@ -378,9 +368,7 @@ export default function FluidoterapiaClient() {
                       className="mono"
                       style={{
                         color: "var(--text-3)",
-                        fontSize: "0.55rem",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
+                        fontSize: "0.78rem",
                         marginBottom: "0.25rem",
                       }}
                     >
@@ -394,42 +382,42 @@ export default function FluidoterapiaClient() {
                     </div>
                     <div
                       className="mono"
-                      style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem" }}
+                      style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem" }}
                     >
                       Ringer lactato (cristaloide)
                     </div>
                   </div>
                   <div style={resultRowStyle}>
-                    <span style={{ color: "var(--text-1)", fontSize: "0.78rem" }}>
-                      Primeras 8 h <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>(desde la quemadura)</span>
+                    <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
+                      Primeras 8 h <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>(desde la quemadura)</span>
                     </span>
-                    <span className="mono" style={{ color: "var(--amber)", fontSize: "0.85rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--amber)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(parkland.first8)} mL · {round(parkland.first8Rate)} mL/h
                     </span>
                   </div>
                   <div style={resultRowStyle}>
-                    <span style={{ color: "var(--text-1)", fontSize: "0.78rem" }}>
+                    <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
                       Siguientes 16 h
                     </span>
-                    <span className="mono" style={{ color: "var(--amber)", fontSize: "0.85rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--amber)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {round(parkland.next16)} mL · {round(parkland.next16Rate)} mL/h
                     </span>
                   </div>
                   <div
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}
                   >
-                    {"// las 8 h se cuentan DESDE la hora de la quemadura, no desde el ingreso"}
+                    {"Las 8 h se cuentan DESDE la hora de la quemadura, no desde el ingreso"}
                     <br />
-                    {"// es una estimación inicial; titular por diuresis (0.5–1 mL/kg/h en adultos)"}
+                    {"Es una estimación inicial; titular por diuresis (0.5–1 mL/kg/h en adultos)"}
                   </div>
                 </>
               ) : (
                 <div
                   className="mono"
-                  style={{ color: "var(--text-3)", fontSize: "0.65rem", padding: "0.4rem 0" }}
+                  style={{ color: "var(--text-3)", fontSize: "0.82rem", padding: "0.4rem 0" }}
                 >
-                  {"// ingresa el %SCQ (superficie corporal quemada) para calcular Parkland"}
+                  {"Ingresa el %SCQ (superficie corporal quemada) para calcular Parkland"}
                 </div>
               )}
             </div>
@@ -440,14 +428,14 @@ export default function FluidoterapiaClient() {
       {/* Limpiar */}
       <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.5rem" }}>
         <button type="button" onClick={clearAll} className="btn btn-outline btn-sm">
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
       {/* ==================== REFERENCIA: fórmulas ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> FÓRMULAS DE REFERENCIA
+          <span className="dot" /> Fórmulas de referencia
         </div>
         <div className="panel-body" style={{ padding: 0 }}>
           <div style={{ overflowX: "auto" }}>
@@ -461,9 +449,7 @@ export default function FluidoterapiaClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -487,7 +473,7 @@ export default function FluidoterapiaClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                         whiteSpace: "nowrap",
@@ -497,7 +483,7 @@ export default function FluidoterapiaClient() {
                     </td>
                     <td
                       className="mono"
-                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.72rem", color: "var(--text-1)" }}
+                      style={{ padding: "0.5rem 0.7rem", fontSize: "0.82rem", color: "var(--text-1)" }}
                     >
                       {row.f}
                     </td>
@@ -512,7 +498,7 @@ export default function FluidoterapiaClient() {
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -520,7 +506,7 @@ export default function FluidoterapiaClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -565,7 +551,7 @@ export default function FluidoterapiaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -598,32 +584,13 @@ export default function FluidoterapiaClient() {
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// fluidoterapia — fórmulas clásicas de literatura aceptada, no dogma"}
-        <br />
-        {"// no sustituye el juicio clínico, la monitorización ni la diuresis horaria"}
-        <br />
-        {"// el paciente no se reanima con la calculadora, sino con la vía permeable"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Transfusión y hemoderivados — Guía clínica — DEC",
+  title: "Transfusión y hemoderivados — Guía clínica",
   description:
     "Referencia perioperatoria de transfusión: umbrales, volúmenes, velocidad, compatibilidad ABO/Rh, transfusión masiva 1:1:1, citrato/hipocalcemia y reacciones (TRALI, TACO, hemolítica, febril). AABB, ASA.",
   openGraph: {
@@ -51,10 +51,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
       <h2
         className="mono"
         style={{
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
           color: "var(--accent)",
           margin: 0,
           paddingBottom: "0.4rem",
@@ -68,9 +66,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             marginTop: "0.4rem",
-            opacity: 0.7,
           }}
         >
           {note}
@@ -101,9 +98,7 @@ function DataTable({ table }: { table: RefTable }) {
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -157,13 +152,13 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", flexShrink: 0 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", flexShrink: 0 }}>
           {c.icon}
         </span>
         <div
           style={{
             color: "var(--text-1)",
-            fontSize: "0.8rem",
+            fontSize: "0.9rem",
             lineHeight: 1.65,
           }}
         >
@@ -196,9 +191,8 @@ function ProductCard({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             margin: "0 0 0.25rem",
-            opacity: 0.75,
           }}
         >
           {subtitle}
@@ -220,9 +214,7 @@ function ProductCard({
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.62rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
+                fontSize: "0.78rem",
                 flexShrink: 0,
                 maxWidth: "42%",
               }}
@@ -232,7 +224,7 @@ function ProductCard({
             <span
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.78rem",
+                fontSize: "0.9rem",
                 textAlign: "right",
                 lineHeight: 1.5,
               }}
@@ -256,23 +248,12 @@ export default function TransfusionPage() {
       style={{ paddingTop: "1.75rem", paddingBottom: "3rem", maxWidth: 860 }}
     >
       {/* Migas */}
-      <Link
-        href="/farmacos"
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.7rem",
-          textDecoration: "none",
-        }}
-      >
-        ← /farmacos
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <div style={{ margin: "1rem 0 1.5rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./transfusion.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2 }}>
           Transfusión y hemoderivados
         </h1>
@@ -280,20 +261,13 @@ export default function TransfusionPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.4rem",
             lineHeight: 1.7,
           }}
         >
           umbrales · volúmenes · velocidad · compatibilidad · transfusión masiva
           · reacciones
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {
-              "// la sangre no es un fluido de reanimación: es un trasplante líquido"
-            }
-          </span>
         </p>
       </div>
 
@@ -304,7 +278,7 @@ export default function TransfusionPage() {
         síntomas, velocidad del sangrado, reserva cardiopulmonar y contexto.
         Estrategia <b>restrictiva</b> (Hb 7–8 g/dL) no inferior a la liberal en
         la mayoría de pacientes hospitalizados y críticos.{" "}
-        <span className="mono" style={{ fontSize: "0.68rem" }}>
+        <span className="mono" style={{ fontSize: "0.82rem" }}>
           Carson JL, et al. JAMA 2016; AABB 2023.
         </span>
       </Callout>
@@ -312,7 +286,7 @@ export default function TransfusionPage() {
       {/* ==================== UMBRALES ==================== */}
       <SectionHeader
         label="1 · Umbrales de transfusión (paciente estable)"
-        note="// no transfundir por un número si el paciente no lo pide; no esperar al colapso si lo hace"
+        note="No transfundir por un número si el paciente no lo pide; no esperar al colapso si lo hace"
       />
 
       <DataTable
@@ -322,37 +296,47 @@ export default function TransfusionPage() {
             [
               "PRBC",
               "Hb < 7 g/dL",
-              "General / crítico estable / hemorragia GI alta estable. Estrategia restrictiva.",
+              "General, crítico estable, hemorragia digestiva alta estable. Estrategia restrictiva. No aplica al infarto agudo.",
+            ],
+            [
+              "PRBC",
+              "Hb < 10 g/dL",
+              "Infarto agudo de miocardio en paciente hospitalizado: estrategia liberal (AABB 2025, sugerencia condicional, certeza baja). Con 7–8 g/dL podría aumentar la mortalidad.",
             ],
             [
               "PRBC",
               "Hb < 8 g/dL",
-              "Cardiopatía preexistente, cirugía ortopédica, síntomas de anemia. Cirugía cardíaca: umbral < 7.5 g/dL (AABB 2023).",
+              "Cardiopatía preexistente (sin infarto agudo), cirugía ortopédica, síntomas de anemia. Cirugía cardíaca: umbral < 7.5 g/dL (AABB 2023).",
             ],
             [
               "PRBC",
               "Hb 7–9 g/dL",
-              "Zona de juicio clínico: transfundir según síntomas, sangrado activo, isquemia.",
+              "Zona de juicio clínico: transfundir según síntomas, sangrado activo o isquemia. En el infarto agudo, ver el umbral < 10 g/dL.",
             ],
             [
               "Plaquetas",
               "< 10 ×10⁹/L",
-              "Profilaxis en paciente estable no sangrante (p. ej. hipoproliferativo/quimio).",
+              "Profilaxis sin sangrado: quimioterapia o trasplante alogénico, trombocitopenia por consumo del adulto y catéter venoso central en sitio compresible (AABB 2025).",
             ],
             [
               "Plaquetas",
               "< 20 ×10⁹/L",
-              "Procedimiento menor / catéter central; sepsis con factores de riesgo de sangrado.",
+              "Punción lumbar (recomendación fuerte) y radiología intervencionista de bajo riesgo en el adulto (AABB 2025). En sitio venoso no compresible no hay umbral en la guía: individualizar.",
             ],
             [
               "Plaquetas",
               "< 50 ×10⁹/L",
-              "Sangrado activo, cirugía mayor electiva no neuroaxial, punción lumbar diagnóstica electiva. No aplica a neuroeje: las guías de transfusión citadas no fijan umbral neuroaxial. Solo obstetricia (SOAP 2021): con ≥ 70 ×10⁹/L el riesgo de hematoma espinal/epidural es probablemente muy bajo en trombocitopenia gestacional, PTI o trastorno hipertensivo del embarazo (etiología conocida) sin otros factores de riesgo; es un umbral de riesgo para decidir el bloqueo, no de transfusión.",
+              "Sangrado activo; cirugía mayor no neuroaxial y radiología intervencionista de alto riesgo en el adulto. No aplica al bloqueo neuroaxial: las guías de transfusión citadas no fijan umbral neuroaxial. Solo obstetricia (SOAP 2021): con ≥ 70 ×10⁹/L el riesgo de hematoma espinal/epidural es probablemente muy bajo en trombocitopenia gestacional, PTI o trastorno hipertensivo del embarazo (etiología conocida) sin otros factores de riesgo; es un umbral de riesgo para decidir el bloqueo, no de transfusión.",
             ],
             [
               "Plaquetas",
               "< 100 ×10⁹/L",
-              "Neurocirugía / SNC, cirugía oftálmica del segmento posterior.",
+              "Neurocirugía / SNC, cirugía oftálmica del segmento posterior (práctica habitual, no fijado por AABB 2025).",
+            ],
+            [
+              "Plaquetas",
+              "No transfundir",
+              "Sin sangrado: dengue, trasplante autólogo o anemia aplásica; cirugía cardiovascular sin trombocitopenia, incluida la CEC; hemorragia intracraneal no quirúrgica con > 100 ×10⁹/L, aun con antiagregantes (AABB 2025).",
             ],
             [
               "PFC (FFP)",
@@ -371,16 +355,15 @@ export default function TransfusionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: AABB Clinical Practice Guidelines (Carson JL, et al. JAMA 2023;330:1892 ·
         PMID 37824153 · doi:10.1001/jama.2023.12914) · ASA Practice Guidelines for
         Perioperative Blood Management, Anesthesiology 2015;122:241 · PMID 25545654 ·
-        doi:10.1097/aln.0000000000000463 · Kaufman RM, et al. Ann Intern Med 2015
-        (plaquetas). PMID 25383671 · doi:10.7326/m14-1589 · Bauer ME, et al. Anesth Analg 2021;132(6):1531-1544 (SOAP, neuroeje
+        doi:10.1097/aln.0000000000000463 · Metcalf RA, et al. JAMA 2025;334(7):606-617. PMID 40440268 · doi:10.1001/jama.2025.7529 (plaquetas) ·
+        Pagano MB, et al. Ann Intern Med 2025;178(10):1469-1477. PMID 40825204 · doi:10.7326/annals-25-00706 (infarto agudo) · Bauer ME, et al. Anesth Analg 2021;132(6):1531-1544 (SOAP, neuroeje
         obstétrico). PMID 33861047 · doi:10.1213/ane.0000000000005355 ·
         PMC13109829.
       </p>
@@ -394,7 +377,7 @@ export default function TransfusionPage() {
       {/* ==================== FICHAS POR PRODUCTO ==================== */}
       <SectionHeader
         label="2 · Fichas por hemoderivado"
-        note="// volúmenes y rendimientos aproximados de unidad estándar de adulto; verifica con tu banco de sangre"
+        note="Volúmenes y rendimientos aproximados de unidad estándar de adulto; verifica con tu banco de sangre"
       />
 
       <ProductCard
@@ -487,9 +470,8 @@ export default function TransfusionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "0 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: Miller&apos;s Anesthesia 9.ª ed., cap. Blood Therapy ·
@@ -500,7 +482,7 @@ export default function TransfusionPage() {
       {/* ==================== ADMINISTRACIÓN / COMPATIBILIDAD ==================== */}
       <SectionHeader
         label="3 · Administración, fluidos y fármacos"
-        note="// una sola regla que casi nunca falla: por esa vía va la sangre y solo la sangre"
+        note="Una sola regla que casi nunca falla: por esa vía va la sangre y solo la sangre"
       />
 
       <Callout variant="danger">
@@ -560,7 +542,7 @@ export default function TransfusionPage() {
       {/* ==================== COMPATIBILIDAD ABO/Rh ==================== */}
       <SectionHeader
         label="4 · Compatibilidad ABO / Rh"
-        note="// el hematíe lleva antígeno; el plasma lleva anticuerpo — las reglas se invierten entre PRBC y FFP"
+        note="El hematíe lleva antígeno; el plasma lleva anticuerpo — las reglas se invierten entre PRBC y FFP"
       />
 
       <DataTable
@@ -568,7 +550,7 @@ export default function TransfusionPage() {
           headers: ["Grupo receptor", "PRBC compatible", "FFP compatible"],
           rows: [
             ["O", "O", "O, A, B, AB"],
-            ["A", "A, O", "A, AB"],
+            ["A", "A, o", "A, AB"],
             ["B", "B, O", "B, AB"],
             ["AB", "AB, A, B, O", "AB"],
           ],
@@ -578,9 +560,8 @@ export default function TransfusionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Donante universal de hematíes: <b>O negativo</b> (emergencia / ♀ fértil) ·
@@ -597,7 +578,7 @@ export default function TransfusionPage() {
       {/* ==================== TRANSFUSIÓN MASIVA ==================== */}
       <SectionHeader
         label="5 · Protocolo de transfusión masiva (PTM)"
-        note="// activa temprano; el retraso mata más que el ratio imperfecto"
+        note="Activa temprano; el retraso mata más que el ratio imperfecto"
       />
 
       <Callout variant="info">
@@ -636,7 +617,7 @@ export default function TransfusionPage() {
       {/* ==================== CITRATO / HIPOCALCEMIA ==================== */}
       <SectionHeader
         label="6 · Citrato e hipocalcemia"
-        note="// el citrato mantiene la bolsa líquida y, de paso, secuestra el calcio del paciente"
+        note="El citrato mantiene la bolsa líquida y, de paso, secuestra el calcio del paciente"
       />
 
       <DataTable
@@ -670,9 +651,8 @@ export default function TransfusionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: Miller&apos;s Anesthesia — Metabolic complications of transfusion ·
@@ -683,7 +663,7 @@ export default function TransfusionPage() {
       {/* ==================== REACCIONES ==================== */}
       <SectionHeader
         label="7 · Reacciones transfusionales"
-        note="// ante cualquier reacción: DETENER, mantener vía con SSN, verificar identidad y notificar al banco"
+        note="Ante cualquier reacción: DETENER, mantener vía con SSN, verificar identidad y notificar al banco"
       />
 
       <DataTable
@@ -736,9 +716,8 @@ export default function TransfusionPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "0 0 1.5rem",
-          opacity: 0.7,
         }}
       >
         Ref: AABB Technical Manual 20.ª ed. · Sistemas nacionales de
@@ -755,13 +734,14 @@ export default function TransfusionPage() {
           margin: "0 0 1.5rem",
           paddingLeft: "1.1rem",
           color: "var(--text-2)",
-          fontSize: "0.66rem",
+          fontSize: "0.82rem",
           lineHeight: 1.9,
         }}
       >
         <li>Carson JL, et al. Red Blood Cell Transfusion: 2023 AABB International Guidelines. JAMA 2023;330(19):1892. PMID 37824153 · doi:10.1001/jama.2023.12914</li>
         <li>Carson JL, et al. Clinical trials evaluating red blood cell transfusion thresholds. JAMA 2016;316:2025. PMID 27732721 · doi:10.1001/jama.2016.9185</li>
-        <li>Kaufman RM, et al. Platelet transfusion: AABB clinical practice guideline. Ann Intern Med 2015;162:205. PMID 25383671 · doi:10.7326/m14-1589</li>
+        <li>Metcalf RA, et al. Platelet Transfusion: 2025 AABB and ICTMG International Clinical Practice Guidelines. JAMA 2025;334(7):606-617. PMID 40440268 · doi:10.1001/jama.2025.7529</li>
+        <li>Pagano MB, et al. Red Cell Transfusion in Acute Myocardial Infarction: AABB International Clinical Practice Guidelines. Ann Intern Med 2025;178(10):1469-1477. PMID 40825204 · doi:10.7326/annals-25-00706</li>
         <li>ASA Task Force. Practice Guidelines for Perioperative Blood Management. Anesthesiology 2015;122:241. PMID 25545654 · doi:10.1097/aln.0000000000000463</li>
         <li>Bauer ME, et al. The Society for Obstetric Anesthesia and Perinatology Interdisciplinary Consensus Statement on Neuraxial Procedures in Obstetric Patients With Thrombocytopenia. Anesth Analg 2021;132(6):1531-1544. PMID 33861047 · doi:10.1213/ane.0000000000005355 · PMC13109829.</li>
         <li>Holcomb JB, et al. (PROPPR). 1:1:1 vs 1:1:2 transfusion ratios in trauma. JAMA 2015;313:471. PMID 25647203 · doi:10.1001/jama.2015.12</li>
@@ -782,17 +762,16 @@ export default function TransfusionPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             lineHeight: 1.8,
-            opacity: 0.65,
             textAlign: "center",
           }}
         >
-          {"// umbrales y volúmenes de literatura aceptada (AABB · ASA · Miller)"}
+          {"Umbrales y volúmenes de literatura aceptada (AABB · ASA · Miller)"}
           <br />
-          {"// no sustituye juicio clínico, protocolo institucional ni monitorización"}
+          {"No sustituye juicio clínico, protocolo institucional ni monitorización"}
           <br />
-          {"// verifica siempre identidad paciente-unidad: el error de identificación es el que mata"}
+          Verifica siempre identidad paciente-unidad: el error de identificación es el que mata
         </p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
           <Link href="/farmacos" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>

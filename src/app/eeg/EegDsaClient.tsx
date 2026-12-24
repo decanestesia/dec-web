@@ -368,11 +368,9 @@ export default function EegDsaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -382,9 +380,6 @@ export default function EegDsaClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./eeg-dsa.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Firmas EEG en el DSA
         </h1>
@@ -392,24 +387,19 @@ export default function EegDsaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           EEG procesado / Density Spectral Array (espectrograma) por anestésico
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el cerebro dibuja su plano anestésico; solo hay que saber leerlo"}
-          </span>
         </p>
       </div>
 
       {/* ==================== SELECTOR DE FÁRMACO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> ANESTÉSICO
+          <span className="dot" /> Anestésico
         </div>
         <div className="panel-body">
           <label className="mono" style={labelStyle}>
@@ -436,7 +426,7 @@ export default function EegDsaClient() {
                   style={{
                     flex: "1 1 auto",
                     padding: "0.5rem 0.6rem",
-                    fontSize: "0.62rem",
+                    fontSize: "0.78rem",
                     cursor: "pointer",
                     border: "none",
                     background: active ? "var(--accent)" : "var(--bg-1)",
@@ -457,7 +447,7 @@ export default function EegDsaClient() {
       {/* ==================== ESPECTROGRAMA ==================== */}
       <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> ESPECTROGRAMA (DSA) — {sig.name}
+          <span className="dot" /> Espectrograma (DSA) — {sig.name}
         </div>
         <div className="panel-body">
           <div style={{ overflowX: "auto" }}>
@@ -561,7 +551,7 @@ export default function EegDsaClient() {
           >
             <span
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
             >
               potencia −
             </span>
@@ -578,7 +568,7 @@ export default function EegDsaClient() {
             />
             <span
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.55rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
             >
               + potencia
             </span>
@@ -589,14 +579,14 @@ export default function EegDsaClient() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
               marginTop: "0.5rem",
             }}
           >
-            {"// espectrograma ESQUEMÁTICO/ilustrativo, no un registro real"}
+            {"Espectrograma ESQUEMÁTICO/ilustrativo, no un registro real"}
             <br />
-            {"// reproduce el patrón cualitativo descrito en la literatura"}
+            {"Reproduce el patrón cualitativo descrito en la literatura"}
           </div>
         </div>
       </div>
@@ -604,7 +594,7 @@ export default function EegDsaClient() {
       {/* ==================== BANDAS DOMINANTES (chips) ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> BANDAS DE FRECUENCIA
+          <span className="dot" /> Bandas de frecuencia
         </div>
         <div className="panel-body">
           <div
@@ -640,7 +630,7 @@ export default function EegDsaClient() {
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.6,
               margin: 0,
             }}
@@ -660,7 +650,7 @@ export default function EegDsaClient() {
         }}
       >
         <div className="panel-header">
-          <span className="dot" /> PATRÓN Y PROFUNDIDAD — {sig.name}
+          <span className="dot" /> Patrón y profundidad — {sig.name}
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           <div>
@@ -668,9 +658,7 @@ export default function EegDsaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.58rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
+                fontSize: "0.78rem",
                 marginBottom: "0.3rem",
               }}
             >
@@ -679,7 +667,7 @@ export default function EegDsaClient() {
             <p
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 lineHeight: 1.65,
                 margin: 0,
               }}
@@ -693,9 +681,7 @@ export default function EegDsaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.58rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
+                fontSize: "0.78rem",
                 marginBottom: "0.3rem",
               }}
             >
@@ -704,7 +690,7 @@ export default function EegDsaClient() {
             <p
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 lineHeight: 1.65,
                 margin: 0,
               }}
@@ -724,7 +710,7 @@ export default function EegDsaClient() {
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.8rem",
+              fontSize: "0.9rem",
               lineHeight: 1.65,
               margin: 0,
             }}
@@ -748,7 +734,7 @@ export default function EegDsaClient() {
       {/* ==================== LIMITACIONES / EDAD ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> LIMITACIONES
+          <span className="dot" /> Limitaciones
         </div>
         <div className="panel-body">
           <ul
@@ -756,7 +742,7 @@ export default function EegDsaClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.8rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -791,7 +777,7 @@ export default function EegDsaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -821,32 +807,23 @@ export default function EegDsaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// firmas EEG cualitativas de literatura aceptada, no reglas absolutas"}
+        {"Firmas EEG cualitativas de literatura aceptada, no reglas absolutas"}
         <br />
-        {"// espectrogramas ilustrativos — no sustituyen al monitor real ni a la clínica"}
+        {"Espectrogramas ilustrativos — no sustituyen al monitor real ni a la clínica"}
         <br />
-        {"// el paciente despierto no lee el espectrograma; tú sí deberías"}
+        El paciente despierto no lee el espectrograma; tú sí deberías
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

@@ -31,6 +31,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -103,6 +104,8 @@ interface OpioidDef {
   // Si es true, la conversión NO es lineal y se bloquea el resultado
   // numérico (se muestra advertencia y guía cualitativa).
   nonlinear?: boolean;
+  // Tope diario (mg/día) de la vía oral: por encima no se debe convertir.
+  maxDiaOral?: number;
   note?: string;
 }
 
@@ -153,20 +156,23 @@ const OPIOIDS: OpioidDef[] = [
     name: "Codeína",
     unit: "mg",
     morphineParenteralEq: { oral: 10 / 200 },
+    maxDiaOral: 360,
   },
   {
     id: "tramadol",
     name: "Tramadol",
     unit: "mg",
     morphineParenteralEq: { oral: 10 / 300 },
+    maxDiaOral: 400,
     note:
-      "Ratio muy variable (metabolismo CYP2D6, efecto dual). Estimación conservadora ~10:1 tramadol:morfina oral.",
+      "Ratio muy variable (metabolismo CYP2D6, efecto dual). Se usa ~10:1 tramadol:morfina oral; al rotar HACIA tramadol esa razón no es conservadora: empieza bajo y titula.",
   },
   {
     id: "tapentadol",
     name: "Tapentadol",
     unit: "mg",
     morphineParenteralEq: { oral: 10 / 100 },
+    maxDiaOral: 500,
     note: "Conversión aproximada; evidencia limitada. Verificar clínicamente.",
   },
   {
@@ -335,11 +341,9 @@ export default function EquianalgesiaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   const reductionActive = REDUCTION_OPTIONS.find((r) => r.value === reduction)!;
@@ -351,9 +355,6 @@ export default function EquianalgesiaClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./equianalgesia.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Equianalgesia de opioides
         </h1>
@@ -361,18 +362,13 @@ export default function EquianalgesiaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           conversión de dosis entre opioides y vías · ajuste por tolerancia
           cruzada incompleta
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// la tabla equianalgésica es un mapa, no el territorio"}
-          </span>
         </p>
       </div>
 
@@ -388,11 +384,11 @@ export default function EquianalgesiaClient() {
           className="panel-body"
           style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
         >
-          <span style={{ color: "var(--red)", fontSize: "0.9rem" }}>⛔</span>
+          <span style={{ color: "var(--red)", fontSize: "0.95rem" }}>⛔</span>
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.72rem",
+              fontSize: "0.82rem",
               lineHeight: 1.6,
               margin: 0,
             }}
@@ -410,7 +406,7 @@ export default function EquianalgesiaClient() {
       {/* ==================== ORIGEN ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> OPIOIDE DE ORIGEN
+          <span className="dot" /> Opioide de origen
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -470,7 +466,7 @@ export default function EquianalgesiaClient() {
                 — total en 24 h o por toma, sé consistente
               </span>
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -487,11 +483,11 @@ export default function EquianalgesiaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.6,
               }}
             >
-              {`// ${source.note}`}
+              {`${source.note}`}
             </div>
           ) : null}
         </div>
@@ -500,7 +496,7 @@ export default function EquianalgesiaClient() {
       {/* ==================== DESTINO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> OPIOIDE DE DESTINO
+          <span className="dot" /> Opioide de destino
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -556,11 +552,11 @@ export default function EquianalgesiaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.6,
               }}
             >
-              {`// ${dest.note}`}
+              {`${dest.note}`}
             </div>
           ) : null}
 
@@ -586,7 +582,7 @@ export default function EquianalgesiaClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background:
@@ -603,14 +599,14 @@ export default function EquianalgesiaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "0.35rem",
                 lineHeight: 1.6,
               }}
             >
-              {`// ${reductionActive.note}`}
+              {`${reductionActive.note}`}
               <br />
-              {"// estándar de rotación: reducir 25–50 % la dosis equianalgésica calculada"}
+              {"Estándar de rotación: reducir 25–50 % la dosis equianalgésica calculada"}
             </div>
           </div>
         </div>
@@ -621,7 +617,7 @@ export default function EquianalgesiaClient() {
         /* Bloque especial metadona — no lineal, no se da número */
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> METADONA — CONVERSIÓN NO LINEAL
+            <span className="dot" /> Metadona — conversión no lineal
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
             <div
@@ -639,13 +635,13 @@ export default function EquianalgesiaClient() {
                   alignItems: "flex-start",
                 }}
               >
-                <span style={{ color: "var(--red)", fontSize: "0.9rem" }}>
+                <span style={{ color: "var(--red)", fontSize: "0.95rem" }}>
                   ⛔
                 </span>
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.75rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -666,7 +662,7 @@ export default function EquianalgesiaClient() {
                 margin: 0,
                 paddingLeft: "1.1rem",
                 color: "var(--text-1)",
-                fontSize: "0.74rem",
+                fontSize: "0.9rem",
                 lineHeight: 1.7,
               }}
             >
@@ -690,18 +686,18 @@ export default function EquianalgesiaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.6,
               }}
             >
-              {"// la metadona perdona menos errores que la mayoría de los opioides"}
+              {"La metadona perdona menos errores que la mayoría de los opioides"}
             </div>
           </div>
         </div>
       ) : result ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> DOSIS EQUIANALGÉSICA ESTIMADA
+            <span className="dot" /> Dosis equianalgésica estimada
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* Resumen conversión */}
@@ -709,7 +705,7 @@ export default function EquianalgesiaClient() {
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.68rem",
+                fontSize: "0.82rem",
                 lineHeight: 1.6,
                 textAlign: "center",
               }}
@@ -731,9 +727,7 @@ export default function EquianalgesiaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -747,7 +741,7 @@ export default function EquianalgesiaClient() {
                   className="mono"
                   style={{
                     color: "var(--text-2)",
-                    fontSize: "0.62rem",
+                    fontSize: "0.78rem",
                     marginTop: "0.35rem",
                   }}
                 >
@@ -757,6 +751,27 @@ export default function EquianalgesiaClient() {
                 </div>
               ) : null}
             </div>
+
+            {/* Tope diario del fármaco de destino */}
+            {dest.maxDiaOral != null &&
+            effectiveDestRoute === "oral" &&
+            result.reducedHigh > dest.maxDiaOral ? (
+              <div
+                role="alert"
+                style={{
+                  borderLeft: "3px solid var(--red)",
+                  background: "var(--bg-2)",
+                  padding: "0.6rem 0.75rem",
+                  color: "var(--text-1)",
+                  fontSize: "0.88rem",
+                  lineHeight: 1.6,
+                }}
+              >
+                Supera la dosis máxima diaria de {dest.name.toLowerCase()} oral (
+                {dest.maxDiaOral} mg/día). No uses esta conversión: elige otro opioide de
+                destino.
+              </div>
+            ) : null}
 
             {/* Desglose */}
             <div
@@ -795,13 +810,13 @@ export default function EquianalgesiaClient() {
                   alignItems: "flex-start",
                 }}
               >
-                <span style={{ color: "var(--amber)", fontSize: "0.85rem" }}>
+                <span style={{ color: "var(--amber)", fontSize: "0.95rem" }}>
                   ⚠
                 </span>
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.72rem",
+                    fontSize: "0.82rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -823,7 +838,7 @@ export default function EquianalgesiaClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -832,8 +847,8 @@ export default function EquianalgesiaClient() {
         >
           Ingresa una dosis ({">"}0 {source.unit}) para calcular la conversión.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// sin dosis no hay equivalencia que reducir"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            
           </span>
         </div>
       )}
@@ -845,7 +860,7 @@ export default function EquianalgesiaClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar dosis
+          Limpiar dosis
         </button>
       </div>
 
@@ -872,9 +887,7 @@ export default function EquianalgesiaClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -892,7 +905,7 @@ export default function EquianalgesiaClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                       }}
@@ -903,7 +916,7 @@ export default function EquianalgesiaClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.74rem",
+                        fontSize: "0.9rem",
                         color: "var(--cyan)",
                       }}
                     >
@@ -913,7 +926,7 @@ export default function EquianalgesiaClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.74rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-1)",
                       }}
                     >
@@ -931,20 +944,20 @@ export default function EquianalgesiaClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// cada fila es aproximadamente equianalgésica: ~10 mg de morfina parenteral"}
+          {"Cada fila es aproximadamente equianalgésica: ~10 mg de morfina parenteral"}
           <br />
-          {"// morfina PO:parenteral 3:1 en dosis repetidas · fentanilo 100 mcg IV ≈ 10 mg morfina IV"}
+          {"Morfina PO:parenteral 3:1 en dosis repetidas · fentanilo 100 mcg IV ≈ 10 mg morfina IV"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -952,7 +965,7 @@ export default function EquianalgesiaClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -992,7 +1005,7 @@ export default function EquianalgesiaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -1014,36 +1027,13 @@ export default function EquianalgesiaClient() {
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// ratios de literatura aceptada — aproximados, nunca prescriptivos"}
-        <br />
-        {"// no para pacientes vírgenes de opioides; titula y monitoriza siempre"}
-        <br />
-        {"// el equianalgésico calcula; el paciente decide si le sirve"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );
@@ -1087,7 +1077,7 @@ function ResultRow({
     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
       <span
         className="mono"
-        style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+        style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
       >
         {title}
       </span>
@@ -1095,7 +1085,7 @@ function ResultRow({
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             padding: "0.1rem 0.4rem",
             background: "var(--bg-3)",
             color: "var(--text-2)",
@@ -1113,7 +1103,7 @@ function ResultRow({
         style={{
           color: "var(--accent)",
           fontWeight: 600,
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           whiteSpace: "nowrap",
           textAlign: "right",
         }}

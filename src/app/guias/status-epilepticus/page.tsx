@@ -23,7 +23,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Status epilepticus perioperatorio — manejo por tiempos y dosis · DEC",
+  title: "Status epilepticus perioperatorio — manejo por tiempos y dosis",
   description:
     "Referencia estructurada del status epilepticus perioperatorio según Neurocritical Care Society: definición (crisis > 5 min o recurrente sin recuperación), estabilización inicial (ABC, glucemia, causas), benzodiacepina de 1.ª línea (lorazepam 0.1 mg/kg IV, midazolam 0.2 mg/kg IM, diazepam 0.15-0.2 mg/kg), 2.ª línea (levetiracetam 60 mg/kg, fosfenitoína 20 mg PE/kg, valproato 40 mg/kg), status refractario (infusión de propofol/midazolam/pentobarbital + EEG) y causas perioperatorias (LAST, eclampsia, hipoglucemia, hiponatremia).",
   openGraph: {
@@ -58,8 +58,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -86,9 +86,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -107,7 +105,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -142,7 +140,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -154,7 +152,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -164,7 +162,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -177,31 +175,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function StatusEpilepticusPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat status-epilepticus.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Status epilepticus perioperatorio
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           manejo por tiempos · benzodiacepina 1.ª línea · antiepiléptico 2.ª línea · refractario + EEG · causas perioperatorias
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// bajo relajante neuromuscular deja de convulsionar el músculo, no el cerebro: la crisis sigue en el EEG"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">NCS 2012</span>
           <span className="tag tag-muted">AES 2016</span>
           <span className="tag tag-muted">ILAE</span>
@@ -441,7 +431,7 @@ export default function StatusEpilepticusPage() {
             [
               "LAST (toxicidad por anestésico local)",
               "Tras bloqueo/infiltración; pródromos neurológicos → convulsión → colapso CV",
-              "Emulsión lipídica al 20%: bolo 1.5 mL/kg (peso magro) + infusión 0.25 mL/kg/min; parar el AL; soporte ACLS modificado.",
+              "Emulsión lipídica al 20%: ≥ 70 kg 100 mL en bolo, < 70 kg 1.5 mL/kg, seguido de infusión (0.25 mL/kg/min); parar el AL; soporte ACLS modificado.",
             ],
             [
               "Eclampsia",
@@ -471,7 +461,7 @@ export default function StatusEpilepticusPage() {
         </Src>
         <Callout variant="danger">
           <b>LAST:</b> la convulsión precede al colapso cardiovascular. Iniciar <b>emulsión lipídica al
-          20%</b> (bolo 1.5 mL/kg de peso magro, seguido de infusión 0.25 mL/kg/min), suspender el
+          20%</b> (≥ 70 kg: 100 mL en 2–3 min; &lt; 70 kg: 1.5 mL/kg; después infusión), suspender el
           anestésico local y aplicar ACLS modificado (evitar dosis altas de adrenalina; no usar
           anestésicos locales, vasopresina ni bloqueantes de calcio). Controlar la crisis con
           benzodiacepina, no con propofol a dosis altas si hay inestabilidad hemodinámica.
@@ -498,7 +488,7 @@ export default function StatusEpilepticusPage() {
             ["Fosfenitoína (2.ª línea)", "20 mg PE/kg IV", "AES / ESETT"],
             ["Valproato (2.ª línea)", "40 mg/kg IV", "AES / ESETT"],
             ["Refractario", "Infusión midazolam / propofol / pentobarbital + EEG", "NCS 2012"],
-            ["LAST", "Emulsión lipídica 20%: bolo 1.5 mL/kg + 0.25 mL/kg/min", "ASRA 2018"],
+            ["LAST", "Emulsión lipídica 20%: ≥ 70 kg 100 mL; < 70 kg 1.5 mL/kg + 0.25 mL/kg/min", "ASRA 2020"],
             ["Eclampsia", "MgSO₄ 4–6 g IV carga + 1–2 g/h", "ACOG"],
           ]}
         />
@@ -508,7 +498,7 @@ export default function StatusEpilepticusPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Brophy GM, Bell R, Claassen J, et al. Guidelines for the Evaluation and Management of Status Epilepticus. Neurocritical Care Society. Neurocrit Care 2012;17(1):3-23.</li>
           <li>Glauser T, Shinnar S, Gloss D, et al. Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus in Children and Adults. American Epilepsy Society. Epilepsy Curr 2016;16(1):48-61.</li>
@@ -524,19 +514,19 @@ export default function StatusEpilepticusPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y tiempos de literatura aceptada (Neurocritical Care Society 2012 · AES 2016 · ILAE · ESETT · RAMPART)"}
+          {"Dosis y tiempos de literatura aceptada (Neurocritical Care Society 2012 · AES 2016 · ILAE · ESETT · RAMPART)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, EEG ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, EEG ni protocolo institucional"}
           <br />
-          {"// la benzodiacepina infradosificada es la causa nº1 de status 'refractario': da la dosis plena por peso"}
+          {"La benzodiacepina infradosificada es la causa nº1 de status 'refractario': da la dosis plena por peso"}
           <br />
-          {"// sin EEG bajo relajante, la ausencia de convulsión visible no es ausencia de crisis"}
+          Sin EEG bajo relajante, la ausencia de convulsión visible no es ausencia de crisis
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

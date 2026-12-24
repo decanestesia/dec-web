@@ -17,11 +17,11 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Hemorragia obstétrica postparto (HPP) — Guía clínica · DEC",
+  title: "Hemorragia obstétrica posparto (HPP) — Guía clínica",
   description:
-    "Referencia perioperatoria de hemorragia postparto (HPP): definición y las 4 T (Tono, Trauma, Tejido, Trombina), uterotónicos con dosis exactas (oxitocina, ergometrina, carbetocina, misoprostol, carboprost), ácido tranexámico (WOMAN trial), protocolo de transfusión masiva 1:1:1, fibrinógeno/crioprecipitado y medidas quirúrgicas (Bakri, B-Lynch, embolización, histerectomía). RCOG 2017, WOMAN 2017.",
+    "Referencia perioperatoria de hemorragia posparto (HPP): definición y las 4 T (Tono, Trauma, Tejido, Trombina), uterotónicos con dosis exactas (oxitocina, ergometrina, carbetocina, misoprostol, carboprost), ácido tranexámico (WOMAN trial), protocolo de transfusión masiva 1:1:1, fibrinógeno/crioprecipitado y medidas quirúrgicas (Bakri, B-Lynch, embolización, histerectomía). RCOG 2017, WOMAN 2017.",
   openGraph: {
-    title: "Hemorragia obstétrica postparto (HPP) — Guía clínica · DEC",
+    title: "Hemorragia obstétrica posparto (HPP) — Guía clínica · DEC",
     description:
       "Las 4 T, uterotónicos con dosis exactas, ácido tranexámico, transfusión masiva 1:1:1 y medidas quirúrgicas en HPP. RCOG 2017, WOMAN 2017.",
     type: "article",
@@ -52,8 +52,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -80,9 +80,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -101,7 +99,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -136,7 +134,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -148,7 +146,7 @@ function Section({
 
 function P({ children }: { children: ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -158,7 +156,7 @@ function Src({ children }: { children: ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -168,42 +166,35 @@ function Src({ children }: { children: ReactNode }) {
 // ------------------------------------------------------------
 // Página (Server Component — referencia estática)
 // ------------------------------------------------------------
-export default function HemorragiaPostpartoPage() {
+export default function HemorragiaPospartoPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat hemorragia-postparto.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
-          Hemorragia obstétrica postparto (HPP)
+          Hemorragia obstétrica posparto (HPP)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           4 T · uterotónicos · ácido tranexámico · transfusión masiva 1:1:1 · medidas quirúrgicas
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el útero atónico no negocia: masaje, oxitocina y no soltar el reloj"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">RCOG 2017</span>
           <span className="tag tag-muted">WOMAN 2017</span>
-          <span className="tag tag-muted">WHO</span>
+          <span className="tag tag-muted">OMS 2025</span>
         </div>
       </header>
 
       <Callout variant="danger">
         La HPP es una <b>emergencia con reloj</b>: la mayoría de muertes maternas por hemorragia son
-        evitables y ocurren por reconocimiento tardío e infratransfusión. Ante sangrado postparto
+        evitables y ocurren por reconocimiento tardío e infratransfusión. Ante sangrado posparto
         activo: pedir ayuda, dos vías gruesas, iniciar reanimación, buscar la causa por las <b>4 T</b>{" "}
         y escalar uterotónicos <b>en paralelo</b>, no en serie.
       </Callout>
@@ -211,12 +202,15 @@ export default function HemorragiaPostpartoPage() {
       {/* ========================================================= */}
       <Section n="01" title="Definición y estratificación">
         <P>
-          HPP primaria: pérdida de sangre <b>≥ 500 mL</b> en las primeras 24 h tras el parto vaginal, o{" "}
-          <b>≥ 1000 mL</b> tras cesárea, o cualquier pérdida que produzca inestabilidad hemodinámica.
+          HPP primaria: pérdida de sangre <b>≥ 500 mL</b> en las primeras 24 h tras el parto. La OMS 2025
+          pide empezar el tratamiento antes: con <b>≥ 300 mL medidos y cualquier signo anormal</b>{" "}
+          (FC &gt; 100, índice de choque &gt; 1, PAS &lt; 100 o PAD &lt; 60 mmHg), o con ≥ 500 mL, lo
+          que ocurra primero, con vigilancia estrecha las 2 primeras horas. En la cesárea, la
+          hipotensión puede deberse a la anestesia: interpretarla en contexto.
           HPP secundaria (tardía): sangrado anómalo desde las 24 h hasta las 12 semanas posparto.
         </P>
         <Table
-          headers={["Categoría", "Pérdida estimada", "Conducta"]}
+          headers={["Gravedad (RCOG 2017)", "Pérdida estimada", "Conducta"]}
           accentCol={1}
           rows={[
             ["HPP menor", "500–1000 mL sin shock", "Vía IV, cristaloides, monitoreo, buscar causa (4 T)"],
@@ -225,13 +219,14 @@ export default function HemorragiaPostpartoPage() {
           ]}
         />
         <Src>
-          RCOG Green-top Guideline No. 52. BJOG 2017;124:e106-e149. · WHO Recommendations on the
-          prevention and treatment of postpartum haemorrhage. 2012.
+          RCOG Green-top Guideline No. 52. BJOG 2017;124:e106-e149. PMID 27981719 ·
+          doi:10.1111/1471-0528.14178 · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754 (rec. 21–22).
         </Src>
         <Callout variant="warn">
           La estimación <b>visual</b> subestima la pérdida real hasta en un 30–50%. Los signos vitales
-          engañan: la gestante joven compensa y se descompensa de golpe. Pesar compresas/paños y usar
-          bolsas colectoras graduadas mejora la estimación.
+          engañan: la gestante joven compensa y se descompensa de golpe. En el
+          parto vaginal, medir con <b>bolsa colectora calibrada</b> (OMS 2025). Pesar compresas también
+          ayuda.
         </Callout>
       </Section>
 
@@ -249,7 +244,7 @@ export default function HemorragiaPostpartoPage() {
               "Tono",
               "Atonía uterina (útero blando, no contraído)",
               "≈ 70%",
-              "Masaje uterino bimanual + uterotónicos escalonados; vaciar vejiga",
+              "Masaje uterino + uterotónicos escalonados; vaciar vejiga; compresión bimanual como medida temporal",
             ],
             [
               "Trauma",
@@ -271,7 +266,7 @@ export default function HemorragiaPostpartoPage() {
             ],
           ]}
         />
-        <Src>RCOG Green-top No. 52, BJOG 2017. · WHO PPH Recommendations 2012/2018.</Src>
+        <Src>RCOG Green-top No. 52, BJOG 2017. · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754.</Src>
         <Callout variant="info">
           Regla de trabajo: si el útero está <b>bien contraído</b> pero sigue sangrando, la causa está
           en <b>Trauma</b> o <b>Tejido</b> — revisar el canal y descartar restos antes de escalar más
@@ -284,18 +279,20 @@ export default function HemorragiaPostpartoPage() {
         <P>
           Actuar simultáneamente en cuatro frentes: comunicación (pedir ayuda / activar protocolo),
           reanimación (vía, fluidos, oxígeno), monitoreo/laboratorio y control de la causa. No secuenciar.
+          La OMS 2025 lo resume en un paquete (masaje, uterotónico, ácido tranexámico, fluidos,
+          exploración del canal y escalada) que debe estar en marcha en los <b>primeros 15 min</b>.
         </P>
-        <ol style={{ color: "var(--text-1)", fontSize: "0.86rem", lineHeight: 1.85, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
+        <ol style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.85, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
           <li><b>Pedir ayuda</b> y activar protocolo de HPP mayor / código hemorragia.</li>
           <li><b>Dos vías periféricas gruesas</b> (14–16 G); extraer muestras (hemograma, coagulación, fibrinógeno, grupo y pruebas cruzadas).</li>
           <li><b>Oxígeno</b>, posición, mantener normotermia (evitar la tríada letal).</li>
           <li><b>Cristaloides tibios</b> mientras llega la sangre; evitar sobrecarga que diluya la coagulación.</li>
-          <li><b>Masaje uterino bimanual</b> y <b>vaciar la vejiga</b> (sonda) — la vejiga llena impide la contracción.</li>
+          <li><b>Masaje uterino abdominal</b> mantenido y <b>vaciar la vejiga</b> (sonda) — la vejiga llena impide la contracción.</li>
           <li><b>Uterotónicos escalonados</b> (§04) + <b>ácido tranexámico 1 g IV</b> (§05) precoz.</li>
           <li><b>Revisión del canal</b> del parto y descartar restos placentarios.</li>
           <li>Monitoreo continuo; considerar catéter arterial y sonda vesical con diuresis horaria.</li>
         </ol>
-        <Src>RCOG Green-top No. 52, BJOG 2017 (four-component approach). · WHO 2012.</Src>
+        <Src>RCOG Green-top No. 52, BJOG 2017 (four-component approach). · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754 (rec. 26–29).</Src>
       </Section>
 
       {/* ========================================================= */}
@@ -311,26 +308,26 @@ export default function HemorragiaPostpartoPage() {
             [
               "Oxitocina",
               "5 UI IV lento + 40 UI / 500 mL en infusión",
-              "Bolo IV lento; luego infusión de mantenimiento",
+              "Bolo IV lento; luego infusión de mantenimiento (RCOG 2017). Pauta alternativa de la OMS 2025: 10 UI IV en 1–2 min y luego 10–20 UI en 4 h. No mezclar ambas",
               "Bolo rápido → hipotensión y taquicardia; administrar lento",
             ],
             [
               "Ergometrina",
               "0.2–0.5 mg IM",
               "IM (o IV lento diluido en contextos seleccionados)",
-              "CONTRAINDICADA en HTA / preeclampsia (vasoconstricción)",
+              "CONTRAINDICADA en HTA / preeclampsia (vasoconstricción). Evitar con placenta retenida (OMS 2025)",
             ],
             [
               "Carbetocina",
               "100 mcg IV",
-              "Dosis única IV lenta",
-              "Análogo de oxitocina de acción prolongada; misma precaución hemodinámica",
+              "Dosis única IV lenta, tras el nacimiento",
+              "Solo para PREVENIR la HPP, no para tratarla (OMS 2025); misma precaución hemodinámica que la oxitocina",
             ],
             [
               "Misoprostol",
               "800 mcg",
-              "Sublingual o rectal",
-              "Fiebre / escalofríos frecuentes; útil si no hay acceso IV o cadena de frío",
+              "Sublingual, si no hay oxitocina IV o el sangrado no responde a ella",
+              "Darlo junto a la oxitocina no añade beneficio (OMS 2025). Fiebre / escalofríos frecuentes; útil si no hay acceso IV o cadena de frío",
             ],
             [
               "Carboprost (PGF2α)",
@@ -341,8 +338,7 @@ export default function HemorragiaPostpartoPage() {
           ]}
         />
         <Src>
-          RCOG Green-top No. 52, BJOG 2017. · WHO Recommendations on uterotonics for the prevention of
-          PPH. 2018. · Datos de producto (FDA / SmPC): carboprost, ergometrina, carbetocina.
+          RCOG Green-top No. 52, BJOG 2017. · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754 (rec. 24–25 y 30) · Datos de producto (FDA / SmPC): carboprost, ergometrina, carbetocina.
         </Src>
         <Callout variant="danger">
           <b>Ergometrina 0.2–0.5 mg IM</b> está contraindicada en <b>hipertensión y preeclampsia</b>:
@@ -361,25 +357,28 @@ export default function HemorragiaPostpartoPage() {
       <Section n="05" title="Ácido tranexámico (WOMAN trial)">
         <P>
           Antifibrinolítico. Reduce la mortalidad por sangrado en HPP cuando se administra{" "}
-          <b>precozmente</b> (idealmente dentro de las 3 h del inicio del sangrado). Beneficio menor si
-          se retrasa. Administrar tan pronto se diagnostique la HPP, sin esperar al laboratorio.
+          <b>precozmente</b>, siempre dentro de las <b>3 h desde el nacimiento</b> (no desde el inicio
+          del sangrado). Administrar en cuanto se diagnostique la HPP, sea cual sea su origen y sin
+          esperar al laboratorio. La OMS 2025 <b>no</b> lo recomienda para <b>prevenir</b> la HPP.
         </P>
         <div className="panel" style={{ margin: "0 0 1rem", borderLeft: "3px solid var(--accent)" }}>
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
-            <div className="mono" style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 700, letterSpacing: "0.02em" }}>
+            <div className="mono" style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}>
               TXA 1 g IV (en 10 min)
             </div>
-            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
               Repetir <b style={{ color: "var(--accent)" }}>1 g IV a los 30 min</b> si el sangrado
               persiste o reaparece dentro de las 24 h.
               <br />
-              Administrar lo antes posible; el beneficio cae si se retrasa &gt; 3 h.
+              Pasadas 3 h del parto no hay beneficio y no se recomienda (WOMAN 2017; OMS 2025).
+              <br />
+              Solo por vía IV. Guárdalo lejos de la bupivacaína: hay casos graves por inyección
+              intratecal accidental.
             </div>
           </div>
         </div>
         <Src>
-          WOMAN Trial Collaborators. Lancet 2017;389(10084):2105-2116. · WHO Recommendation on TXA for
-          the treatment of PPH. 2017.
+          WOMAN Trial Collaborators. Lancet 2017;389(10084):2105-2116. · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754 (rec. 14, 15 y 27).
         </Src>
         <Callout variant="info">
           El ensayo <b>WOMAN (2017)</b>, con &gt; 20.000 mujeres, demostró que el TXA precoz reduce la
@@ -398,8 +397,8 @@ export default function HemorragiaPostpartoPage() {
         <Table
           headers={["Parámetro", "Objetivo / valor"]}
           rows={[
-            ["Ratio empírico inicial", "PRBC : PFC : Plaquetas ≈ 1 : 1 : 1"],
-            ["Ácido tranexámico", "1 g IV + 1 g a los 30 min (WOMAN 2017)"],
+            ["Ratio empírico inicial", "PRBC : PFC : Plaquetas ≈ 1 : 1 : 1 en hemorragia masiva. OMS 2025: tras 4 concentrados y si el laboratorio se retrasa, 1 PFC por cada 2 concentrados"],
+            ["Ácido tranexámico", "1 g IV ≤ 3 h del parto; 2.º g solo si persiste a los 30 min o reaparece en 24 h"],
             [
               "Fibrinógeno",
               "Mantener > 2 g/L; reponer con crioprecipitado o fibrinógeno concentrado si < 2 g/L",
@@ -439,7 +438,7 @@ export default function HemorragiaPostpartoPage() {
             [
               "Taponamiento con balón (Bakri)",
               "Balón intrauterino que ejerce presión sobre el lecho placentario",
-              "Atonía que no responde a fármacos; 1.ª línea mecánica",
+              "Atonía que no responde a fármacos, descartados restos y trauma, con acceso inmediato a cirugía y hemoderivados",
             ],
             [
               "Sutura de compresión (B-Lynch)",
@@ -463,7 +462,7 @@ export default function HemorragiaPostpartoPage() {
             ],
           ]}
         />
-        <Src>RCOG Green-top No. 52, BJOG 2017 (escalated surgical management). · WHO PPH 2012.</Src>
+        <Src>RCOG Green-top No. 52, BJOG 2017 (escalated surgical management). · WHO. Consolidated guidelines for the prevention, diagnosis and treatment of PPH. Geneva: WHO; 2025. PMID 41264754 (rec. 33–39).</Src>
         <Callout variant="ok">
           <b>Regla de oro:</b> la histerectomía tardía cuesta vidas. Involucrar temprano al obstetra
           senior y considerarla cuando el balón y las suturas fallan, especialmente si hay acretismo o
@@ -479,10 +478,10 @@ export default function HemorragiaPostpartoPage() {
           rows={[
             ["Oxitocina", "5 UI IV lento + 40 UI / 500 mL infusión", "RCOG 2017"],
             ["Ergometrina (no en HTA/PE)", "0.2–0.5 mg IM", "RCOG 2017"],
-            ["Carbetocina", "100 mcg IV", "RCOG 2017 / WHO 2018"],
-            ["Misoprostol", "800 mcg SL / rectal", "WHO 2018"],
+            ["Carbetocina (solo profilaxis)", "100 mcg IV", "OMS 2025"],
+            ["Misoprostol", "800 mcg SL", "OMS 2025"],
             ["Carboprost (no en asma)", "250 mcg IM c/15–90 min · máx 2 mg", "RCOG 2017 / SmPC"],
-            ["Ácido tranexámico", "1 g IV, repetir a 30 min", "WOMAN 2017"],
+            ["Ácido tranexámico", "1 g IV ≤ 3 h del parto; 2.º g si persiste o reaparece", "WOMAN 2017 / OMS 2025"],
             ["Ratio transfusión masiva", "PRBC : PFC : PLT ≈ 1 : 1 : 1", "RCOG 2017"],
             ["Fibrinógeno objetivo", "> 2 g/L (crio si < 2 g/L)", "RCOG 2017"],
             ["Plaquetas objetivo", "> 50 ×10⁹/L", "RCOG 2017"],
@@ -494,34 +493,21 @@ export default function HemorragiaPostpartoPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Mavrides E, Allard S, Chandraharan E, et al. Prevention and Management of Postpartum Haemorrhage (RCOG Green-top Guideline No. 52). BJOG 2017;124:e106-e149.</li>
           <li>WOMAN Trial Collaborators. Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial. Lancet 2017;389(10084):2105-2116.</li>
-          <li>World Health Organization. WHO Recommendations for the Prevention and Treatment of Postpartum Haemorrhage. Geneva: WHO; 2012.</li>
-          <li>World Health Organization. WHO Recommendations: Uterotonics for the Prevention of Postpartum Haemorrhage. Geneva: WHO; 2018.</li>
-          <li>World Health Organization. WHO Recommendation on Tranexamic Acid for the Treatment of Postpartum Haemorrhage. Geneva: WHO; 2017.</li>
+          <li>World Health Organization. Consolidated guidelines for the prevention, diagnosis and treatment of postpartum haemorrhage. Geneva: WHO; 2025. PMID 41264754</li>
           <li>Collins PW, Lilley G, Bruynseels D, et al. Fibrin-based clot formation as an early and rapid biomarker for progression of postpartum haemorrhage. Blood 2014;124(11):1727-1736.</li>
         </ol>
       </Section>
 
       {/* Disclaimer con humor negro seco (solo en el footer, nunca en contenido clínico) */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y umbrales de literatura aceptada (RCOG 2017, WOMAN 2017, WHO)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// en HPP el enemigo es el reloj: el retraso mata más que el ratio imperfecto"}
-          <br />
-          {"// si dudas entre salvar el útero y salvar a la paciente, ya sabes la respuesta"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

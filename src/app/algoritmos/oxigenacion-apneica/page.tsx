@@ -22,7 +22,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Preoxigenación y oxigenación apneica — Algoritmo de vía aérea · DEC",
+  title: "Preoxigenación y oxigenación apneica — Algoritmo de vía aérea",
   description:
     "Referencia estructurada de preoxigenación y oxigenación apneica: O₂ 100% 3-5 min u 8 capacidades vitales, objetivo EtO₂ >0.85-0.9, posición en rampa, VNI/CPAP en obesos y críticos, oxigenación apneica (NODESAT) con cánula nasal 15 L/min o HFNC, THRIVE 30-70 L/min, factores que acortan el tiempo seguro de apnea y curvas de desaturación. Weingart & Levitan 2012, Patel & Nouraei 2015.",
   openGraph: {
@@ -57,8 +57,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -85,9 +85,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -106,7 +104,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -141,7 +139,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -153,7 +151,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -163,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -176,30 +174,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function OxigenacionApneicaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/algoritmos" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /algoritmos
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat preoxigenacion-apneica.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Preoxigenación y oxigenación apneica
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           desnitrogenación · EtO₂ &gt;0.85-0.9 · rampa · VNI/CPAP · NODESAT · cánula nasal 15 L/min · THRIVE 30-70 L/min
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el mejor momento para llenar el tanque de reserva es antes de que el paciente deje de respirar"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">Weingart-Levitan 2012</span>
           <span className="tag tag-muted">THRIVE 2015</span>
           <span className="tag tag-muted">DAS 2015</span>
@@ -274,11 +265,11 @@ export default function OxigenacionApneicaPage() {
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
             <div
               className="mono"
-              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em" }}
+              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}
             >
               Objetivo: EtO₂ &gt; 0.85-0.9
             </div>
-            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
               EtO₂ = fracción de O₂ espirada (end-tidal) · marca de desnitrogenación efectiva
               <br />
               La SpO₂ del 100% <b>no</b> equivale a preoxigenación completa: mide la sangre, no el
@@ -297,7 +288,7 @@ export default function OxigenacionApneicaPage() {
           <b>rampa</b> (alineando conducto auditivo externo con horquilla esternal, sobre todo en
           obesos): mejora la CRF, retrasa la desaturación y optimiza la laringoscopia posterior.
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Ramkumar V, et al. Anesth Analg 2011 (posición 25° prolonga apnea segura). · Weingart-Levitan 2012.
           </span>
         </Callout>
@@ -398,11 +389,11 @@ export default function OxigenacionApneicaPage() {
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
             <div
               className="mono"
-              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em" }}
+              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}
             >
               THRIVE: HFNC 30-70 L/min, FiO₂ 1.0
             </div>
-            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
               Preoxigenar y continuar en la apnea sin cambiar de interfaz · boca cerrada, mandíbula
               traccionada · vía aérea permeable obligatoria
             </div>
@@ -501,7 +492,7 @@ export default function OxigenacionApneicaPage() {
       <Section n="08" title="Secuencia práctica">
         <P>Flujo operativo para inducción con vía aérea potencialmente difícil o riesgo de desaturación:</P>
         <ol
-          style={{ color: "var(--text-1)", fontSize: "0.86rem", lineHeight: 1.9, paddingLeft: "1.4rem", margin: "0 0 1.25rem" }}
+          style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.9, paddingLeft: "1.4rem", margin: "0 0 1.25rem" }}
         >
           <li><b>Posiciona</b> en rampa / semisentado 20-30° (alineación auditivo-esternal en obesos).</li>
           <li><b>Coloca la cánula nasal</b> (15 L/min) bajo la mascarilla o dispón HFNC.</li>
@@ -540,7 +531,7 @@ export default function OxigenacionApneicaPage() {
       <Section n="10" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Weingart SD, Levitan RM. Preoxygenation and prevention of desaturation during emergency airway management. Ann Emerg Med 2012;59(3):165-175.</li>
           <li>Patel A, Nouraei SAR. Transnasal Humidified Rapid-Insufflation Ventilatory Exchange (THRIVE): a physiological method of increasing apnoea time. Anaesthesia 2015;70(3):323-329.</li>
@@ -551,6 +542,7 @@ export default function OxigenacionApneicaPage() {
           <li>Ramkumar V, Umesh G, Philip FA. Preoxygenation with 20° head-up tilt provides longer duration of non-hypoxic apnea. Anesth Analg 2011.</li>
           <li>Frat JP, et al. Non-invasive ventilation versus high-flow nasal cannula oxygen therapy with apnoeic oxygenation for preoxygenation before intubation of patients with acute hypoxaemic respiratory failure: a randomised, multicentre, open-label trial (FLORALI-2). Lancet Respir Med 2019;7(4):303-312. PMID 30898520 · doi:10.1016/s2213-2600(19)30048-7</li>
           <li>Gibbs KW, et al. (PREOXI). N Engl J Med 2024;390(23):2165-2177. PMID 38869091 · doi:10.1056/nejmoa2313680</li>
+          <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
           <li>Difficult Airway Society (DAS) 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
         </ol>
       </Section>
@@ -559,19 +551,19 @@ export default function OxigenacionApneicaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// flujos y tiempos de literatura aceptada (Weingart-Levitan 2012, Patel-Nouraei 2015, DAS 2015)"}
+          {"Flujos y tiempos de literatura aceptada (Weingart-Levitan 2012, Patel-Nouraei 2015, DAS 2015)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// la oxigenación apneica compra tiempo de O₂, no de CO₂: el reloj de la hipercapnia sigue corriendo"}
+          {"La oxigenación apneica compra tiempo de O₂, no de CO₂: el reloj de la hipercapnia sigue corriendo"}
           <br />
-          {"// EtO₂ no lo mide el optimismo del anestesiólogo: sella la mascarilla"}
+          EtO₂ no lo mide el optimismo del anestesiólogo: sella la mascarilla
         </p>
-        <Link href="/algoritmos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más algoritmos
-        </Link>
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
+      </Link>
       </footer>
     </div>
   );

@@ -8,6 +8,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import type { User } from "@supabase/supabase-js";
 
 export interface Profile {
@@ -50,7 +51,7 @@ export function safeNext(raw: string | null | undefined, fallback = "/"): string
 /**
  * Devuelve el user actual o null si no hay sesión.
  */
-export async function getUser(): Promise<User | null> {
+export const getUser = cache(async (): Promise<User | null> => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -58,7 +59,7 @@ export async function getUser(): Promise<User | null> {
   } = await supabase.auth.getUser();
   if (error || !user) return null;
   return user;
-}
+});
 
 /**
  * Redirige a login si no hay sesión. Devuelve user si sí.
@@ -73,7 +74,7 @@ export async function requireAuth(redirectTo = "/auth/login"): Promise<User> {
 /**
  * Devuelve el profile extendido del usuario actual (incluye display_name, etc.)
  */
-export async function getProfile(): Promise<Profile | null> {
+export const getProfile = cache(async (): Promise<Profile | null> => {
   const user = await getUser();
   if (!user) return null;
 
@@ -86,7 +87,7 @@ export async function getProfile(): Promise<Profile | null> {
 
   if (error || !data) return null;
   return data as Profile;
-}
+});
 
 /**
  * ¿Es admin (dueño) este usuario? Lee profiles.is_admin.

@@ -14,7 +14,7 @@ import type { Metadata } from "next";
 import ChecklistClient from "./ChecklistClient";
 
 export const metadata: Metadata = {
-  title: "Checklist OMS + timers de re-dosificación · DEC",
+  title: "Checklist OMS + timers de re-dosificación",
   description:
     "Lista de verificación de la seguridad quirúrgica de la OMS (2009) interactiva en sus 3 fases (entrada/sign-in, pausa/time-out, salida/sign-out) con progreso por fase, más cronómetros de re-dosificación intraoperatoria: antibióticos profilácticos por vida media (cefazolina cada ~4 h, cefoxitina ~2 h, clindamicina ~6 h; vancomicina y metronidazol no requieren), recordatorio de reevaluación de TOF y un timer genérico. OMS/WHO 2009 · ASHP/SCIP.",
   openGraph: {

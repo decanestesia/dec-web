@@ -77,7 +77,7 @@ export default function ClinicalConsentGate() {
       <button
         type="button"
         onClick={() => setReopened(true)}
-        className="mono"
+        className="aviso-flotante"
         title="Volver a ver el aviso de consentimiento clínico"
         style={{
           position: "fixed",
@@ -87,16 +87,14 @@ export default function ClinicalConsentGate() {
           background: "var(--bg-1)",
           border: "1px solid var(--border)",
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          letterSpacing: "0.06em",
-          textTransform: "uppercase",
+          fontSize: "0.78rem",
           padding: "0.35rem 0.55rem",
           cursor: "pointer",
           lineHeight: 1,
-          borderRadius: 2,
+          borderRadius: 8,
         }}
       >
-        aviso ⚕
+        Aviso médico
       </button>
     );
   }
@@ -158,7 +156,7 @@ export default function ClinicalConsentGate() {
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.82rem",
+              fontSize: "0.9rem",
               lineHeight: 1.65,
               margin: "0 0 0.9rem",
             }}
@@ -200,7 +198,7 @@ export default function ClinicalConsentGate() {
                   gap: "0.55rem",
                   alignItems: "flex-start",
                   color: "var(--text-1)",
-                  fontSize: "0.8rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                 }}
               >
@@ -208,7 +206,7 @@ export default function ClinicalConsentGate() {
                   className="mono"
                   style={{
                     color: "var(--accent)",
-                    fontSize: "0.7rem",
+                    fontSize: "0.82rem",
                     marginTop: "0.15rem",
                     flexShrink: 0,
                   }}
@@ -226,10 +224,10 @@ export default function ClinicalConsentGate() {
             className="btn-fill mono"
             style={{
               width: "100%",
-              padding: "0.7rem 1rem",
-              fontSize: "0.78rem",
+              padding: "0.85rem 1rem",
+              borderRadius: 10,
+              fontSize: "1rem",
               fontWeight: 700,
-              letterSpacing: "0.04em",
               cursor: "pointer",
               border: "none",
             }}
@@ -241,14 +239,14 @@ export default function ClinicalConsentGate() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
               margin: "0.85rem 0 0",
               textAlign: "center",
             }}
           >
             {/* la aceptación se guarda en este dispositivo (localStorage) */}
-            se guarda en este dispositivo · no volverá a aparecer
+            Se guarda en este dispositivo y no volverá a aparecer.
           </p>
         </div>
       </div>

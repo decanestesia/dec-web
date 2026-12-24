@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import EegDsaClient from "./EegDsaClient";
 
 export const metadata: Metadata = {
-  title: "Firmas EEG en el DSA — anestésicos — DEC",
+  title: "Firmas EEG en el DSA — anestésicos",
   description:
     "Explorador de las firmas del EEG procesado / Density Spectral Array (espectrograma) por anestésico: propofol, halogenados, ketamina, dexmedetomidina, óxido nitroso, opioides, benzodiacepinas y barbitúricos. Patrones, bandas dominantes y uso para monitorizar profundidad anestésica (Purdon et al. Anesthesiology 2015).",
   openGraph: {

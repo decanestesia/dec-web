@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import FluidoterapiaClient from "./FluidoterapiaClient";
 
 export const metadata: Metadata = {
-  title: "Fluidoterapia perioperatoria — 4-2-1, déficit, trauma y Parkland — DEC",
+  title: "Fluidoterapia perioperatoria — 4-2-1, déficit, trauma y Parkland",
   description:
     "Calculadora de fluidoterapia perioperatoria: mantenimiento 4-2-1 (Holliday-Segar), déficit por ayuno con reposición horaria, pérdidas por trauma quirúrgico y reanimación por quemadura (fórmula de Parkland/Baxter). Salidas etiquetadas y citadas.",
   openGraph: {

@@ -3,7 +3,6 @@
 // Wrapper visual para todas las páginas de auth.
 // Card centered en background dark con logo DEC.
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 export function AuthShell({
@@ -18,9 +17,9 @@ export function AuthShell({
   footer?: ReactNode;
 }) {
   return (
-    <main
+    <div
       style={{
-        minHeight: "100vh",
+        minHeight: "70vh",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -31,50 +30,19 @@ export function AuthShell({
       <div
         style={{
           width: "100%",
-          maxWidth: "380px",
+          maxWidth: "420px",
           display: "flex",
           flexDirection: "column",
           gap: "1.25rem",
         }}
       >
-        {/* Logo / Brand */}
-        <Link
-          href="/"
-          style={{
-            textDecoration: "none",
-            color: "var(--text-0)",
-            display: "block",
-            textAlign: "center",
-          }}
-        >
-          <div
-            className="mono"
-            style={{
-              fontSize: "0.65rem",
-              letterSpacing: "0.2em",
-              color: "var(--text-3)",
-              marginBottom: "0.25rem",
-            }}
-          >
-            DEC
-          </div>
-          <div
-            style={{
-              fontSize: "0.7rem",
-              color: "var(--text-3)",
-              opacity: 0.7,
-            }}
-          >
-            Diluciones, Dosis &amp; Cálculos
-          </div>
-        </Link>
-
         {/* Card */}
         <div
           style={{
             background: "var(--bg-1)",
             border: "1px solid var(--border)",
-            padding: "1.5rem 1.25rem",
+            borderRadius: "var(--radio)",
+            padding: "1.75rem 1.5rem",
             display: "flex",
             flexDirection: "column",
             gap: "1rem",
@@ -83,8 +51,8 @@ export function AuthShell({
           <header style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
             <h1
               style={{
-                fontSize: "1.1rem",
-                fontWeight: 600,
+                fontSize: "1.5rem",
+                fontWeight: 700,
                 color: "var(--text-0)",
                 margin: 0,
               }}
@@ -94,7 +62,7 @@ export function AuthShell({
             {subtitle && (
               <p
                 style={{
-                  fontSize: "0.78rem",
+                  fontSize: "0.97rem",
                   color: "var(--text-2)",
                   lineHeight: 1.55,
                   margin: 0,
@@ -110,12 +78,10 @@ export function AuthShell({
 
         {footer && (
           <div
-            className="mono"
-            style={{
+                        style={{
               textAlign: "center",
-              fontSize: "0.65rem",
-              color: "var(--text-3)",
-              opacity: 0.7,
+              fontSize: "0.95rem",
+              color: "var(--text-2)",
               lineHeight: 1.6,
             }}
           >
@@ -123,6 +89,6 @@ export function AuthShell({
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

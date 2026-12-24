@@ -19,7 +19,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Algoritmo ASA de vía aérea difícil (2022) — DEC",
+  title: "Algoritmo ASA de vía aérea difícil (2022)",
   description:
     "Algoritmo de la ASA 2022 para el manejo de la vía aérea difícil: evaluación y preparación, decisión intubación despierto vs tras inducción, ramas de intubación despierto, ventilación adecuada vs inadecuada, límite de intentos, dispositivo supraglótico de rescate, y CICO (no puedo intubar-no puedo oxigenar) con acceso invasivo emergente. Capnografía, infográfico de decisiones y diferencias con DAS 2015. Apfelbaum JL, Anesthesiology 2022;136:31-81.",
   openGraph: {
@@ -54,8 +54,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -82,9 +82,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -103,7 +101,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -138,7 +136,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -150,7 +148,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -160,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -181,7 +179,7 @@ function Step({
         className="mono"
         style={{
           color: "var(--accent)",
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           fontWeight: 700,
           border: "1px solid var(--border-hi)",
           borderRadius: 3,
@@ -193,7 +191,7 @@ function Step({
       >
         {k}
       </span>
-      <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+      <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
     </div>
   );
 }
@@ -320,30 +318,23 @@ function DecisionInfographic() {
 export default function ViaAereaDificilPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat asa-via-aerea-dificil-2022.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Algoritmo ASA de vía aérea difícil (2022)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           evaluación · despierto vs inducción · límite de intentos · supraglótico de rescate · CICO · invasivo emergente
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el plan no es tener un plan A: es tener el B y el C decididos antes de dormir al paciente"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">ASA 2022</span>
           <span className="tag tag-muted">Anesthesiology 136:31-81</span>
           <span className="tag tag-muted">CICO</span>
@@ -562,14 +553,14 @@ export default function ViaAereaDificilPage() {
       </Section>
 
       {/* ========================================================= */}
-      <Section n="08" title="Diferencias con el algoritmo DAS (2015)">
+      <Section n="08" title="Diferencias con el algoritmo DAS (2025)">
         <P>
-          El algoritmo de la <b>Difficult Airway Society (DAS 2015)</b> comparte principios con la ASA
+          El algoritmo de la <b>Difficult Airway Society (DAS 2025)</b> comparte principios con la ASA
           (oxigenar antes que intubar, limitar intentos, declarar CICO), pero difiere en formato y énfasis.
           Ambos son válidos; conviene conocer las diferencias operativas.
         </P>
         <Table
-          headers={["Aspecto", "ASA 2022", "DAS 2015"]}
+          headers={["Aspecto", "ASA 2022", "DAS 2025"]}
           rows={[
             [
               "Estructura",
@@ -579,7 +570,7 @@ export default function ViaAereaDificilPage() {
             [
               "Escalones",
               "Nodos por ventilación adecuada/inadecuada y despierto/inducción",
-              "Plan A (laringoscopia), Plan B (SGA), Plan C (mascarilla/despertar), Plan D (acceso frontal de cuello, FONA)",
+              "Plan A (videolaringoscopia), Plan B (SGA), Plan C (intento final con mascarilla), Plan D (acceso frontal de cuello, eFONA)",
             ],
             [
               "Límite de intentos",
@@ -594,7 +585,7 @@ export default function ViaAereaDificilPage() {
             [
               "CICO / acceso invasivo",
               "Acceso invasivo emergente: cricotiroidotomía; rígido/ECMO según contexto preplaneado",
-              "Plan D = FONA por técnica de bisturí (scalpel-bougie-tube) como estándar",
+              "Plan D = eFONA con bisturí (scalpel-bougie-tube); incisión vertical de piel por defecto",
             ],
             [
               "Ámbito",
@@ -604,7 +595,7 @@ export default function ViaAereaDificilPage() {
           ]}
         />
         <Src>
-          Apfelbaum JL, et al. Anesthesiology 2022;136:31-81. · Frerk C, et al. (DAS). Br J Anaesth 2015;115(6):827-848.
+          Apfelbaum JL, et al. Anesthesiology 2022;136:31-81. · Frerk C, et al. (DAS). Br J Anaesth 2015;115(6):827-848. · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006.
         </Src>
         <Callout variant="info">
           Convergencia clínica clave: ambos priorizan <b>oxigenación</b>, <b>limitar intentos</b> y{" "}
@@ -635,9 +626,10 @@ export default function ViaAereaDificilPage() {
       <Section n="10" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Apfelbaum JL, Hagberg CA, Connis RT, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology 2022;136(1):31-81.</li>
+          <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
           <li>Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
           <li>Popat M, Mitchell V, Dravid R, et al. Difficult Airway Society Guidelines for the management of tracheal extubation. Anaesthesia 2012;67(3):318-340.</li>
           <li>American Society of Anesthesiologists. Standards for Basic Anesthetic Monitoring (capnografía continua durante ventilación).</li>
@@ -648,19 +640,19 @@ export default function ViaAereaDificilPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// árbol de decisiones y umbrales de guía de sociedad (ASA 2022; comparativa DAS 2015)"}
+          {"Árbol de decisiones y umbrales de guía de sociedad (ASA 2022; comparativa DAS 2025)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, entrenamiento en vía aérea ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, entrenamiento en vía aérea ni protocolo institucional"}
           <br />
-          {"// la cricotiroidotomía se ensaya en el maniquí, no se estrena en el CICO"}
+          {"La cricotiroidotomía se ensaya en el maniquí, no se estrena en el CICO"}
           <br />
-          {"// si no hay onda de capno, no hay tubo — por muy bonita que se viera la glotis"}
+          Si no hay onda de capno, no hay tubo — por muy bonita que se viera la glotis
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

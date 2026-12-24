@@ -8,7 +8,7 @@ import { OAuthButtons } from "../_components/OAuthButtons";
 import { EmailLoginForm } from "../_components/EmailLoginForm";
 
 export const metadata = {
-  title: "Iniciar sesión — DEC",
+  title: "Iniciar sesión",
   description: "Accede a tu cuenta de DEC",
 };
 
@@ -25,13 +25,13 @@ export default async function LoginPage({
 
   return (
     <AuthShell
-      title="Bienvenido de vuelta"
-      subtitle="Accede para usar tus calculadoras, sincronizar entre dispositivos y disfrutar tu suscripción."
+      title="Iniciar sesión"
+      subtitle="DEC es gratis; solo necesitas una cuenta para usar las herramientas."
       footer={
         <>
           ¿Problemas? Escribe a <a href="mailto:soporte@decanestesia.com" style={{ color: "var(--text-2)" }}>soporte@decanestesia.com</a>
           <br />
-          {"// se nos olvidan las contraseñas a todos"}
+          {"Se nos olvidan las contraseñas a todos"}
         </>
       }
     >
@@ -47,13 +47,13 @@ export default async function LoginPage({
           <p
             className="mono"
             style={{
-              fontSize: "0.7rem",
+              fontSize: "0.82rem",
               color: "var(--text-1)",
               lineHeight: 1.5,
               margin: 0,
             }}
           >
-            Cuenta creada. Ahora inicia sesión.
+            Te enviamos un correo de confirmación. Abre el enlace que contiene y luego inicia sesión. Si no llega, revisa el correo no deseado.
           </p>
         </div>
       )}
@@ -62,14 +62,14 @@ export default async function LoginPage({
 
       <Divider />
 
-      <EmailLoginForm />
+      <EmailLoginForm next={params.next} />
 
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          fontSize: "0.72rem",
+          fontSize: "0.82rem",
           marginTop: "0.5rem",
           flexWrap: "wrap",
           gap: "0.5rem",
@@ -106,12 +106,11 @@ function Divider() {
       <span
         className="mono"
         style={{
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
-          letterSpacing: "0.1em",
         }}
       >
-        O CON EMAIL
+        o con tu correo
       </span>
       <div style={{ flex: 1, height: "1px", background: "var(--border)" }} />
     </div>

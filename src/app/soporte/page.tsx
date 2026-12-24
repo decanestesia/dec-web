@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Soporte y contacto · DEC",
+  title: "Soporte y contacto",
   description:
-    "Ayuda, contacto y preguntas frecuentes de DEC (decanestesia.com): soporte técnico, cuenta, suscripción, privacidad y datos. Escríbenos a soporte@decanestesia.com.",
+    "Ayuda, contacto y preguntas frecuentes de DEC (decanestesia.com): soporte técnico, cuenta, privacidad y datos. Escríbenos a soporte@decanestesia.com.",
 };
 
 function Section({
@@ -19,7 +19,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.25rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.6rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -31,7 +31,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.92rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "1rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -58,13 +58,13 @@ function ContactCard({
       }}
     >
       <div className="panel-body">
-        <div className="mono" style={{ color: "var(--accent)", fontSize: "0.9rem", fontWeight: 600 }}>
+        <div className="mono" style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 600 }}>
           {email}
         </div>
-        <div style={{ color: "var(--text-0)", fontSize: "0.85rem", fontWeight: 600, marginTop: "0.25rem" }}>
+        <div style={{ color: "var(--text-0)", fontSize: "0.95rem", fontWeight: 600, marginTop: "0.25rem" }}>
           {label}
         </div>
-        <div style={{ color: "var(--text-2)", fontSize: "0.78rem", marginTop: "0.15rem" }}>{desc}</div>
+        <div style={{ color: "var(--text-2)", fontSize: "0.9rem", marginTop: "0.15rem" }}>{desc}</div>
       </div>
     </a>
   );
@@ -77,14 +77,14 @@ function Faq({ q, a }: { q: string; a: React.ReactNode }) {
         style={{
           cursor: "pointer",
           color: "var(--text-0)",
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           fontWeight: 600,
           listStyle: "none",
         }}
       >
         {q}
       </summary>
-      <div style={{ color: "var(--text-1)", fontSize: "0.86rem", lineHeight: 1.7, marginTop: "0.6rem" }}>
+      <div style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.7, marginTop: "0.6rem" }}>
         {a}
       </div>
     </details>
@@ -94,32 +94,29 @@ function Faq({ q, a }: { q: string; a: React.ReactNode }) {
 export default function SoportePage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← inicio
+      <Link href="/" className="miga">
+        ‹ Inicio
       </Link>
 
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./soporte.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Soporte y contacto
         </h1>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.68rem", marginTop: "0.4rem", lineHeight: 1.7 }}>
-          ¿Dudas, un error, tu cuenta o tu suscripción? Estamos para ayudarte.
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}>
+          ¿Dudas, un error o un problema con tu cuenta? Estamos para ayudarte.
         </p>
       </header>
 
       <Section n="01" title="Escríbenos">
         <P>
           La forma más rápida de recibir ayuda es por correo. Respondemos normalmente en{" "}
-          <b>1–2 días hábiles</b>. Cuéntanos qué pasó, en qué dispositivo (iPhone, iPad, Apple Watch o
-          web) y, si es un error, qué estabas haciendo cuando ocurrió.
+          <b>1–2 días hábiles</b>. Cuéntanos qué pasó, en qué dispositivo (teléfono, tableta o
+          computadora) y, si es un error, qué estabas haciendo cuando ocurrió.
         </P>
         <ContactCard
           email="soporte@decanestesia.com"
           label="Soporte técnico"
-          desc="Errores, problemas con la app, cuenta o suscripción."
+          desc="Errores, problemas con la app o con tu cuenta."
         />
         <ContactCard
           email="hola@decanestesia.com"
@@ -161,21 +158,20 @@ export default function SoportePage() {
           a="Los datos de paciente que ingresas (peso, edad, etc.) se procesan y guardan únicamente en tu dispositivo. No se envían a nuestros servidores."
         />
         <Faq
-          q="¿Cómo gestiono o cancelo mi suscripción?"
-          a={
-            <>
-              Las suscripciones de la app se gestionan desde Apple: en tu iPhone, Ajustes ▸ tu nombre ▸
-              Suscripciones ▸ DEC. Los reembolsos en iOS los gestiona Apple. Para cualquier otra duda,{" "}
-              <a href="mailto:soporte@decanestesia.com" style={{ color: "var(--accent)" }}>
-                escríbenos
-              </a>
-              .
-            </>
-          }
+          q="¿DEC es gratis?"
+          a="Sí, hoy todo es gratis y no pedimos tarjeta. En el futuro podría ser de pago, en todo o en parte. Si cambia, te avisaremos con al menos 30 días y nunca se te cobrará sin que lo aceptes."
+        />
+        <Faq
+          q="¿Por qué necesito una cuenta?"
+          a="Para proteger el contenido y avisarte de correcciones clínicas importantes. Puedes entrar con correo, Google o Apple. El modo Código azul funciona sin cuenta."
+        />
+        <Faq
+          q="¿Cómo elimino mi cuenta?"
+          a="Entra en Mi perfil y toca «Eliminar cuenta». Se borran tu perfil y tus datos, y no se puede deshacer."
         />
         <Faq
           q="¿En qué dispositivos funciona?"
-          a="iPhone, iPad y Apple Watch, además de la web en decanestesia.com."
+          a="En cualquier navegador, desde decanestesia.com, en el teléfono, la tableta o la computadora. Hay apps para iPhone y Android en preparación."
         />
         <Faq
           q="Encontré un posible error clínico. ¿Qué hago?"
@@ -214,10 +210,10 @@ export default function SoportePage() {
       </Section>
 
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", lineHeight: 1.7, opacity: 0.75 }}>
-          {"// DEC · decanestesia.com · soporte@decanestesia.com"}
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.7, }}>
+          {"DEC · decanestesia.com · soporte@decanestesia.com"}
           <br />
-          {"// herramienta de apoyo para profesionales — la responsabilidad clínica final es del profesional"}
+          Herramienta de apoyo para profesionales — la responsabilidad clínica final es del profesional
         </p>
       </footer>
     </div>

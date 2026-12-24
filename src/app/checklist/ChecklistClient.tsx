@@ -65,11 +65,11 @@ export default function ChecklistClient() {
         <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", flexWrap: "wrap" }}>
           <span
             className="mono"
-            style={{ color: "var(--accent)", fontSize: "0.9rem", fontWeight: 800, letterSpacing: "0.12em" }}
+            style={{ color: "var(--accent)", fontSize: "0.95rem", fontWeight: 800 }}
           >
             ✓ CHECKLIST OMS
           </span>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.66rem" }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem" }}>
             seguridad quirúrgica · timers de re-dosificación
           </span>
         </div>
@@ -90,7 +90,7 @@ export default function ChecklistClient() {
 
         {/* Disclaimer sobrio */}
         <footer style={{ marginTop: "2.75rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", lineHeight: 1.8, opacity: 0.85 }}>
+          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, opacity: 0.85 }}>
             Herramienta de apoyo. El checklist reproduce la lista de verificación de la seguridad quirúrgica de la
             OMS (2009) y no sustituye la implementación institucional ni la formación del equipo. Los intervalos de
             re-dosificación son valores de referencia para adultos con función renal normal (ASHP/IDSA/SIS/SHEA
@@ -147,11 +147,11 @@ function ChecklistSection() {
         <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", flexWrap: "wrap" }}>
           <span
             className="mono"
-            style={{ color: "var(--accent)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}
+            style={{ color: "var(--accent)", fontSize: "0.82rem", fontWeight: 700 }}
           >
             ▸ lista de verificación de seguridad quirúrgica
           </span>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {totalDone}/{allItemIds.length} ítems
           </span>
         </div>
@@ -160,10 +160,8 @@ function ChecklistSection() {
           className="mono"
           style={{
             padding: "0.35rem 0.7rem",
-            fontSize: "0.62rem",
+            fontSize: "0.78rem",
             fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.04em",
             cursor: "pointer",
             background: "var(--bg-1)",
             color: "var(--text-2)",
@@ -186,7 +184,7 @@ function ChecklistSection() {
       </div>
 
       {/* Cita OMS */}
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.58rem", lineHeight: 1.6, marginTop: "1rem" }}>
+      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "1rem" }}>
         {WHO_SOURCE}
       </p>
     </section>
@@ -227,7 +225,7 @@ function PhaseCard({
             <span style={{ color: "var(--text-0)", fontSize: "1.05rem", fontWeight: 800, lineHeight: 1.1 }}>
               {phase.title}
             </span>
-            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", textTransform: "lowercase" }}>
+            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", textTransform: "lowercase" }}>
               {phase.englishTerm.toLowerCase()}
             </span>
           </div>
@@ -235,7 +233,7 @@ function PhaseCard({
             className="mono"
             style={{
               color: complete ? "var(--accent)" : "var(--text-2)",
-              fontSize: "0.66rem",
+              fontSize: "0.82rem",
               fontWeight: 700,
               fontVariantNumeric: "tabular-nums",
             }}
@@ -243,7 +241,7 @@ function PhaseCard({
             {done}/{total}
           </span>
         </div>
-        <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", marginTop: "0.25rem" }}>
+        <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.25rem" }}>
           {phase.timing} · {phase.team.toLowerCase()}
         </div>
         {/* Barra de progreso */}
@@ -303,7 +301,7 @@ function PhaseCard({
                   border: `1.5px solid ${isChecked ? "var(--accent)" : "var(--border-hi)"}`,
                   background: isChecked ? "var(--accent)" : "transparent",
                   color: "#000",
-                  fontSize: "0.75rem",
+                  fontSize: "0.9rem",
                   fontWeight: 900,
                 }}
               >
@@ -313,7 +311,7 @@ function PhaseCard({
                 <span
                   style={{
                     color: isChecked ? "var(--text-2)" : "var(--text-0)",
-                    fontSize: "0.84rem",
+                    fontSize: "0.95rem",
                     fontWeight: 500,
                     lineHeight: 1.4,
                     textDecorationLine: isChecked ? "line-through" : "none",
@@ -322,7 +320,7 @@ function PhaseCard({
                   {item.label}
                 </span>
                 {item.hint && (
-                  <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", lineHeight: 1.4 }}>
+                  <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.4 }}>
                     {item.hint}
                   </span>
                 )}
@@ -424,11 +422,11 @@ function RedoseSection() {
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.9rem", flexWrap: "wrap" }}>
         <span
           className="mono"
-          style={{ color: "var(--accent)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}
+          style={{ color: "var(--accent)", fontSize: "0.82rem", fontWeight: 700 }}
         >
           ▸ timers de re-dosificación intraoperatoria
         </span>
-        <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem" }}>
+        <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
           varios a la vez · aviso rojo al vencer
         </span>
       </div>
@@ -440,7 +438,7 @@ function RedoseSection() {
       >
         {/* Antibiótico */}
         <div style={{ display: "grid", gap: "0.5rem" }}>
-          <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+          <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem" }}>
             antibiótico profiláctico
           </span>
           <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "stretch" }}>
@@ -456,7 +454,7 @@ function RedoseSection() {
                 border: "1px solid var(--border-hi)",
                 color: "var(--text-0)",
                 padding: "0.4rem 0.6rem",
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 fontWeight: 600,
               }}
             >
@@ -473,10 +471,8 @@ function RedoseSection() {
               style={{
                 minHeight: 42,
                 padding: "0.4rem 1rem",
-                fontSize: "0.72rem",
+                fontSize: "0.82rem",
                 fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
                 cursor: abxHasInterval ? "pointer" : "not-allowed",
                 background: abxHasInterval ? "var(--accent)" : "var(--bg-1)",
                 color: abxHasInterval ? "#000" : "var(--text-3)",
@@ -492,7 +488,7 @@ function RedoseSection() {
             <div
               className="mono"
               style={{
-                fontSize: "0.62rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.5,
                 color: abxHasInterval ? "var(--text-3)" : "var(--amber)",
                 borderLeft: `2px solid ${abxHasInterval ? "var(--border-hi)" : "var(--amber)"}`,
@@ -508,7 +504,7 @@ function RedoseSection() {
         <div style={{ display: "grid", gap: "0.75rem", gridTemplateColumns: "1fr", borderTop: "1px solid var(--border)", paddingTop: "0.85rem" }} className="redose-extra-grid">
           {/* Relajante NM */}
           <div style={{ display: "grid", gap: "0.5rem" }}>
-            <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem" }}>
               relajante neuromuscular
             </span>
             <button
@@ -517,10 +513,8 @@ function RedoseSection() {
               style={{
                 minHeight: 42,
                 padding: "0.4rem 1rem",
-                fontSize: "0.72rem",
+                fontSize: "0.82rem",
                 fontWeight: 800,
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
                 cursor: "pointer",
                 background: "var(--bg-3)",
                 color: "var(--cyan)",
@@ -529,21 +523,21 @@ function RedoseSection() {
             >
               ▸ recordatorio reevaluar TOF
             </button>
-            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.5 }}>
+            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
               recordatorio genérico de monitorización — no calcula dosis de relajante.
             </span>
           </div>
 
           {/* Genérico configurable */}
           <div style={{ display: "grid", gap: "0.5rem" }}>
-            <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem" }}>
               timer genérico
             </span>
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "stretch" }}>
               <input
                 value={genericLabel}
                 onChange={(e) => setGenericLabel(e.target.value)}
-                placeholder="etiqueta…"
+                placeholder="Etiqueta…"
                 aria-label="Etiqueta del timer genérico"
                 className="mono"
                 style={{
@@ -553,14 +547,14 @@ function RedoseSection() {
                   border: "1px solid var(--border-hi)",
                   color: "var(--text-0)",
                   padding: "0.4rem 0.6rem",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                 }}
               />
               <input
                 inputMode="numeric"
                 value={genericMin}
                 onChange={(e) => setGenericMin(e.target.value)}
-                placeholder="min"
+                placeholder="Min"
                 aria-label="Minutos del timer genérico"
                 className="mono"
                 style={{
@@ -570,7 +564,7 @@ function RedoseSection() {
                   border: "1px solid var(--border-hi)",
                   color: "var(--text-0)",
                   padding: "0.4rem 0.6rem",
-                  fontSize: "0.82rem",
+                  fontSize: "0.9rem",
                   fontWeight: 700,
                 }}
               />
@@ -580,10 +574,8 @@ function RedoseSection() {
                 style={{
                   minHeight: 42,
                   padding: "0.4rem 0.9rem",
-                  fontSize: "0.72rem",
+                  fontSize: "0.82rem",
                   fontWeight: 800,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
                   cursor: "pointer",
                   background: "var(--bg-1)",
                   color: "var(--text-1)",
@@ -593,7 +585,7 @@ function RedoseSection() {
                 + añadir
               </button>
             </div>
-            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.5 }}>
+            <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
               cuenta ascendente hasta el objetivo en minutos; avisa al vencer.
             </span>
           </div>
@@ -606,7 +598,7 @@ function RedoseSection() {
           className="panel"
           style={{ background: "var(--bg-2)", padding: "1.5rem 1rem", textAlign: "center" }}
         >
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.72rem" }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.82rem" }}>
             sin timers activos — arranca uno arriba
           </span>
         </div>
@@ -619,7 +611,7 @@ function RedoseSection() {
       )}
 
       {/* Cita ATB */}
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.58rem", lineHeight: 1.6, marginTop: "1rem" }}>
+      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6, marginTop: "1rem" }}>
         {ANTIBIOTIC_SOURCE}
       </p>
 
@@ -700,10 +692,10 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
       {/* Cabecera */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.5rem" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.1rem", minWidth: 0 }}>
-          <span style={{ color: "var(--text-0)", fontSize: "0.82rem", fontWeight: 700, lineHeight: 1.2 }}>
+          <span style={{ color: "var(--text-0)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1.2 }}>
             {timer.label}
           </span>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.58rem", lineHeight: 1.3 }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.3 }}>
             {timer.sublabel}
           </span>
         </div>
@@ -711,7 +703,7 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
           onClick={onRemove}
           className="mono"
           aria-label={`Quitar timer ${timer.label}`}
-          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-3)", fontSize: "0.75rem", padding: "0.1rem 0.3rem", flexShrink: 0 }}
+          style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-3)", fontSize: "0.9rem", padding: "0.1rem 0.3rem", flexShrink: 0 }}
         >
           [×]
         </button>
@@ -726,7 +718,6 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
           lineHeight: 1,
           color: clockColor,
           fontVariantNumeric: "tabular-nums",
-          letterSpacing: "0.02em",
           textShadow: due ? "0 0 24px rgba(239,68,68,0.35)" : "none",
         }}
       >
@@ -737,7 +728,7 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
       <div
         className="mono"
         style={{
-          fontSize: "0.64rem",
+          fontSize: "0.82rem",
           fontWeight: due ? 800 : 600,
           lineHeight: 1.4,
           color: due ? "var(--red)" : running ? "var(--accent)" : "var(--text-3)",
@@ -761,9 +752,8 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
           className="mono"
           style={{
             minHeight: 38,
-            fontSize: "0.68rem",
+            fontSize: "0.82rem",
             fontWeight: 700,
-            textTransform: "uppercase",
             cursor: "pointer",
             background: "var(--bg-1)",
             color: "var(--text-1)",
@@ -777,9 +767,8 @@ function RedoseTimer({ timer, onRemove }: { timer: ActiveTimer; onRemove: () => 
           className="mono"
           style={{
             minHeight: 38,
-            fontSize: "0.68rem",
+            fontSize: "0.82rem",
             fontWeight: 700,
-            textTransform: "uppercase",
             cursor: "pointer",
             background: "var(--bg-1)",
             color: "var(--text-2)",

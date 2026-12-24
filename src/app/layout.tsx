@@ -7,11 +7,15 @@ import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { PatientProvider } from "@/lib/patient/PatientContext";
 import { PatientBar } from "@/components/PatientBar";
+import { getUser } from "@/lib/auth";
+import { CIFRAS, miles } from "@/lib/cifras";
+import { SIN_MURO } from "@/lib/acceso";
 
 export const viewport: Viewport = {
-  themeColor: "#10b981",
+  themeColor: "#0d0f14",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -20,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | DEC Anestesia",
   },
   description:
-    "Enciclopedia clínica de fármacos anestésicos, vasoactivos y de cuidados críticos. 893 fármacos con farmacología, dosis, calculadoras de infusión, advertencias FDA, embarazo y marcas comerciales.",
+    `Referencia clínica para anestesia y cuidados críticos: ${miles(CIFRAS.farmacos)} fármacos con dosis y farmacología, ${CIFRAS.calculadoras} calculadoras, ${CIFRAS.guias} guías y ${CIFRAS.algoritmos} algoritmos. Gratis con tu cuenta.`,
   keywords: [
     "anestesiología",
     "fármacos",
@@ -44,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DEC — Diluciones, Dosis & Cálculos Anestésicos",
     description:
-      "Enciclopedia clínica de 893 fármacos anestésicos y de cuidados críticos: farmacología, dosis, calculadoras de infusión y análisis clínico.",
+      `${miles(CIFRAS.farmacos)} fármacos, ${CIFRAS.calculadoras} calculadoras y ${CIFRAS.guias} guías para anestesia y cuidados críticos.`,
     type: "website",
     locale: "es_LA",
     siteName: "DEC Anestesia",
@@ -54,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DEC Anestesia",
     description:
-      "893 fármacos anestésicos con calculadoras de infusión y datos clínicos.",
+      `${miles(CIFRAS.farmacos)} fármacos, calculadoras y guías para anestesia.`,
   },
   manifest: "/manifest.json",
   robots: { index: true, follow: true },
@@ -64,23 +68,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const conSesion = SIN_MURO || (await getUser()) !== null;
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col">
+      <body className={"min-h-screen flex flex-col " + (conSesion ? "con-barra" : "")}>
         <ThemeProvider>
           {/* Navbar recibe UserMenu como userSlot — UserMenu es server
               component (lee la sesión), Navbar es client component (theme toggle).
               Next.js permite pasar server components como props a client components. */}
           <PatientProvider>
-            <Navbar userSlot={<UserMenu />} />
+            <Navbar conSesion={conSesion} userSlot={<UserMenu />} />
             <PatientBar />
             <main className="flex-1">{children}</main>
           </PatientProvider>
           <Footer />
-          <CommandPalette />
+          {conSesion && <CommandPalette />}
         </ThemeProvider>
       </body>
     </html>

@@ -23,7 +23,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Reacción a la protamina — tipos, factores de riesgo y manejo · DEC",
+  title: "Reacción a la protamina — tipos, factores de riesgo y manejo",
   description:
     "Referencia perioperatoria de las reacciones a la protamina en reversión de heparina tras bypass cardiopulmonar: dosis 1 mg por 100 U de heparina, clasificación de Horrow (Tipo I hipotensión por infusión rápida, Tipo II anafiláctica/anafilactoide, Tipo III hipertensión pulmonar catastrófica), factores de riesgo (insulina NPH/protamina previa, alergia a pescado, vasectomía), manejo con adrenalina, soporte de VD (milrinona, óxido nítrico inhalado), reanudación de bypass, heparina de rebote y alternativas de reversión.",
   openGraph: {
@@ -58,8 +58,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -86,9 +86,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -107,7 +105,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -142,7 +140,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -154,7 +152,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -164,7 +162,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -177,31 +175,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function ReaccionProtaminaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat reaccion-protamina.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Reacción a la protamina
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           reversión de heparina · tipos I/II/III (Horrow) · factores de riesgo · adrenalina · soporte de VD · rebote
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el fármaco que apaga la heparina también puede apagar el ventrículo derecho: dalo despacio"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">EMERGENCIA</span>
+          <span className="tag tag-accent">Emergencia</span>
           <span className="tag tag-muted">Horrow 1985</span>
           <span className="tag tag-muted">Anestesia cardíaca</span>
           <span className="tag tag-muted">CEC</span>
@@ -363,7 +353,7 @@ export default function ReaccionProtaminaPage() {
         />
         <Src>
           Barash PG, et al. Clinical Anesthesia, 8.ª ed. · Kaplan JA. Kaplan&apos;s Cardiac Anesthesia.
-          · Garvey LH, et al. AAGBI/BSACI (manejo de reacción alérgica perioperatoria). Anaesthesia 2021.
+          · Garvey LH, et al. Br J Anaesth 2019;123(1):e50-e64. PMID 31130272 · doi:10.1016/j.bja.2019.04.044
         </Src>
         <Callout variant="danger">
           <b>Adrenalina en la reacción anafiláctica (Tipo II):</b> es el fármaco de primera línea, no
@@ -513,7 +503,7 @@ export default function ReaccionProtaminaPage() {
             ["Tipo I", "Hipotensión por infusión rápida", "Horrow 1985"],
             ["Tipo II", "Anafiláctica / anafilactoide", "Horrow 1985"],
             ["Tipo III", "HTP catastrófica + fallo de VD", "Horrow / Lowenstein"],
-            ["Adrenalina (Tipo II)", "10–100 mcg IV titulada · 0.5 mg IM · 1 mg IV en paro", "AAGBI 2021"],
+            ["Adrenalina (Tipo II)", "10–100 mcg IV titulada · 0.5 mg IM · 1 mg IV en paro", "Garvey 2019"],
             ["Tipo III — bajar RVP", "iNO / prostaciclina inhalada", "Kaplan"],
             ["Tipo III — soporte VD", "Milrinona ± adrenalina; vasopresina para RVS", "Kaplan / Barash"],
             ["Tipo III — rescate", "Reanudar CEC (bypass)", "Kaplan / Lowenstein"],
@@ -526,7 +516,7 @@ export default function ReaccionProtaminaPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Horrow JC. Protamine: a review of its toxicity. Anesth Analg 1985;64(3):348-361.</li>
           <li>Lowenstein E, Johnston WE, Lappas DG, et al. Catastrophic pulmonary vasoconstriction associated with protamine reversal of heparin. Anesthesiology 1983;59(5):470-473.</li>
@@ -536,27 +526,16 @@ export default function ReaccionProtaminaPage() {
           <li>Nybo M, Madsen JS. Serious anaphylactic reactions due to protamine sulfate: a systematic literature review. Basic Clin Pharmacol Toxicol 2008;103(2):192-196.</li>
           <li>Barash PG, Cullen BF, Stoelting RK, et al. Clinical Anesthesia, 8.ª ed. — Cardiac Anesthesia / Heparin reversal.</li>
           <li>Kaplan JA. Kaplan&apos;s Cardiac Anesthesia — Heparin reversal and protamine reactions.</li>
-          <li>Garvey LH, Dewachter P, Hepner DL, et al. (AAGBI/BSACI). Management of suspected perioperative allergic reactions. Anaesthesia 2021.</li>
+          <li>Garvey LH, Dewachter P, Hepner DL, et al. Management of suspected immediate perioperative allergic reactions: an international overview and consensus recommendations. Br J Anaesth 2019;123(1):e50-e64. PMID 31130272 · doi:10.1016/j.bja.2019.04.044</li>
         </ol>
       </Section>
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y clasificación de literatura aceptada (Horrow 1985 · Kaplan · Barash · NEJM)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// 1 mg por 100 U y en 10-15 min: la prisa es el mecanismo del Tipo I"}
-          <br />
-          {"// ante Tipo III no seas orgulloso: reanudar el bypass es una decisión valiente, no un fracaso"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

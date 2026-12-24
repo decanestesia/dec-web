@@ -16,13 +16,13 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Anticoagulantes perioperatorios y neuroaxial (ASRA) — Guía clínica — DEC",
+  title: "Anticoagulantes perioperatorios y neuroaxial (ASRA) — Guía clínica",
   description:
-    "Referencia perioperatoria de anticoagulantes y antiagregantes: intervalos ASRA 2018 para bloqueo neuroaxial y retiro de catéter (HBPM, HNF, warfarina, rivaroxabán, apixabán, dabigatrán, fondaparinux, clopidogrel, ticagrelor, prasugrel, AAS), puente perioperatorio de warfarina por riesgo tromboembólico y reinicio postoperatorio. ASRA 4.ª ed. 2018.",
+    "Referencia perioperatoria de anticoagulantes y antiagregantes: intervalos ASRA para bloqueo neuroaxial y retiro de catéter (HBPM, HNF, warfarina, rivaroxabán, apixabán, dabigatrán, fondaparinux, clopidogrel, ticagrelor, prasugrel, AAS), puente perioperatorio de warfarina por riesgo tromboembólico y reinicio postoperatorio. ASRA 4.ª ed. 2018 y 5.ª ed. 2025.",
   openGraph: {
     title: "Anticoagulantes perioperatorios y neuroaxial (ASRA) — DEC",
     description:
-      "Intervalos ASRA 2018 para neuroeje/retiro de catéter, bridging de warfarina y reinicio postoperatorio.",
+      "Intervalos ASRA para neuroeje/retiro de catéter, puente con warfarina y reinicio postoperatorio.",
     type: "article",
   },
 };
@@ -51,8 +51,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -79,9 +79,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -100,7 +98,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -135,7 +133,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -147,7 +145,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -157,7 +155,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -170,32 +168,24 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function AnticoagulantesPerioperatorioPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./anticoagulantes-perioperatorio.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Anticoagulantes perioperatorios y neuroaxial (ASRA)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
-          intervalos de suspensión · bloqueo neuroaxial y retiro de catéter · puente (bridging) · reinicio postop
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el hematoma epidural no avisa: se calcula el intervalo antes, no se lamenta después"}
-          </span>
+          intervalos de suspensión · bloqueo neuroaxial y retiro de catéter · puente · reinicio postop
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
-          <span className="tag tag-muted">ASRA 4.ª ed. 2018</span>
+          <span className="tag tag-accent">Referencia</span>
+          <span className="tag tag-muted">ASRA 5.ª ed. 2025</span>
           <span className="tag tag-muted">CHEST 2022</span>
         </div>
       </header>
@@ -207,6 +197,14 @@ export default function AnticoagulantesPerioperatorioPage() {
         retira en la misma ventana de anticoagulación mínima que se usa para puncionar, y la siguiente
         dosis se difiere tras retirarlo.
       </Callout>
+      <Callout variant="warn">
+        <b>Qué cambió con la ASRA 5.ª ed. (2025):</b> tras un ACOD a <b>dosis alta</b>, la primera
+        dosis postoperatoria se da al menos <b>24 h</b> después de la punción o del retiro del
+        catéter (antes 6 h); dabigatrán y ticagrelor tienen intervalos nuevos. Las cifras marcadas
+        «4.ª ed.» no se han podido cotejar con el texto completo de la 5.ª: ante la duda, usa el
+        intervalo más largo y tu protocolo local.
+      </Callout>
+      <Src>Kopp SL, et al. Reg Anesth Pain Med 2025. PMID 39880411 · doi:10.1136/rapm-2024-105766</Src>
 
       {/* ========================================================= */}
       <Section n="01" title="Marco general y principios ASRA">
@@ -232,7 +230,7 @@ export default function AnticoagulantesPerioperatorioPage() {
       {/* ========================================================= */}
       <Section n="02" title="Intervalos ASRA — neuroaxial y retiro de catéter">
         <P>
-          Tabla maestra de intervalos ASRA 2018. Salvo indicación contraria, el <b>intervalo &quot;antes&quot;</b>{" "}
+          Tabla maestra de intervalos: ASRA 4.ª ed. con los cambios conocidos de la 5.ª ed. (2025). Salvo indicación contraria, el <b>intervalo &quot;antes&quot;</b>{" "}
           aplica tanto a la punción como al retiro del catéter, y el <b>&quot;después&quot;</b> es el tiempo mínimo
           para administrar la siguiente dosis tras la maniobra.
         </P>
@@ -262,23 +260,23 @@ export default function AnticoagulantesPerioperatorioPage() {
             ],
             [
               "Rivaroxabán",
-              "72 h (3 días)",
-              "6 h tras la punción / retiro de catéter",
+              "72 h (3 días) si dosis alta",
+              "24 h tras dosis alta; 6 h solo con dosis baja",
             ],
             [
               "Apixabán",
-              "72 h (3 días)",
-              "6 h tras la punción / retiro de catéter",
+              "72 h (3 días) si dosis alta",
+              "24 h tras dosis alta; 6 h solo con dosis baja",
             ],
             [
               "Dabigatrán",
-              "72–120 h según CrCl",
-              "6 h tras la punción / retiro de catéter",
+              "Dosis alta: ≥ 72 h con CrCl ≥ 50; 120 h con CrCl 30–49. Dosis baja: 48 h",
+              "24 h tras dosis alta; 6 h solo con dosis baja",
             ],
             [
               "Fondaparinux",
-              "Evitar neuroaxial (usar técnica de aguja única, sin catéter)",
-              "6–12 h si se usara; ASRA desaconseja con catéter",
+              "Preferir evitar el bloqueo o usar aguja única (4.ª ed.); la 5.ª ed. ya fija intervalos",
+              "6–12 h (4.ª ed.); consultar la 5.ª ed. antes de dejar catéter",
             ],
             [
               "Clopidogrel",
@@ -287,7 +285,7 @@ export default function AnticoagulantesPerioperatorioPage() {
             ],
             [
               "Ticagrelor",
-              "5–7 días",
+              "5 días",
               "Reanudar tras la técnica si hemostasia adecuada",
             ],
             [
@@ -339,16 +337,16 @@ export default function AnticoagulantesPerioperatorioPage() {
       <Section n="04" title="Anticoagulantes orales directos (ACOD)">
         <P>
           Para bloqueo neuroaxial, ASRA recomienda suspender rivaroxabán y apixabán <b>72 h (3 días)</b>{" "}
-          antes, y dabigatrán <b>72–120 h</b> según CrCl. La siguiente dosis se difiere <b>6 h</b> tras la
-          punción o el retiro del catéter.
+          antes, y dabigatrán <b>72–120 h</b> según CrCl. La primera dosis alta tras la punción o el retiro del
+          catéter se difiere <b>24 h</b>; con dosis baja bastan <b>6 h</b> (ASRA 5.ª ed.).
         </P>
         <Table
           headers={["ACOD", "Diana", "Antes", "Después"]}
           accentCol={2}
           rows={[
-            ["Rivaroxabán", "Xa directo", "72 h (3 días)", "6 h tras punción/retiro"],
-            ["Apixabán", "Xa directo", "72 h (3 días)", "6 h tras punción/retiro"],
-            ["Dabigatrán", "IIa (trombina) directo", "72–120 h según CrCl", "6 h tras punción/retiro"],
+            ["Rivaroxabán", "Xa directo", "72 h (3 días) si dosis alta", "24 h tras dosis alta; 6 h solo con dosis baja"],
+            ["Apixabán", "Xa directo", "72 h (3 días) si dosis alta", "24 h tras dosis alta; 6 h solo con dosis baja"],
+            ["Dabigatrán", "IIa (trombina) directo", "≥ 72 h (CrCl ≥ 50) · 120 h (CrCl 30–49) · 48 h dosis baja", "24 h tras dosis alta; 6 h solo con dosis baja"],
           ]}
         />
         <Src>Horlocker TT, et al. Reg Anesth Pain Med 2018;43(3):263-309.</Src>
@@ -372,7 +370,7 @@ export default function AnticoagulantesPerioperatorioPage() {
           rows={[
             ["AAS (monoterapia)", "No suspender", "Sin restricción para neuroaxial (ASRA)"],
             ["Clopidogrel", "5–7 días", "Inhibidor P2Y₁₂ irreversible"],
-            ["Ticagrelor", "5–7 días", "Inhibidor P2Y₁₂ reversible"],
+            ["Ticagrelor", "5 días", "Inhibidor P2Y₁₂ reversible"],
             ["Prasugrel", "7–10 días", "Inhibidor P2Y₁₂ irreversible, efecto más potente/prolongado"],
           ]}
         />
@@ -406,7 +404,7 @@ export default function AnticoagulantesPerioperatorioPage() {
       </Section>
 
       {/* ========================================================= */}
-      <Section n="07" title="Puente perioperatorio (bridging) de warfarina">
+      <Section n="07" title="Puente perioperatorio con warfarina">
         <P>
           El <b>puente</b> con heparina (HBPM o HNF) durante la interrupción de la warfarina se decide por
           el <b>riesgo tromboembólico</b> del paciente, no por rutina. En riesgo bajo no se hace puente; en
@@ -460,7 +458,7 @@ export default function AnticoagulantesPerioperatorioPage() {
             ["HBPM terapéutica", "≈ 24 h (según riesgo de sangrado)", "No dejar catéter; reinicio terapéutico ≥ 24 h (4 h solo profiláctica)"],
             ["HNF profiláctica", "≈ 1 h tras técnica si hemostasia", "≥ 1 h tras punción/retiro"],
             ["Warfarina", "Misma noche / día 1 si hemostasia adecuada", "Retirar catéter con INR < 1.5"],
-            ["ACOD (riva/apix/dabi)", "≈ 24–72 h según riesgo de sangrado y CrCl", "≥ 6 h tras retiro de catéter"],
+            ["ACOD (riva/apix/dabi)", "≈ 24–72 h según riesgo de sangrado y CrCl", "Dosis alta ≥ 24 h tras el retiro; dosis baja ≥ 6 h"],
             ["Clopidogrel / ticagrelor / prasugrel", "Tras hemostasia; considerar dosis de carga si urge", "Reanudar tras retiro con hemostasia adecuada"],
             ["AAS", "Reanudar temprano (o no interrumpir)", "Sin restricción por AAS aislada"],
           ]}
@@ -500,7 +498,7 @@ export default function AnticoagulantesPerioperatorioPage() {
       </Section>
 
       {/* ========================================================= */}
-      <Section n="10" title="Resumen de intervalos clave (ASRA 2018)">
+      <Section n="10" title="Resumen de intervalos clave (ASRA)">
         <Table
           headers={["Fármaco", "Suspender antes", "Después"]}
           accentCol={1}
@@ -509,12 +507,12 @@ export default function AnticoagulantesPerioperatorioPage() {
             ["HBPM terapéutica", "24 h", "≥ 24 h reinicio (sin catéter)"],
             ["HNF SC profiláctica", "4–6 h", "1 h"],
             ["Warfarina", "INR < 1.5", "según procedimiento"],
-            ["Rivaroxabán", "72 h (3 días)", "6 h"],
-            ["Apixabán", "72 h (3 días)", "6 h"],
-            ["Dabigatrán", "72–120 h (CrCl)", "6 h"],
-            ["Fondaparinux", "Evitar (no catéter)", "—"],
+            ["Rivaroxabán", "72 h (3 días)", "24 h (dosis baja 6 h)"],
+            ["Apixabán", "72 h (3 días)", "24 h (dosis baja 6 h)"],
+            ["Dabigatrán", "72–120 h (CrCl)", "24 h (dosis baja 6 h)"],
+            ["Fondaparinux", "Preferir evitar", "Ver ASRA 5.ª ed."],
             ["Clopidogrel", "5–7 días", "tras hemostasia"],
-            ["Ticagrelor", "5–7 días", "tras hemostasia"],
+            ["Ticagrelor", "5 días", "tras hemostasia"],
             ["Prasugrel", "7–10 días", "tras hemostasia"],
             ["AAS", "No suspender", "sin restricción"],
           ]}
@@ -526,8 +524,9 @@ export default function AnticoagulantesPerioperatorioPage() {
       <Section n="11" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
+          <li>Kopp SL, Vandermeulen E, McBane RD, et al. Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy: ASRA Pain Medicine evidence-based guidelines (fifth edition). Reg Anesth Pain Med 2025. PMID 39880411 · doi:10.1136/rapm-2024-105766</li>
           <li>Horlocker TT, Vandermeuelen E, Kopp SL, et al. Regional Anesthesia in the Patient Receiving Antithrombotic or Thrombolytic Therapy: American Society of Regional Anesthesia and Pain Medicine Evidence-Based Guidelines (Fourth Edition). Reg Anesth Pain Med 2018;43(3):263-309.</li>
           <li>Douketis JD, Spyropoulos AC, Murad MH, et al. Perioperative Management of Antithrombotic Therapy: An American College of Chest Physicians Clinical Practice Guideline. Chest 2022;162(5):e207-e243.</li>
           <li>Douketis JD, Spyropoulos AC, Kaatz S, et al. Perioperative Bridging Anticoagulation in Patients with Atrial Fibrillation (BRIDGE). N Engl J Med 2015;373(9):823-833.</li>
@@ -536,21 +535,10 @@ export default function AnticoagulantesPerioperatorioPage() {
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// intervalos y umbrales de guía de sociedad (ASRA 4.ª ed. 2018 · CHEST 2022)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, función renal actual ni protocolo institucional"}
-          <br />
-          {"// dosis terapéutica ≠ profiláctica: leer dos veces el intervalo antes de puncionar"}
-          <br />
-          {"// el catéter se retira con el mismo respeto con que se colocó — el hematoma no distingue"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

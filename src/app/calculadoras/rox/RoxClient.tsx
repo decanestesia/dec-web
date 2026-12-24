@@ -17,7 +17,9 @@
 // Umbrales tal como los reporta la literatura. NO inventados.
 // ============================================================
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -162,11 +164,9 @@ export default function RoxClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -174,34 +174,30 @@ export default function RoxClient() {
       className="wrap"
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
+      <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
+
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./rox.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>Índice ROX</h1>
         <p
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           predicción de fracaso de cánula nasal de alto flujo (CNAF / HFNC)
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// un número no intuba a nadie; la clínica sí"}
-          </span>
         </p>
       </div>
 
       {/* ==================== PARÁMETROS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PARÁMETROS
+          <span className="dot" /> Parámetros
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -216,7 +212,7 @@ export default function RoxClient() {
               <label className="mono" style={labelStyle}>
                 SpO₂ (%)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -234,7 +230,7 @@ export default function RoxClient() {
               <label className="mono" style={labelStyle}>
                 FiO₂
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -251,7 +247,7 @@ export default function RoxClient() {
               <label className="mono" style={labelStyle}>
                 FR (rpm)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -267,13 +263,13 @@ export default function RoxClient() {
           {/* Nota FiO2 */}
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}
           >
-            {"// FiO₂ admite fracción (0.21–1.0) o porcentaje (21–100); >1 se interpreta como %"}
+            {"FiO₂ admite fracción (0.21–1.0) o porcentaje (21–100); >1 se interpreta como %"}
             {fio2Raw !== null && fio2Raw > 0 && fio2 !== null ? (
               <>
                 <br />
-                {`// FiO₂ interpretada = ${fio2.toFixed(2)}`}
+                {`FiO₂ interpretada = ${fio2.toFixed(2)}`}
               </>
             ) : null}
           </div>
@@ -300,7 +296,7 @@ export default function RoxClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: t === timepoint ? "var(--accent)" : "var(--bg-1)",
@@ -320,7 +316,7 @@ export default function RoxClient() {
       {rox !== null && interpretation ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADO
+            <span className="dot" /> Resultado
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* Valor ROX grande */}
@@ -329,9 +325,7 @@ export default function RoxClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -342,7 +336,7 @@ export default function RoxClient() {
               </div>
               <div
                 className="mono"
-                style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem" }}
+                style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem" }}
               >
                 {spo2FractionOfFio2 !== null
                   ? `(SpO₂/FiO₂ = ${spo2FractionOfFio2.toFixed(0)}) / FR ${fr} = ${rox.toFixed(2)}`
@@ -375,7 +369,7 @@ export default function RoxClient() {
                     style={{
                       color: interpretation.color,
                       fontWeight: 700,
-                      fontSize: "0.85rem",
+                      fontSize: "0.95rem",
                     }}
                   >
                     {interpretation.headline}
@@ -383,7 +377,7 @@ export default function RoxClient() {
                   <span
                     className="mono"
                     style={{
-                      fontSize: "0.55rem",
+                      fontSize: "0.78rem",
                       padding: "0.1rem 0.4rem",
                       background: "var(--bg-3)",
                       color: "var(--text-2)",
@@ -398,7 +392,7 @@ export default function RoxClient() {
                 <p
                   style={{
                     color: "var(--text-1)",
-                    fontSize: "0.78rem",
+                    fontSize: "0.9rem",
                     lineHeight: 1.6,
                     margin: 0,
                   }}
@@ -417,7 +411,7 @@ export default function RoxClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -426,8 +420,8 @@ export default function RoxClient() {
         >
           Ingresa SpO₂ (1–100 %), FiO₂ (0.21–1.0) y FR ({">"}0 rpm) para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// datos fuera de rango fisiológico no computan"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>
       )}
@@ -439,7 +433,7 @@ export default function RoxClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -466,9 +460,7 @@ export default function RoxClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -506,7 +498,7 @@ export default function RoxClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: row.color,
                         fontWeight: 700,
                         whiteSpace: "nowrap",
@@ -517,7 +509,7 @@ export default function RoxClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                       }}
@@ -527,7 +519,7 @@ export default function RoxClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.74rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-1)",
                       }}
                     >
@@ -564,9 +556,7 @@ export default function RoxClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -581,7 +571,7 @@ export default function RoxClient() {
                     <td
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--text-0)",
                         fontWeight: 600,
                       }}
@@ -592,7 +582,7 @@ export default function RoxClient() {
                       className="mono"
                       style={{
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.76rem",
+                        fontSize: "0.9rem",
                         color: "var(--amber)",
                         fontWeight: 700,
                       }}
@@ -612,20 +602,20 @@ export default function RoxClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// dentro de la franja 3.85–4.88, estar por debajo del corte horario"}
+          {"Dentro de la franja 3.85–4.88, estar por debajo del corte horario"}
           <br />
-          {"// aumenta la probabilidad de fracaso de CNAF en la validación 2019"}
+          {"Aumenta la probabilidad de fracaso de CNAF en la validación 2019"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -633,7 +623,7 @@ export default function RoxClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -666,7 +656,7 @@ export default function RoxClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -684,22 +674,7 @@ export default function RoxClient() {
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// índice ROX — umbrales de literatura aceptada, no reglas absolutas"}
-        <br />
-        {"// no sustituye el juicio clínico, la monitorización ni la gasometría"}
-        <br />
-        {"// el ventilador no espera a que termines de calcular"}
-      </p>
+      
     </div>
   );
 }

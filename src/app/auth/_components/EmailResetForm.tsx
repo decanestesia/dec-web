@@ -38,24 +38,23 @@ export function EmailResetForm() {
         <p
           className="mono"
           style={{
-            fontSize: "0.6rem",
-            letterSpacing: "0.08em",
+            fontSize: "0.78rem",
             color: "var(--accent)",
             fontWeight: 600,
             marginBottom: "0.25rem",
           }}
         >
-          ENVIADO
+          Enviado
         </p>
         <p
           style={{
-            fontSize: "0.78rem",
+            fontSize: "0.9rem",
             color: "var(--text-1)",
             lineHeight: 1.55,
             margin: 0,
           }}
         >
-          Si el email existe, recibirás un link de recuperación en los
+          Si ese correo tiene cuenta, recibirás un enlace de recuperación en los
           próximos minutos. Revisa tu bandeja de entrada y la carpeta de spam.
         </p>
       </div>
@@ -68,19 +67,19 @@ export function EmailResetForm() {
       style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}
     >
       <Field
-        label="Email"
+        label="Correo"
         name="email"
         type="email"
         autoComplete="email"
         required
         disabled={isPending}
-        hint="Te enviamos un link para restablecer la contraseña"
+        hint="Te enviamos un enlace para restablecer la contraseña"
       />
 
       {error && (
         <p
           className="mono"
-          style={{ fontSize: "0.7rem", color: "var(--red)" }}
+          style={{ fontSize: "0.82rem", color: "var(--red)" }}
         >
           {error}
         </p>
@@ -92,16 +91,17 @@ export function EmailResetForm() {
         className="auth-submit-btn"
         style={{ marginTop: "0.25rem", opacity: isPending ? 0.5 : 1 }}
       >
-        {isPending ? "Enviando…" : "Enviar link de recuperación"}
+        {isPending ? "Enviando…" : "Enviar enlace de recuperación"}
       </button>
 
       <style jsx>{`
         .auth-submit-btn {
-          padding: 0.7rem 0.75rem;
+          padding: 0.8rem;
+          border-radius: 8px;
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           cursor: pointer;

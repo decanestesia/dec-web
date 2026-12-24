@@ -125,15 +125,16 @@ export function openPatientReport(p: Patient): void {
     w > 0 ? `${(+cap(perKg * w, max).toFixed(2))} ${unit}${max != null && perKg * w >= max ? " (máx)" : ""}` : "—";
 
   const emergencies: [string, string][] = [
-    ["Adrenalina (paro)", dose(0.01, "mg", 1)],
-    ["Atropina", dose(0.02, "mg", 1)],
-    ["Amiodarona (paro)", dose(5, "mg", 300)],
+    // Desde 40 kg, dosis fija de adulto (igual que /codigo).
+    ["Adrenalina (paro)", w >= 40 ? "1 mg (adulto)" : dose(0.01, "mg", 1)],
+    ["Atropina", w >= 40 ? "1 mg (adulto)" : w > 0 && w < 5 ? "0.1 mg (mín)" : dose(0.02, "mg", 0.5)],
+    ["Amiodarona (paro)", w >= 40 ? "300 mg (adulto)" : dose(5, "mg", 300)],
     ["Succinilcolina (RSI)", dose(1.5, "mg", null)],
     ["Rocuronio (RSI)", dose(1.2, "mg", null)],
     ["Propofol (inducción)", dose(2, "mg", null)],
     ["Sugammadex (rescate)", dose(16, "mg", null)],
-    ["Emulsión lipídica 20% (LAST)", dose(1.5, "mL", null)],
-    ["Dantroleno (HM)", dose(2.5, "mg", null)],
+    ["Emulsión lipídica 20% (LAST)", dose(1.5, "mL", 100)],
+    ["Dantroleno (HM)", dose(2.5, "mg", 300)],
   ];
 
   const now = new Date();

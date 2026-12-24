@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ConcentracionPlasmaticaClient from "./Client";
 
 export const metadata: Metadata = {
-  title: "Estimador de concentración plasmática — DEC",
+  title: "Estimador de concentración plasmática",
   description:
     "Estimación farmacocinética poblacional de la concentración plasmática (Cp) tras bolo IV o infusión para fentanilo, propofol, remifentanilo y midazolam. Modelo bicompartimental. No es un TCI.",
   openGraph: {

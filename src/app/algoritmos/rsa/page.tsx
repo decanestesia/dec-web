@@ -20,7 +20,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Rapid Sequence Airway (RSA) — algoritmo de vía aérea · DEC",
+  title: "Rapid Sequence Airway (RSA) — algoritmo de vía aérea",
   description:
     "Algoritmo de Rapid Sequence Airway (RSA): variante de la RSI donde se coloca un dispositivo supraglótico de 2.ª generación como vía aérea primaria planificada tras inducción y parálisis. Fármacos, dosis, indicaciones, ventajas frente a RSI y conversión a intubación a través del DSG. Braude, DAS 2015, NAP4.",
   openGraph: {
@@ -55,8 +55,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -83,9 +83,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -104,7 +102,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -139,7 +137,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -151,7 +149,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -161,7 +159,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -174,30 +172,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function RSAPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat rsa.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Rapid Sequence Airway (RSA)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           inducción + parálisis → dispositivo supraglótico 2.ª gen. como vía aérea primaria planificada
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// la RSI que renuncia al tubo antes de perseguirlo: oxigenar primero, laringoscopiar después (o nunca)"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">Braude 2007</span>
           <span className="tag tag-muted">DAS 2015</span>
           <span className="tag tag-muted">NAP4</span>
@@ -472,11 +463,12 @@ export default function RSAPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Braude D, Richards M. Rapid Sequence Airway (RSA) — a novel approach to prehospital airway management. Prehosp Emerg Care 2007;11(2):250-252.</li>
           <li>Braude D, Southard A, Bajema T, et al. Rapid sequence airway using the intubating laryngeal mask airway in the prehospital setting. Prehosp Disaster Med 2009.</li>
           <li>Southerland WA, et al. Rapid Sequence Airway. StatPearls (revisión contemporánea del concepto de Braude).</li>
+          <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
           <li>Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
           <li>Cook TM, Woodall N, Frerk C. Major complications of airway management in the UK (NAP4). Br J Anaesth 2011;106(5):617-631.</li>
           <li>Gropper MA, et al. Miller&apos;s Anesthesia — Rapid sequence induction &amp; Supraglottic airway devices.</li>
@@ -488,19 +480,19 @@ export default function RSAPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y algoritmo de literatura aceptada (Braude 2007, DAS 2015, NAP4, Miller/Stoelting)"}
+          {"Dosis y algoritmo de literatura aceptada (Braude 2007, DAS 2015, NAP4, Miller/Stoelting)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, capnografía ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, capnografía ni protocolo institucional"}
           <br />
-          {"// el DSG oxigena; el tubo tranquiliza. la RSA elige lo primero cuando el reloj no negocia"}
+          {"El DSG oxigena; el tubo tranquiliza. la RSA elige lo primero cuando el reloj no negocia"}
           <br />
-          {"// si el paciente no cabe en el DSG, el plan era otro desde el principio"}
+          Si el paciente no cabe en el DSG, el plan era otro desde el principio
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

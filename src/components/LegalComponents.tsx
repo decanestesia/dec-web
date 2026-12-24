@@ -17,7 +17,7 @@ export function LegalHeader({
     <header style={{ marginBottom: "1.5rem" }}>
       <div
         className="prompt mono blink"
-        style={{ marginBottom: "0.5rem", fontSize: "0.7rem" }}
+        style={{ marginBottom: "0.5rem", fontSize: "0.82rem" }}
       >
         <b style={{ color: "var(--accent)" }}>$</b>{" "}
         <span style={{ color: "var(--text-2)" }}>{command}</span>
@@ -29,7 +29,7 @@ export function LegalHeader({
         <p
           style={{
             color: "var(--text-2)",
-            fontSize: "0.95rem",
+            fontSize: "1rem",
             marginTop: "0.4rem",
             lineHeight: 1.6,
           }}
@@ -42,9 +42,8 @@ export function LegalHeader({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.5rem",
-            opacity: 0.7,
           }}
         >
           {comment}
@@ -69,7 +68,7 @@ export function LegalSection({
     <section style={{ marginBottom: "2rem" }}>
       <h2
         style={{
-          fontSize: "0.95rem",
+          fontSize: "1rem",
           fontWeight: 600,
           color: "var(--text-0)",
           marginBottom: "0.6rem",
@@ -84,9 +83,8 @@ export function LegalSection({
           className="mono"
           style={{
             color: "var(--accent)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             fontWeight: 600,
-            letterSpacing: "0.04em",
           }}
         >
           {number}
@@ -95,7 +93,7 @@ export function LegalSection({
       </h2>
       <div
         style={{
-          fontSize: "0.85rem",
+          fontSize: "0.95rem",
           lineHeight: 1.75,
           color: "var(--text-1)",
         }}
@@ -168,12 +166,11 @@ export function LastUpdated({ date }: { date: string }) {
         padding: "0.5rem 0.75rem",
         background: "var(--bg-1)",
         border: "1px solid var(--border)",
-        fontSize: "0.6rem",
+        fontSize: "0.78rem",
         color: "var(--text-3)",
-        letterSpacing: "0.04em",
       }}
     >
-      // última actualización: {date}
+      Última actualización: {date}
     </div>
   );
 }
@@ -194,16 +191,15 @@ export function ContactBox() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.6rem",
-            letterSpacing: "0.08em",
+            fontSize: "0.78rem",
             marginBottom: "0.4rem",
           }}
         >
-          CONTACTO
+          Contacto
         </p>
         <p
           style={{
-            fontSize: "0.85rem",
+            fontSize: "0.95rem",
             color: "var(--text-1)",
             lineHeight: 1.7,
           }}
@@ -222,12 +218,11 @@ export function ContactBox() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.6rem",
+            fontSize: "0.78rem",
             marginTop: "0.4rem",
-            opacity: 0.7,
           }}
         >
-          // respondemos cuando podemos · esto es un proyecto independiente, no
+          Respondemos cuando podemos · esto es un proyecto independiente, no
           un equipo legal corporativo
         </p>
       </div>
@@ -261,9 +256,9 @@ export function LegalCrossLinks({
     >
       <span
         className="mono"
-        style={{ fontSize: "0.6rem", color: "var(--text-3)" }}
+        style={{ fontSize: "0.78rem", color: "var(--text-3)" }}
       >
-        // ver también:
+        Ver también:
       </span>
       {items.map((i) => (
         <Link
@@ -271,7 +266,7 @@ export function LegalCrossLinks({
           href={`/legal/${i.slug}`}
           className="mono"
           style={{
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             color: "var(--accent)",
             textDecoration: "none",
             borderBottom: "1px dashed var(--accent)",

@@ -7,23 +7,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Profile, SubscriptionTier } from "@/lib/auth";
-
-const TIER_LABELS: Record<SubscriptionTier, string> = {
-  free: "Free",
-  pro_monthly: "Pro Mensual",
-  pro_annual: "Pro Anual",
-  pro_lifetime: "Pro Lifetime",
-  pro_student: "Pro Estudiante",
-};
+import type { Profile } from "@/lib/auth";
 
 export function UserMenuClient({
   profile,
-  tier,
   isAdmin = false,
 }: {
   profile: Profile;
-  tier: SubscriptionTier;
   isAdmin?: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -67,8 +57,6 @@ export function UserMenuClient({
     .charAt(0)
     .toUpperCase();
 
-  const isPro = tier !== "free";
-
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button
@@ -91,18 +79,6 @@ export function UserMenuClient({
         ) : (
           <span className="user-menu-initial">{initial}</span>
         )}
-        <span
-          className="mono"
-          style={{
-            fontSize: "0.62rem",
-            color: isPro ? "var(--accent)" : "var(--text-3)",
-            letterSpacing: "0.06em",
-            fontWeight: 600,
-            textTransform: "uppercase",
-          }}
-        >
-          {TIER_LABELS[tier]}
-        </span>
       </button>
 
       {open && (
@@ -114,7 +90,10 @@ export function UserMenuClient({
             right: 0,
             minWidth: "220px",
             background: "var(--bg-1)",
-            border: "1px solid var(--border)",
+            border: "1px solid var(--border-hi)",
+            borderRadius: 10,
+            overflow: "hidden",
+            boxShadow: "0 16px 48px rgba(0,0,0,0.4)",
             display: "flex",
             flexDirection: "column",
             zIndex: 100,
@@ -129,7 +108,7 @@ export function UserMenuClient({
           >
             <div
               style={{
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 color: "var(--text-0)",
                 fontWeight: 600,
                 marginBottom: "0.1rem",
@@ -140,7 +119,7 @@ export function UserMenuClient({
             <div
               className="mono"
               style={{
-                fontSize: "0.66rem",
+                fontSize: "0.82rem",
                 color: "var(--text-3)",
                 wordBreak: "break-all",
               }}
@@ -157,30 +136,8 @@ export function UserMenuClient({
           >
             Mi perfil
           </Link>
-          {!isPro && (
-            <Link
-              href="/pro"
-              onClick={() => setOpen(false)}
-              className="user-menu-item user-menu-item-accent"
-            >
-              ⚡ Pasar a Pro
-            </Link>
-          )}
-          {isPro && (
-            <Link
-              href="/account/billing"
-              onClick={() => setOpen(false)}
-              className="user-menu-item"
-            >
-              Facturación
-            </Link>
-          )}
-          <Link
-            href="/account/codes"
-            onClick={() => setOpen(false)}
-            className="user-menu-item"
-          >
-            Canjear código
+          <Link href="/pro" onClick={() => setOpen(false)} className="user-menu-item">
+            Gratis por ahora
           </Link>
           {isAdmin && (
             <Link
@@ -188,7 +145,7 @@ export function UserMenuClient({
               onClick={() => setOpen(false)}
               className="user-menu-item user-menu-item-admin"
             >
-              ⚙ Admin
+              Administración
             </Link>
           )}
 
@@ -208,13 +165,15 @@ export function UserMenuClient({
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          padding: 0.3rem 0.55rem 0.3rem 0.3rem;
+          padding: 0;
+          width: 44px;
+          height: 44px;
+          justify-content: center;
           background: transparent;
           color: var(--text-0);
-          border: 1px solid var(--border);
+          border: 0;
           font-family: inherit;
           cursor: pointer;
-          transition: border-color 0.15s;
         }
         .user-menu-btn:hover {
           border-color: var(--text-3);
@@ -228,15 +187,15 @@ export function UserMenuClient({
           background: var(--accent);
           color: var(--bg-0);
           font-weight: 700;
-          font-size: 0.85rem;
+          font-size: 0.95rem;
           border-radius: 50%;
         }
         :global(.user-menu-item) {
           display: block;
-          padding: 0.55rem 0.85rem;
+          padding: 0.75rem 0.95rem;
           color: var(--text-1);
           text-decoration: none;
-          font-size: 0.78rem;
+          font-size: 0.9rem;
           background: transparent;
           border: none;
           font-family: inherit;
@@ -255,8 +214,8 @@ export function UserMenuClient({
         :global(.user-menu-item-admin) {
           color: var(--text-2);
           border-top: 1px solid var(--border);
-          font-family: "JetBrains Mono", monospace;
-          font-size: 0.72rem;
+          font-family: inherit;
+          font-size: 0.82rem;
           letter-spacing: 0.03em;
         }
         :global(.user-menu-item-signout) {

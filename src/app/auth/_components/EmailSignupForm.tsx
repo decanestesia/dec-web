@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { signUpWithPassword } from "./auth-actions";
 import { Field } from "./EmailLoginForm";
 
-export function EmailSignupForm() {
+export function EmailSignupForm({ next }: { next?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -31,6 +31,7 @@ export function EmailSignupForm() {
       action={onSubmit}
       style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}
     >
+      <input type="hidden" name="next" value={next ?? ""} />
       <Field
         label="Nombre"
         name="display_name"
@@ -40,7 +41,7 @@ export function EmailSignupForm() {
         hint="Cómo quieres que te llamemos"
       />
       <Field
-        label="Email"
+        label="Correo"
         name="email"
         type="email"
         autoComplete="email"
@@ -61,7 +62,7 @@ export function EmailSignupForm() {
         <p
           className="mono"
           style={{
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             color: "var(--red)",
             margin: "0.1rem 0 0",
           }}
@@ -81,11 +82,12 @@ export function EmailSignupForm() {
 
       <style jsx>{`
         .auth-submit-btn {
-          padding: 0.7rem 0.75rem;
+          padding: 0.8rem;
+          border-radius: 8px;
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           letter-spacing: 0.02em;

@@ -27,7 +27,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Vía aérea difícil pediátrica — algoritmo APA/DAS-PIA · DEC",
+  title: "Vía aérea difícil pediátrica — algoritmo APA/DAS-PIA",
   description:
     "Algoritmo de vía aérea difícil pediátrica: diferencias anatómicas del niño, plan A-B-C-D de intubación difícil no anticipada (APA/DAS-PIA), manejo de la VAD anticipada con ventilación espontánea, tamaño y profundidad del tubo (edad/4+4 sin balón, +3.5 con balón), oxigenación apneica y eFONA pediátrico con cánula. Guías APA/DAS-PIA 2015.",
   openGraph: {
@@ -62,8 +62,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -90,9 +90,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -111,7 +109,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -146,7 +144,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -158,7 +156,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -168,7 +166,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -188,11 +186,11 @@ function Formula({
       <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
         <div
           className="mono"
-          style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em" }}
+          style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}
         >
           {expr}
         </div>
-        <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+        <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
           {detail}
         </div>
       </div>
@@ -206,30 +204,23 @@ function Formula({
 export default function ViaAereaDificilPediatricaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/algoritmos" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /algoritmos
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat via-aerea-dificil-pediatrica.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Vía aérea difícil pediátrica
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           anatomía del niño · plan A-B-C-D (APA/DAS-PIA) · VAD anticipada · tamaño y profundidad de tubo · oxigenación apneica · eFONA
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el niño no es un adulto pequeño; desatura antes de que termines la frase"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">APA/DAS-PIA 2015</span>
           <span className="tag tag-muted">APAGBI</span>
           <span className="tag tag-muted">NAP4</span>
@@ -374,7 +365,7 @@ export default function ViaAereaDificilPediatricaPage() {
           hasta asegurar la vía aérea. Se prefiere una técnica que preserve el impulso respiratorio
           y permita despertar al niño si la instrumentación falla.
         </P>
-        <ol style={{ color: "var(--text-1)", fontSize: "0.86rem", lineHeight: 1.7, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
+        <ol style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.7, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
           <li>Plan multidisciplinar y equipo experto disponible (ORL, videolaringoscopio, fibrobroncoscopio, carro de VAD pediátrico).</li>
           <li>Inducción inhalatoria (sevoflurano) o IV titulada <b>manteniendo respiración espontánea</b>; evitar relajante neuromuscular hasta confirmar que se puede ventilar/intubar.</li>
           <li>Optimizar la vía aérea: cánula orofaríngea/nasofaríngea, CPAP, oxígeno de alto flujo.</li>
@@ -504,7 +495,7 @@ export default function ViaAereaDificilPediatricaPage() {
           con bisturí del adulto, por la fragilidad y el pequeño tamaño de la vía aérea infantil. El
           acto es una decisión declarada por el equipo, no un titubeo.
         </P>
-        <ol style={{ color: "var(--text-1)", fontSize: "0.86rem", lineHeight: 1.7, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
+        <ol style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.7, paddingLeft: "1.3rem", margin: "0 0 1rem" }}>
           <li>Declarar CICO en voz alta, pedir ayuda experta (ORL) y el set de vía aérea de emergencia; asignar roles.</li>
           <li>Extender el cuello, identificar la membrana cricotiroidea, estabilizar la laringe.</li>
           <li>Punción con <b>cánula sobre aguja</b> a través de la membrana cricotiroidea; aspirar aire para confirmar posición intraluminal.</li>
@@ -552,7 +543,7 @@ export default function ViaAereaDificilPediatricaPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Black AE, Flynn PER, Smith HL, Thomas ML, Wilkinson KA; APA/DAS. Development of a guideline for the management of the unanticipated difficult airway in paediatric practice. Paediatr Anaesth 2015;25(4):346-362.</li>
           <li>Association of Paediatric Anaesthetists of Great Britain and Ireland (APAGBI). Paediatric Difficult Airway Guidelines (VAD no anticipada, niños 1-8 años).</li>
@@ -572,19 +563,19 @@ export default function ViaAereaDificilPediatricaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// fórmulas y pasos de literatura de sociedad (APA/DAS-PIA 2015, APAGBI, NAP4)"}
+          {"Fórmulas y pasos de literatura de sociedad (APA/DAS-PIA 2015, APAGBI, NAP4)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// prepara tres tubos y pide ayuda antes; el niño no espera a que improvises"}
+          {"Prepara tres tubos y pide ayuda antes; el niño no espera a que improvises"}
           <br />
-          {"// si dudas entre oxigenar e intubar: oxigena"}
+          Si dudas entre oxigenar e intubar: oxigena
         </p>
-        <Link href="/algoritmos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más algoritmos
-        </Link>
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
+      </Link>
       </footer>
     </div>
   );

@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import MacClient from "./MacClient";
 
 export const metadata: Metadata = {
-  title: "MAC — concentración alveolar mínima, ajustada por edad y N₂O — DEC",
+  title: "MAC — concentración alveolar mínima, ajustada por edad y N₂O",
   description:
     "Calculadora de MAC de agentes volátiles (sevoflurano, isoflurano, desflurano, halotano) ajustada por edad (Nickalls & Mapleson, BJA 2003) y coadministración de N₂O. Deriva MAC-awake y MAC-BAR.",
   openGraph: {

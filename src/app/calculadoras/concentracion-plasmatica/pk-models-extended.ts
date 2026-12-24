@@ -39,7 +39,7 @@ export const EXTENDED_MODELS: DrugModel[] = [
     note: "α2-agonista · sedación",
     unit: "mcg" as "mcg" | "mg",
     citation: "Dyck JB, Maze M, Haack C, Vuorilehto L, Shafer SL. The pharmacokinetics and hemodynamic effects of intravenous and intramuscular dexmedetomidine hydrochloride in adult human volunteers. Anesthesiology. 1993;78(5):813-820. (Modelo de infusion controlada: Dyck JB, Maze M, Haack C, Azarnoff DL, Vuorilehto L, Shafer SL. Computer-controlled infusion of intravenous dexmedetomidine hydrochloride in adult human volunteers. Anesthesiology. 1993;78(5):821-828.)",
-    refCp: "~0.3–1.25 ng/mL (concentraciones diana estudiadas por infusion controlada por computadora)",
+    refCp: "~0.3–1.25 ng/mL (concentraciones diana estudiadas por infusión controlada por computadora)",
     peds: false,
     micro: (c: Cov): MicroParams => {
       // Dyck 1993 — tricompartimental clasico. Volumenes fijos (L).

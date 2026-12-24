@@ -5,9 +5,28 @@
 
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SIN_MURO, esRutaAbierta } from "@/lib/acceso";
+
+/** Redirige al login conservando el destino y las cookies ya refrescadas. */
+function alLogin(request: NextRequest, previa: NextResponse) {
+  const url = request.nextUrl.clone();
+  const destino = request.nextUrl.pathname + request.nextUrl.search;
+  url.pathname = "/auth/login";
+  url.search = "";
+  url.searchParams.set("next", destino);
+  const r = NextResponse.redirect(url);
+  previa.cookies.getAll().forEach((c) => r.cookies.set(c));
+  return r;
+}
+
+/** ¿Trae cookie de sesión de Supabase? (no la valida: solo dice si existe) */
+function traeSesion(request: NextRequest) {
+  return request.cookies.getAll().some((c) => /^sb-.*-auth-token/.test(c.name));
+}
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
+  if (SIN_MURO) return supabaseResponse;
 
   // El middleware corre en CADA request: si algo falla (env ausente, Supabase
   // caído), NUNCA debe tumbar el sitio → try/catch que degrada a next().
@@ -38,10 +57,21 @@ export async function updateSession(request: NextRequest) {
 
     // IMPORTANTE: NO llamar getUser() condicionalmente. SIEMPRE llamarlo.
     // Esto refresca el token JWT si está cerca de caducar.
-    await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
+
+    // Muro de cuenta. Si Supabase está caído (error de red o 5xx) y el usuario
+    // traía sesión, pasa: una caída del servidor no puede dejar a un
+    // anestesiólogo registrado sin sus dosis a mitad de un caso.
+    if (!data.user && !esRutaAbierta(request.nextUrl.pathname)) {
+      const caido = !!error && (!error.status || error.status >= 500);
+      if (!(caido && traeSesion(request))) return alLogin(request, supabaseResponse);
+    }
   } catch {
-    // Falla de sesión no debe romper la request; se sirve sin refrescar el token.
-    return NextResponse.next({ request });
+    // Falla de sesión no debe romper la request: quien traía sesión pasa.
+    if (esRutaAbierta(request.nextUrl.pathname) || traeSesion(request)) {
+      return NextResponse.next({ request });
+    }
+    return alLogin(request, supabaseResponse);
   }
 
   return supabaseResponse;

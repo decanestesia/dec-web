@@ -18,7 +18,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "NVPO: profilaxis y rescate — Guía clínica — DEC",
+  title: "NVPO: profilaxis y rescate — Guía clínica",
   description:
     "Manejo de náusea y vómito postoperatorios (NVPO): score de Apfel, estrategia multimodal según número de factores de riesgo, dosis profilácticas (ondansetrón, dexametasona, droperidol, haloperidol, aprepitant, escopolamina) y rescate con clase distinta. Consenso SAMBA (Gan 2020).",
   openGraph: {
@@ -53,8 +53,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -81,9 +81,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -102,7 +100,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -137,7 +135,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -149,7 +147,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -159,7 +157,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -172,30 +170,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function NvpoManejoPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat nvpo-manejo.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           NVPO: profilaxis y rescate
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           score de Apfel · profilaxis multimodal · dosis · rescate · técnicas anestésicas
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// la cirugía salió perfecta; el paciente solo recordará que vomitó en recuperación"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">SAMBA 2020</span>
           <span className="tag tag-muted">Apfel 1999</span>
         </div>
@@ -233,13 +224,13 @@ export default function NvpoManejoPage() {
           accentCol={1}
           rows={[
             ["0", "≈ 10%", "Bajo"],
-            ["1", "≈ 20%", "Bajo"],
-            ["2", "≈ 40%", "Moderado"],
+            ["1", "≈ 20%", "Medio"],
+            ["2", "≈ 40%", "Medio"],
             ["3", "≈ 60%", "Alto"],
-            ["4", "≈ 80%", "Muy alto"],
+            ["4", "≈ 80%", "Alto"],
           ]}
         />
-        <Src>Apfel CC, et al. Anesthesiology 1999;91(3):693-700 (probabilidades del modelo simplificado).</Src>
+        <Src>Apfel CC, et al. Anesthesiology 1999;91(3):693-700 (probabilidades del modelo simplificado). · Gan TJ, et al. Anesth Analg 2026;143(3):497-513. PMID 41237407 · doi:10.1213/ane.0000000000007816 (5.ª ed.: 0 bajo · 1–2 medio · ≥ 3 alto).</Src>
         <Callout variant="warn">
           El score es una <b>ayuda</b>, no un veredicto. Otros factores emetogénicos independientes:
           cirugía (laparoscópica, ginecológica, colecistectomía, bariátrica, estrabismo), anestesia
@@ -260,14 +251,14 @@ export default function NvpoManejoPage() {
           headers={["Factores (Apfel)", "Riesgo", "Conducta profiláctica"]}
           rows={[
             [
-              "0-1",
+              "0",
               "Bajo",
-              "Reducir riesgo basal. Considerar 1 antiemético (p. ej. dexametasona u ondansetrón); muchos centros ya dan profilaxis a todos.",
+              "Reducir riesgo basal. Considerar 1 antiemético en casos seleccionados; muchos centros ya dan profilaxis a todos.",
             ],
             [
-              "2",
-              "Moderado",
-              "Reducir riesgo basal + 2 antieméticos de clases distintas (típico: dexametasona al inicio + ondansetrón al final).",
+              "1-2",
+              "Medio",
+              "Reducir riesgo basal + 1-2 antieméticos de clases distintas (típico: dexametasona al inicio + ondansetrón al final).",
             ],
             [
               "3",
@@ -275,13 +266,13 @@ export default function NvpoManejoPage() {
               "Reducir riesgo basal + 2-3 antieméticos de clases distintas. Considerar TIVA con propofol.",
             ],
             [
-              "≥ 4",
-              "Muy alto",
+              "4",
+              "Alto",
               "TIVA con propofol + 2-3 antieméticos de clases distintas; considerar aprepitant y medidas no farmacológicas (P6).",
             ],
           ]}
         />
-        <Src>Gan TJ, et al. Anesth Analg 2020;131:411-448 (algoritmo multimodal SAMBA).</Src>
+        <Src>Gan TJ, et al. Anesth Analg 2020;131:411-448 (algoritmo multimodal SAMBA; las dosis de esta página siguen la 4.ª ed.).</Src>
         <Callout variant="info">
           <b>Reducción del riesgo basal</b> (base de todo el algoritmo): anestesia regional cuando sea
           posible · TIVA con propofol · evitar N₂O y volátiles · minimizar opioides (analgesia
@@ -476,8 +467,9 @@ export default function NvpoManejoPage() {
       <Section n="07" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
+          <li>Gan TJ, Jin Z, Ayad S, et al. Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting: Executive Summary. Anesth Analg 2026;143(3):497-513. PMID 41237407 · doi:10.1213/ane.0000000000007816</li>
           <li>Gan TJ, Belani KG, Bergese S, et al. Fourth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting. Anesth Analg 2020;131(2):411-448.</li>
           <li>Apfel CC, Läärä E, Koivuranta M, et al. A simplified risk score for predicting postoperative nausea and vomiting. Anesthesiology 1999;91(3):693-700.</li>
           <li>Apfel CC, Korttila K, Abdalla M, et al. A factorial trial of six interventions for the prevention of postoperative nausea and vomiting (IMPACT). N Engl J Med 2004;350(24):2441-2451.</li>
@@ -486,21 +478,10 @@ export default function NvpoManejoPage() {
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y umbrales de literatura aceptada (SAMBA · Gan 2020 · Apfel 1999/2004)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// profilaxis = clases distintas sumadas; rescate = clase distinta a la profilaxis"}
-          <br />
-          {"// el paciente perdona el dolor antes que el vómito — profilaxa como si te fuera la encuesta"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

@@ -55,29 +55,26 @@ export default function SituacionClient() {
 
   return (
     <div className="wrap" style={{ paddingTop: "2rem", paddingBottom: "3rem", maxWidth: 860, margin: "0 auto" }}>
-      <div className="prompt mono blink" style={{ marginBottom: "1rem" }}>
-        <b>$</b> qué hago si…
-      </div>
 
       <header style={{ marginBottom: "1.5rem" }}>
         <h1 style={{ fontSize: "1.8rem", fontWeight: 700, marginBottom: "0.5rem" }}>
           Búsqueda por situación
         </h1>
-        <p style={{ color: "var(--text-2)", fontSize: "0.85rem", lineHeight: 1.6 }}>
+        <p style={{ color: "var(--text-2)", fontSize: "0.95rem", lineHeight: 1.6 }}>
           Escribe la situación crítica del quirófano y obtén los pasos inmediatos, el fármaco de
           primera línea con su dosis y el enlace a la guía completa y a la ficha del fármaco.
         </p>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", marginTop: "0.35rem", opacity: 0.6 }}>
-          {"// el resumen es para orientar rápido; la guía se lee entera antes de necesitarla"}
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.35rem", }}>
+          El resumen es para orientar rápido; la guía se lee entera antes de necesitarla
         </p>
       </header>
 
       {/* Buscador */}
-      <div style={{ position: "sticky", top: 44, zIndex: 10, background: "var(--bg-0)", paddingTop: "0.5rem", paddingBottom: "0.75rem" }}>
+      <div style={{ position: "sticky", top: "var(--barra)", zIndex: 10, background: "var(--bg-0)", paddingTop: "0.5rem", paddingBottom: "0.75rem" }}>
         <div style={{ position: "relative" }}>
           <span
             className="mono"
-            style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--accent)", fontSize: "0.9rem", pointerEvents: "none" }}
+            style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--accent)", fontSize: "0.95rem", pointerEvents: "none" }}
           >
             ▸
           </span>
@@ -85,7 +82,7 @@ export default function SituacionClient() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="hipotensión, laringoespasmo, anafilaxia, LAST…"
+            placeholder="Hipotensión, laringoespasmo, anafilaxia, LAST…"
             aria-label="Buscar situación crítica"
             className="mono"
             style={{
@@ -103,7 +100,7 @@ export default function SituacionClient() {
               onClick={() => setQuery("")}
               aria-label="Limpiar búsqueda"
               className="mono"
-              style={{ position: "absolute", right: "0.6rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-2)", fontSize: "0.85rem", padding: "0.3rem 0.4rem" }}
+              style={{ position: "absolute", right: "0.6rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-2)", fontSize: "0.95rem", padding: "0.3rem 0.4rem" }}
             >
               [×]
             </button>
@@ -112,7 +109,7 @@ export default function SituacionClient() {
 
         {/* Chips de categoría */}
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.6rem" }}>
-          <FilterChip label="todas" active={category === null} onClick={() => setCategory(null)} accent="var(--accent)" />
+          <FilterChip label="Todas" active={category === null} onClick={() => setCategory(null)} accent="var(--accent)" />
           {CATEGORIES.map((c) => (
             <FilterChip
               key={c}
@@ -128,7 +125,7 @@ export default function SituacionClient() {
       {/* Sugerencias (solo con input vacío y sin filtro) */}
       {!query && !category && (
         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap", margin: "0.25rem 0 1.25rem" }}>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             prueba:
           </span>
           {SUGGESTIONS.map((s) => (
@@ -136,7 +133,7 @@ export default function SituacionClient() {
               key={s}
               onClick={() => setQuery(s)}
               className="mono"
-              style={{ background: "var(--bg-2)", border: "1px solid var(--border)", color: "var(--text-2)", fontSize: "0.68rem", padding: "0.25rem 0.55rem", cursor: "pointer" }}
+              style={{ background: "var(--bg-2)", border: "1px solid var(--border)", color: "var(--text-2)", fontSize: "0.82rem", padding: "0.25rem 0.55rem", cursor: "pointer" }}
             >
               {s}
             </button>
@@ -145,7 +142,7 @@ export default function SituacionClient() {
       )}
 
       {/* Contador */}
-      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", margin: "0.5rem 0 1rem" }}>
+      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", margin: "0.5rem 0 1rem" }}>
         {results.length} situación{results.length === 1 ? "" : "es"}
         {query ? ` para "${query}"` : ""}
         {category ? ` · ${CATEGORY_LABEL[category]}` : ""}
@@ -154,7 +151,7 @@ export default function SituacionClient() {
       {/* Resultados */}
       {results.length === 0 ? (
         <div className="panel" style={{ borderLeft: "3px solid var(--amber)" }}>
-          <div className="panel-body" style={{ color: "var(--text-1)", fontSize: "0.85rem", lineHeight: 1.6 }}>
+          <div className="panel-body" style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.6 }}>
             Sin coincidencias para <b>&ldquo;{query}&rdquo;</b>. Prueba un término más general
             (ej. &ldquo;presión baja&rdquo;, &ldquo;convulsión&rdquo;, &ldquo;sangrado&rdquo;) o revisa las{" "}
             <Link href="/guias" style={{ color: "var(--accent)" }}>guías</Link> y{" "}
@@ -171,7 +168,7 @@ export default function SituacionClient() {
 
       {/* Disclaimer sobrio */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", lineHeight: 1.8, opacity: 0.85 }}>
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, opacity: 0.85 }}>
           Resumen de acción rápida con dosis de literatura aceptada, tomadas de las guías, algoritmos
           y protocolos de DEC (no inventadas). No sustituye la guía completa, la monitorización, el
           juicio clínico ni el protocolo institucional. Verifica dosis, dilución y vía antes de
@@ -207,10 +204,9 @@ function FilterChip({
       className="mono"
       style={{
         cursor: "pointer",
-        fontSize: "0.66rem",
+        fontSize: "0.82rem",
         padding: "0.28rem 0.6rem",
         textTransform: "lowercase",
-        letterSpacing: "0.03em",
         background: active ? accent : "var(--bg-2)",
         color: active ? "#000" : "var(--text-2)",
         border: `1px solid ${active ? accent : "var(--border)"}`,
@@ -242,19 +238,19 @@ function SituationCard({ sit }: { sit: Situation }) {
             </h2>
             <span
               className="mono"
-              style={{ color: accent, fontSize: "0.6rem", textTransform: "uppercase", letterSpacing: "0.08em", flexShrink: 0, fontWeight: 700 }}
+              style={{ color: accent, fontSize: "0.78rem", flexShrink: 0, fontWeight: 700 }}
             >
               {CATEGORY_LABEL[sit.categoria]}
             </span>
           </div>
-          <p style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.55, marginTop: "0.35rem" }}>
+          <p style={{ color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.55, marginTop: "0.35rem" }}>
             {sit.resumen}
           </p>
         </div>
 
         {/* Pasos inmediatos */}
         <div>
-          <div className="mono" style={{ color: "var(--accent)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.09em", fontWeight: 700, marginBottom: "0.55rem" }}>
+          <div className="mono" style={{ color: "var(--accent)", fontSize: "0.78rem", fontWeight: 700, marginBottom: "0.55rem" }}>
             ▸ pasos inmediatos
           </div>
           <div style={{ display: "grid", gap: "0.5rem" }}>
@@ -271,13 +267,13 @@ function SituationCard({ sit }: { sit: Situation }) {
                     justifyContent: "center",
                     background: accent,
                     color: "#000",
-                    fontSize: "0.75rem",
+                    fontSize: "0.9rem",
                     fontWeight: 800,
                   }}
                 >
                   {i + 1}
                 </span>
-                <span style={{ color: "var(--text-1)", fontSize: "0.83rem", lineHeight: 1.55, paddingTop: "0.1rem" }}>
+                <span style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.55, paddingTop: "0.1rem" }}>
                   {p}
                 </span>
               </div>
@@ -288,7 +284,7 @@ function SituationCard({ sit }: { sit: Situation }) {
         {/* Fármacos + dosis */}
         {sit.farmacos.length > 0 && (
           <div>
-            <div className="mono" style={{ color: "var(--cyan)", fontSize: "0.62rem", textTransform: "uppercase", letterSpacing: "0.09em", fontWeight: 700, marginBottom: "0.55rem" }}>
+            <div className="mono" style={{ color: "var(--cyan)", fontSize: "0.78rem", fontWeight: 700, marginBottom: "0.55rem" }}>
               ▸ fármacos · dosis
             </div>
             <div style={{ display: "grid", gap: "0.45rem" }}>
@@ -307,15 +303,15 @@ function SituationCard({ sit }: { sit: Situation }) {
                       padding: "0.5rem 0.7rem",
                     }}
                   >
-                    <span style={{ color: "var(--text-0)", fontSize: "0.83rem", fontWeight: 700 }}>
+                    <span style={{ color: "var(--text-0)", fontSize: "0.95rem", fontWeight: 700 }}>
                       {f.nombre}
                       {f.slug && (
-                        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.6rem", marginLeft: "0.4rem" }}>
+                        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.78rem", marginLeft: "0.4rem" }}>
                           ficha →
                         </span>
                       )}
                     </span>
-                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.8rem", fontWeight: 700 }}>
+                    <span className="mono" style={{ color: "var(--accent)", fontSize: "0.9rem", fontWeight: 700 }}>
                       {f.dosis}
                     </span>
                   </div>
@@ -334,14 +330,14 @@ function SituationCard({ sit }: { sit: Situation }) {
 
         {/* Pie: fuente + enlace a la guía */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", flexWrap: "wrap", paddingTop: "0.35rem", borderTop: "1px solid var(--border)" }}>
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.58rem", lineHeight: 1.5, flex: "1 1 220px" }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5, flex: "1 1 220px" }}>
             {sit.fuente}
           </span>
           {sit.guiaHref && (
             <Link
               href={sit.guiaHref}
               className="mono"
-              style={{ color: accent, fontSize: "0.68rem", fontWeight: 700, textDecorationLine: "none", whiteSpace: "nowrap" }}
+              style={{ color: accent, fontSize: "0.82rem", fontWeight: 700, textDecorationLine: "none", whiteSpace: "nowrap" }}
             >
 abrir {sit.guiaLabel ?? "guía"} →
             </Link>

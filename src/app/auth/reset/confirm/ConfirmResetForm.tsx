@@ -50,7 +50,7 @@ export function ConfirmResetForm() {
       {error && (
         <p
           className="mono"
-          style={{ fontSize: "0.7rem", color: "var(--red)" }}
+          style={{ fontSize: "0.82rem", color: "var(--red)" }}
         >
           {error}
         </p>
@@ -67,11 +67,12 @@ export function ConfirmResetForm() {
 
       <style jsx>{`
         .auth-submit-btn {
-          padding: 0.7rem 0.75rem;
+          padding: 0.8rem;
+          border-radius: 8px;
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           cursor: pointer;

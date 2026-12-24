@@ -6,8 +6,10 @@
 // electrolitos, compensación esperada. Cada fórmula, umbral e interpretación
 // se tradujo literalmente del Swift. NO redondear distinto, NO inventar casos.
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // MARK: - Severidad
 // port de ElectrolytesView.swift:131-169
@@ -977,7 +979,17 @@ function buildInputs(v: {
   const pH = parseDouble(v.pHText);
   const pco2 = parseDouble(v.pco2Text);
   const po2 = parseDouble(v.po2Text);
-  const fio2 = parseDouble(v.fio2Text);
+  // La FiO₂ se admite en fracción (0.40) o en porcentaje (40): > 1 se lee como %.
+  // Sin esto, «40» daría una PaO₂/FiO₂ de 2 y un falso SDRA grave.
+  const fio2Cruda = parseDouble(v.fio2Text);
+  const fio2 =
+    fio2Cruda == null
+      ? null
+      : fio2Cruda > 1
+        ? fio2Cruda >= 21 && fio2Cruda <= 100
+          ? fio2Cruda / 100
+          : null
+        : fio2Cruda;
 
   // naCorrected — Katz 1973: 1.6 mEq/L por cada 100 mg/dL sobre 100.
   // Es el valor que se usa para clasificar la natremia (paridad iOS).
@@ -1145,7 +1157,7 @@ const GAS_FIELDS: FieldDef[] = [
   { key: "pH", label: "pH", placeholder: "7.35-7.45" },
   { key: "pco2", label: "pCO2", placeholder: "35-45" },
   { key: "po2", label: "pO2", placeholder: "80-100" },
-  { key: "fio2", label: "FiO2", placeholder: "0.21" },
+  { key: "fio2", label: "FiO2", placeholder: "0.21 o 21 %" },
 ];
 
 // MARK: - Componentes de UI
@@ -1171,11 +1183,11 @@ function FieldRow({
       <label
         htmlFor={`fld-${def.key}`}
         className="mono"
-        style={{ color: "var(--text-2)", fontSize: "0.7rem" }}
+        style={{ color: "var(--text-2)", fontSize: "0.82rem" }}
       >
         {def.label}
       </label>
-      <input
+      <InputDecimal
         id={`fld-${def.key}`}
         type="text"
         inputMode="decimal"
@@ -1210,13 +1222,13 @@ function CalcResultRow({
     >
       <span
         className="mono"
-        style={{ color: "var(--text-2)", fontSize: "0.72rem" }}
+        style={{ color: "var(--text-2)", fontSize: "0.82rem" }}
       >
         {title}
       </span>
       <span
         className="mono"
-        style={{ color: "var(--accent)", fontWeight: 700, fontSize: "0.8rem" }}
+        style={{ color: "var(--accent)", fontWeight: 700, fontSize: "0.9rem" }}
       >
         {display}
       </span>
@@ -1248,7 +1260,7 @@ function FindingCard({ f }: { f: Finding }) {
             <div
               style={{
                 color: "var(--text-0)",
-                fontSize: "0.82rem",
+                fontSize: "0.9rem",
                 fontWeight: 600,
                 lineHeight: 1.3,
               }}
@@ -1259,7 +1271,7 @@ function FindingCard({ f }: { f: Finding }) {
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.62rem",
+                fontSize: "0.78rem",
                 marginTop: "0.15rem",
               }}
             >
@@ -1270,9 +1282,8 @@ function FindingCard({ f }: { f: Finding }) {
             className="mono"
             style={{
               flexShrink: 0,
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               fontWeight: 700,
-              letterSpacing: "0.05em",
               color,
               border: `1px solid ${color}`,
               padding: "0.1rem 0.4rem",
@@ -1285,7 +1296,7 @@ function FindingCard({ f }: { f: Finding }) {
         <p
           style={{
             color: "var(--text-1)",
-            fontSize: "0.72rem",
+            fontSize: "0.82rem",
             lineHeight: 1.6,
           }}
         >
@@ -1295,7 +1306,7 @@ function FindingCard({ f }: { f: Finding }) {
           <p
             style={{
               color: "var(--accent)",
-              fontSize: "0.72rem",
+              fontSize: "0.82rem",
               lineHeight: 1.6,
               paddingLeft: "0.6rem",
               borderLeft: "2px solid var(--accent-border)",
@@ -1386,11 +1397,12 @@ export default function ElectrolitosPage() {
       className="wrap"
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
+      <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
+
       {/* Header */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./electrolitos.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Electrolitos y gases
         </h1>
@@ -1398,7 +1410,7 @@ export default function ElectrolitosPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
@@ -1408,7 +1420,7 @@ export default function ElectrolitosPage() {
           <br />
           <span style={{ opacity: 0.6 }}>
             {/* humor negro */}
-            {"// el laboratorio ya te odia — al menos que sirva de algo"}
+            {"El laboratorio ya te odia — al menos que sirva de algo"}
           </span>
         </p>
       </div>
@@ -1416,7 +1428,7 @@ export default function ElectrolitosPage() {
       {/* Paciente */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PACIENTE
+          <span className="dot" /> Paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -1430,11 +1442,11 @@ export default function ElectrolitosPage() {
             <label
               htmlFor="fld-weight"
               className="mono"
-              style={{ color: "var(--text-2)", fontSize: "0.7rem" }}
+              style={{ color: "var(--text-2)", fontSize: "0.82rem" }}
             >
               Peso (kg)
             </label>
-            <input
+            <InputDecimal
               id="fld-weight"
               type="text"
               inputMode="decimal"
@@ -1458,7 +1470,7 @@ export default function ElectrolitosPage() {
           >
             <span
               className="mono"
-              style={{ color: "var(--text-2)", fontSize: "0.7rem" }}
+              style={{ color: "var(--text-2)", fontSize: "0.82rem" }}
             >
               Sexo
             </span>
@@ -1478,7 +1490,7 @@ export default function ElectrolitosPage() {
                     className="mono"
                     style={{
                       padding: "0.35rem 0.9rem",
-                      fontSize: "0.7rem",
+                      fontSize: "0.82rem",
                       fontWeight: 600,
                       background: isActive ? "var(--accent)" : "var(--bg-1)",
                       color: isActive ? "#000" : "var(--text-2)",
@@ -1496,12 +1508,12 @@ export default function ElectrolitosPage() {
           </div>
           <p
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", opacity: 0.7 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", }}
           >
             {/* TBW = peso × (0.6 M / 0.5 F) */}
-            {"// TBW estimado: peso × 0.6 (M) / 0.5 (F)"}
+            {"TBW estimado: peso × 0.6 (M) / 0.5 (F)"}
             <br />
-            {"// usa el paciente activo (barra superior) — editar aquí lo actualiza"}
+            Usa el paciente activo (barra superior) — editar aquí lo actualiza
           </p>
         </div>
       </div>
@@ -1510,7 +1522,7 @@ export default function ElectrolitosPage() {
       <div style={{ display: "grid", gap: "1rem", marginBottom: "1rem" }}>
         <div className="panel">
           <div className="panel-header">
-            <span className="dot" /> ELECTROLITOS
+            <span className="dot" /> Electrolitos
           </div>
           <div
             className="panel-body"
@@ -1548,7 +1560,7 @@ export default function ElectrolitosPage() {
 
         <div className="panel">
           <div className="panel-header">
-            <span className="dot" /> GASES ARTERIALES
+            <span className="dot" /> Gases arteriales
           </div>
           <div
             className="panel-body"
@@ -1570,7 +1582,7 @@ export default function ElectrolitosPage() {
       {showCalcs && (
         <div className="panel" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> CÁLCULOS
+            <span className="dot" /> Cálculos
           </div>
           <div
             className="panel-body"
@@ -1638,10 +1650,8 @@ export default function ElectrolitosPage() {
               alignItems: "center",
               gap: "0.4rem",
               color: "var(--red)",
-              fontSize: "0.65rem",
+              fontSize: "0.82rem",
               fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
               marginBottom: "0.6rem",
             }}
           >
@@ -1665,10 +1675,8 @@ export default function ElectrolitosPage() {
               alignItems: "center",
               gap: "0.4rem",
               color: "var(--accent)",
-              fontSize: "0.65rem",
+              fontSize: "0.82rem",
               fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
               marginBottom: "0.6rem",
             }}
           >
@@ -1696,7 +1704,7 @@ export default function ElectrolitosPage() {
                     alignItems: "center",
                     gap: "0.4rem",
                     color: "var(--text-1)",
-                    fontSize: "0.75rem",
+                    fontSize: "0.9rem",
                     fontWeight: 500,
                   }}
                 >
@@ -1705,7 +1713,7 @@ export default function ElectrolitosPage() {
                 </span>
                 <span
                   className="mono"
-                  style={{ color: "var(--text-2)", fontSize: "0.62rem" }}
+                  style={{ color: "var(--text-2)", fontSize: "0.78rem" }}
                 >
                   {f.value}
                 </span>
@@ -1723,7 +1731,7 @@ export default function ElectrolitosPage() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -1731,9 +1739,9 @@ export default function ElectrolitosPage() {
         >
           Ingresa al menos un valor para comenzar el análisis.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
             {/* humor negro */}
-            {"// sin datos no hay diagnóstico — ni bueno ni malo"}
+            
           </span>
         </div>
       )}
@@ -1745,7 +1753,7 @@ export default function ElectrolitosPage() {
         className="btn btn-outline btn-sm"
         style={{ marginBottom: "1.5rem" }}
       >
-        limpiar campos
+        Limpiar campos
       </button>
 
       {/* Disclaimer */}
@@ -1753,17 +1761,16 @@ export default function ElectrolitosPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// rangos e interpretaciones de literatura aceptada · orientativos"}
+        {"Rangos e interpretaciones de literatura aceptada · orientativos"}
         <br />
-        {"// correlaciona con la clínica, la volemia y la tendencia del paciente"}
+        {"Correlaciona con la clínica, la volemia y la tendencia del paciente"}
         <br />
-        {"// la responsabilidad clínica final es del profesional"}
+        La responsabilidad clínica final es del profesional
       </p>
     </div>
   );

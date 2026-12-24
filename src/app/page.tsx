@@ -1,211 +1,128 @@
-"use client";
-
 import Link from "next/link";
-import { HeroSearch } from "@/components/HeroSearch";
+import { getProfile, getUser } from "@/lib/auth";
+import { CIFRAS, miles } from "@/lib/cifras";
+import { SIN_MURO } from "@/lib/acceso";
+import { MAS, type EnlaceNav } from "@/lib/nav";
+import { Icono } from "@/components/Icono";
+import { BotonBuscar, Recientes } from "@/components/Recientes";
 
-export default function Home() {
+export default async function Home() {
+  if (!SIN_MURO && !(await getUser())) return <Portada />;
+  return <Panel nombre={(await getProfile())?.display_name ?? null} />;
+}
+
+// ── Sin sesión: qué es, qué incluye y cómo entrar ───────────────────────────
+function Portada() {
+  const incluye = [
+    [`${miles(CIFRAS.farmacos)} fármacos`, "Dosis por población, preparación, farmacología, advertencias, embarazo y presentaciones."],
+    [`${CIFRAS.calculadoras} calculadoras`, "Infusión, anestésicos locales, sangrado permitido, electrolitos, vía aérea, riesgo y más."],
+    [`${CIFRAS.guias} guías y ${CIFRAS.algoritmos} algoritmos`, "Crisis de quirófano y vía aérea difícil, en pasos y con referencias."],
+    ["TCI / TIVA", "Simulación de propofol y remifentanilo con modelos farmacocinéticos publicados."],
+    ["Preoperatorio", "Escalas de riesgo en una sola hoja, con PDF, y lista de verificación de la OMS."],
+    ["Interacciones", "Compara dos o más fármacos con mecanismo y manejo."],
+  ];
   return (
     <div className="wrap">
-      {/* Hero */}
-      <section style={{ padding: "3.5rem 0 2.5rem" }}>
-        <div style={{ maxWidth: 620 }}>
-          <div className="prompt mono" style={{ marginBottom: "1.25rem" }}>
-            <b>$</b> whoami --verbose
-          </div>
+      <section className="portada">
+        <h1>Dosis, diluciones y cálculos para anestesia</h1>
+        <p>Referencia clínica para anestesiólogos y cuidados críticos, hecha por un anestesiólogo. Consulta la dosis, haz la cuenta y revisa la guía sin salir de la misma pantalla.</p>
+        <div className="acciones">
+          <Link href="/auth/signup" className="btn btn-fill">Crear cuenta gratis</Link>
+          <Link href="/auth/login" className="btn btn-outline">Iniciar sesión</Link>
+        </div>
+        <Link href="/codigo" className="fila-codigo" style={{ marginTop: "1.5rem" }}>
+          <Icono n="alerta" t={26} color="var(--red)" />
+          <span><strong>Código azul</strong><small>Dosis de crisis por peso y cronómetro. Abierto siempre, sin cuenta.</small></span>
+        </Link>
+      </section>
 
-          <h1
-            style={{
-              fontSize: "clamp(2.2rem, 5vw, 3.2rem)",
-              fontWeight: 800,
-              lineHeight: 1.1,
-              marginBottom: "0.75rem",
-              letterSpacing: "-0.03em",
-            }}
-          >
-            <span
-              style={{
-                background: "linear-gradient(135deg, var(--accent), var(--cyan))",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              DEC
-            </span>
-          </h1>
-
-          <p style={{ color: "var(--text-1)", fontSize: "1.1rem", fontWeight: 300, marginBottom: "0.35rem" }}>
-            Diluciones, Dosis & Cálculos Anestésicos
-          </p>
-          <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", marginBottom: "0.2rem" }}>
-            Enciclopedia clínica para el anestesiólogo que prefiere calcular antes que adivinar.
-          </p>
-          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.66rem", opacity: 0.55 }}>
-            {'// "más o menos 2 cc" no es una dosis, y nadie firma la hoja por ti'}
-          </p>
-
-          <HeroSearch />
-
-          <div style={{ display: "flex", gap: "0.5rem", marginTop: "1.5rem", flexWrap: "wrap" }}>
-            <Link href="/farmacos" className="btn btn-fill">Explorar fármacos →</Link>
-            <Link href="/calculadoras" className="btn btn-outline">Calculadoras ⌘</Link>
-          </div>
+      <section className="seccion">
+        <h2 className="titulo-grupo">Qué incluye tu cuenta</h2>
+        <div className="rejilla">
+          {incluye.map(([t, d]) => (
+            <div key={t} className="tarjeta" style={{ pointerEvents: "none" }}>
+              <span className="tarjeta-titulo">{t}</span>
+              <span className="tarjeta-texto">{d}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Stats reales */}
-      <section style={{ marginBottom: "2.25rem" }}>
-        <div className="stat-grid">
-          <Stat n="1047" label="fármacos" />
-          <Stat n="63" label="herramientas clínicas" />
-          <Stat n="57" label="categorías" />
-          <Stat n="246" label="con calc. de infusión" />
-        </div>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.55rem", textAlign: "right", marginTop: "0.35rem", opacity: 0.4 }}
-        >
-          * verificadas contra literatura reciente — la firma en la hoja de anestesia sigue siendo tuya
-        </p>
-      </section>
-
-      {/* Nuevo esta semana */}
-      <section style={{ marginBottom: "2.5rem" }}>
-        <div className="prompt mono" style={{ marginBottom: "0.75rem" }}>
-          <b>$</b> git log --since=&quot;1 week&quot;
-        </div>
-        <div className="panel">
-          <div className="panel-header">
-            <span className="dot" /> NUEVO ESTA SEMANA
-          </div>
-          <div className="panel-body" style={{ display: "grid", gap: "0.55rem" }}>
-            <NewItem href="/codigo" tag="CRISIS" text="Modo quirófano / código azul: dosis de crisis por peso, protocolos en pasos y timer de código" />
-            <NewItem href="/situacion" tag="BUSCAR" text="Búsqueda por situación: '¿qué hago si…?' → pasos + fármaco + dosis + guía enlazada" />
-            <NewItem href="/checklist" tag="SEGUR" text="Checklist quirúrgico OMS (3 fases) + timers de re-dosificación de antibiótico" />
-            <NewItem href="/valoracion" tag="VALOR" text="Valoración preanestésica con escalas de riesgo (RCRI, ARISCAT, Caprini, Gupta, SORT) + PDF" />
-            <NewItem href="/tci" tag="TCI" text="Calculadora TCI/TIVA: propofol y remifentanilo con modelos PK poblacionales citados (Schnider, Minto…)" />
-            <NewItem href="/eeg" tag="EEG" text="Firmas EEG en el DSA por anestésico (propofol, ketamina, dexmed, sevo…) con espectrograma" />
-          </div>
-        </div>
-      </section>
-
-      {/* Accesos destacados */}
-      <section style={{ marginBottom: "2.5rem" }}>
-        <div className="prompt mono" style={{ marginBottom: "0.75rem" }}>
-          <b>$</b> ls /herramientas
-        </div>
-        <div className="feat-grid">
-          <CodeAccess />
-          <Access href="/situacion" icon="🔎" title="Búsqueda por situación" desc="¿Qué hago si…? — hipotensión, laringoespasmo, LAST, anafilaxia. Pasos + dosis + guía en un toque." />
-          <Access href="/checklist" icon="✅" title="Checklist OMS + timers" desc="Verificación quirúrgica en 3 fases + timers de re-dosis de antibiótico por vida media." />
-          <Access href="/tci" icon="💉" title="TCI / TIVA" desc="Infusión objetivo-controlada: propofol (Schnider/Marsh/Eleveld) + remifentanilo (Minto/Eleveld). Modelos PK citados." />
-          <Access href="/calculadoras" icon="🧮" title="Calculadoras" desc="MAC, riesgo cardíaco, MABL, fluidoterapia, QTc, reversión NM… 19 en total." />
-          <Access href="/algoritmos" icon="🌀" title="Algoritmos de crisis" desc="Vía aérea (RSI, DSI, Vortex, CICO) + PeRLS. Ayudas cognitivas para el código azul." />
-          <Access href="/guias" icon="📋" title="Guías clínicas" desc="Anafilaxia, HPP, hipertermia maligna, sepsis, tormenta tiroidea… 27 protocolos." />
-          <Access href="/eeg" icon="🧠" title="Firmas EEG (DSA)" desc="Reconoce el patrón del espectrograma por anestésico y ajusta la profundidad." />
-          <Access href="/interacciones" icon="⚠️" title="Interacciones" desc="Verificador multi-fármaco. Antes de mezclar, pregunta." />
-          <Access href="/farmacos" icon="💊" title="Catálogo" desc="893 fármacos con dosis, farmacología, presentaciones y calc. de infusión." />
-        </div>
-      </section>
-
-      {/* Features */}
-      <section style={{ marginBottom: "3rem" }}>
-        <div className="prompt mono" style={{ marginBottom: "0.75rem" }}>
-          <b>$</b> cat /etc/features
-        </div>
-        <div className="feat-grid">
-          <Feat tag="DB" title="893 Fármacos" desc="Anestésicos, vasoactivos, antibióticos, antivirales, oncológicos, biológicos, antídotos. Todo lo que buscas a las 3 AM sin tener que despertar al staff." />
-          <Feat tag="PK" title="Farmacología completa" desc="Mecanismo, T½, Vd, aclaramiento, metabolismo, ajustes por IRC e IH. Para dosificar con la cabeza, no con el pulso." />
-          <Feat tag="ADV" title="Advertencias FDA" desc="Efectos adversos por severidad y sistema, black box, categoría de embarazo y lactancia. Lo que el prospecto esconde en letra 4." />
-          <Feat tag="CALC" title="Calculadoras de infusión" desc="246 fármacos con calculadora bidireccional: dosis ⇄ mL/h, dilución estándar y la concentración resultante a la vista." />
-          <Feat tag="ICU" title="Quirófano y UCI" desc="Diseñado por un anestesiólogo para uso real. No por alguien que cree que la norepinefrina es un Pokémon." />
-          <Feat tag="SYNC" title="Web · iOS · iPadOS · watch" desc="Mismo dato en todas partes, revalidación automática. Sin esperar la revisión de la App Store para un cambio de dosis." />
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <section style={{ marginBottom: "3rem" }}>
-        <div className="panel">
-          <div className="panel-header">
-            <span className="dot" style={{ background: "var(--amber)", boxShadow: "0 0 6px var(--amber)" }} /> AVISO CLÍNICO
-          </div>
-          <div className="panel-body">
-            <p className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.8 }}>
-              DEC es una herramienta de apoyo a la decisión clínica. No sustituye el juicio profesional, la lectura del inserto, ni la supervisión de un staff que ya pasó por esto 10,000 veces. La app calcula; el médico decide y responde. Verifica siempre dosis, dilución y vía antes de tocar al paciente — porque el que firma la hoja de anestesia eres tú, no el servidor.
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-function Stat({ n, label }: { n: string; label: string }) {
-  return (
-    <div>
-      <div className="mono" style={{ color: "var(--accent)", fontSize: "1.6rem", fontWeight: 700 }}>{n}</div>
-      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.62rem", marginTop: "0.15rem" }}>{label}</div>
-    </div>
-  );
-}
-
-function NewItem({ href, tag, text }: { href: string; tag: string; text: string }) {
-  return (
-    <Link href={href} style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", textDecoration: "none" }} className="card-interactive-inline">
-      <span className="tag tag-accent mono">{tag}</span>
-      <span style={{ color: "var(--text-1)", fontSize: "0.75rem", lineHeight: 1.5 }}>{text}</span>
-    </Link>
-  );
-}
-
-function Access({ href, icon, title, desc }: { href: string; icon: string; title: string; desc: string }) {
-  return (
-    <Link href={href} className="card-interactive" style={{ textDecoration: "none", color: "inherit", display: "block", background: "var(--bg-2)", border: "1px solid var(--border)", padding: "1rem" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.4rem" }}>
-        <span style={{ fontSize: "1.3rem" }}>{icon}</span>
-        <span style={{ color: "var(--text-0)", fontSize: "0.9rem", fontWeight: 700 }}>{title}</span>
-      </div>
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.66rem", lineHeight: 1.6 }}>{desc}</p>
-    </Link>
-  );
-}
-
-function CodeAccess() {
-  // Acceso destacado con acento de urgencia (rojo) al Modo Quirófano.
-  return (
-    <Link
-      href="/codigo"
-      className="card-interactive"
-      style={{
-        textDecoration: "none",
-        color: "inherit",
-        display: "block",
-        background: "var(--bg-2)",
-        border: "1px solid var(--red)",
-        borderLeft: "3px solid var(--red)",
-        padding: "1rem",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.4rem" }}>
-        <span style={{ fontSize: "1.3rem" }}>🚨</span>
-        <span style={{ color: "var(--red)", fontSize: "0.9rem", fontWeight: 800, letterSpacing: "0.02em" }}>
-          Código azul
-        </span>
-      </div>
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.66rem", lineHeight: 1.6 }}>
-        Modo quirófano: dosis de crisis por peso, protocolos en pasos y timer de código. Glanceable en la tablet.
+      <p className="aviso seccion">
+        <strong>Hoy es gratis.</strong> En el futuro DEC podría ser de pago, en todo o en parte. Si eso cambia, te
+        avisaremos antes y nunca se te cobrará sin tu aceptación. <Link href="/pro" style={{ color: "var(--accent)" }}>Más detalles</Link>
       </p>
-    </Link>
+      <p className="nota seccion">
+        Para profesionales de la salud. DEC es una referencia de apoyo: no diagnostica ni sustituye el juicio clínico, la
+        ficha técnica oficial ni los protocolos de tu institución. <Link href="/legal/aviso-medico" style={{ color: "var(--accent)" }}>Aviso médico</Link>
+      </p>
+    </div>
   );
 }
 
-function Feat({ tag, title, desc }: { tag: string; title: string; desc: string }) {
+// ── Con sesión: buscar primero, después las herramientas por momento ────────
+function Panel({ nombre }: { nombre: string | null }) {
+  const momentos: { titulo: string; enlaces: EnlaceNav[] }[] = [
+    {
+      titulo: "Antes",
+      enlaces: [
+        ...MAS[0].enlaces,
+        { href: "/calculadoras/antropometria", label: "Antropometría", desc: "IMC, peso ideal, magro y volemia", icono: "paciente" },
+      ],
+    },
+    {
+      titulo: "Durante",
+      enlaces: [
+        { href: "/calculadora", label: "Infusión", desc: "De dosis a mL/h y al revés", icono: "gota" },
+        { href: "/tci", label: "TCI / TIVA", desc: "Propofol y remifentanilo por objetivo", icono: "onda" },
+        { href: "/calculadoras", label: "Calculadoras", desc: `${CIFRAS.calculadoras} cálculos perioperatorios`, icono: "calcular" },
+      ],
+    },
+    {
+      titulo: "Si algo va mal",
+      enlaces: [
+        MAS[1].enlaces[0],
+        { href: "/guias", label: "Guías clínicas", desc: `${CIFRAS.guias} crisis y situaciones`, icono: "guia" },
+        { href: "/algoritmos", label: "Algoritmos", desc: "Vía aérea y reanimación", icono: "algoritmo" },
+      ],
+    },
+    {
+      titulo: "Consultar",
+      enlaces: [
+        { href: "/farmacos", label: "Fármacos", desc: `${miles(CIFRAS.farmacos)} fichas en ${CIFRAS.categorias} categorías`, icono: "farmaco" },
+        ...MAS[1].enlaces.slice(1),
+      ],
+    },
+  ];
   return (
-    <div style={{ padding: "1rem" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.4rem" }}>
-        <span className="tag tag-accent mono">{tag}</span>
-        <span style={{ color: "var(--text-0)", fontSize: "0.85rem", fontWeight: 600 }}>{title}</span>
+    <div className="wrap pagina">
+      <h1 className="titulo-grupo" style={{ fontSize: "1.35rem" }}>
+        {nombre ? `Hola, ${nombre.trim().split(/\s+/)[0]}. ` : ""}¿Qué necesitas?
+      </h1>
+      <section className="seccion">
+        <BotonBuscar>Buscar fármaco, cálculo o guía</BotonBuscar>
+        <Link href="/codigo" className="fila-codigo">
+          <Icono n="alerta" t={26} color="var(--red)" />
+          <span><strong>Código azul</strong><small>Dosis de crisis por peso, pasos y cronómetro</small></span>
+        </Link>
+      </section>
+      <Recientes />
+      <div className="momentos seccion">
+        {momentos.map((m) => (
+          <section key={m.titulo}>
+            <h2 className="titulo-grupo" style={{ marginBottom: "0.2rem" }}>{m.titulo}</h2>
+            {m.enlaces.map((e) => (
+              <Link key={e.href} href={e.href} className="mas-item">
+                <Icono n={e.icono} color="var(--accent)" />
+                <span>{e.label}<small>{e.desc}</small></span>
+              </Link>
+            ))}
+          </section>
+        ))}
       </div>
-      <p style={{ color: "var(--text-2)", fontSize: "0.75rem", lineHeight: 1.6 }}>{desc}</p>
+      <p className="nota">
+        DEC es gratis hoy; en el futuro podría ser de pago y te avisaríamos antes. <Link href="/pro" style={{ color: "var(--accent)" }}>Detalles</Link>
+      </p>
     </div>
   );
 }

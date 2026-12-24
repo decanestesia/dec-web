@@ -20,7 +20,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Intubación de secuencia diferida (DSI) — Algoritmo — DEC",
+  title: "Intubación de secuencia diferida (DSI) — Algoritmo",
   description:
     "Algoritmo de intubación de secuencia diferida (DSI, Weingart): ketamina 1–1.5 mg/kg IV como procedimiento de sedación para preoxigenar al paciente agitado que no tolera preoxigenación, luego parálisis e intubación. Indicaciones, dosis exactas, ventajas frente a RSI y precauciones. Ann Emerg Med 2015.",
   openGraph: {
@@ -55,8 +55,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -83,9 +83,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -104,7 +102,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -139,7 +137,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -151,7 +149,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -161,7 +159,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -195,10 +193,10 @@ function Step({
           {n}
         </span>
         <div>
-          <div style={{ color: "var(--text-0)", fontSize: "0.9rem", fontWeight: 700, marginBottom: "0.3rem" }}>
+          <div style={{ color: "var(--text-0)", fontSize: "0.95rem", fontWeight: 700, marginBottom: "0.3rem" }}>
             {title}
           </div>
-          <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+          <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
         </div>
       </div>
     </div>
@@ -211,31 +209,24 @@ function Step({
 export default function DSIPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/algoritmos" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /algoritmos
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat dsi.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Intubación de secuencia diferida (DSI)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           delayed sequence intubation · ketamina disociativa · preoxigenar antes de paralizar
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// no es intubar más tarde: es preoxigenar primero al que no se dejaba preoxigenar"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
-          <span className="tag tag-muted">VÍA AÉREA</span>
+          <span className="tag tag-accent">Algoritmo</span>
+          <span className="tag tag-muted">Vía aérea</span>
           <span className="tag tag-muted">WEINGART 2015</span>
           <span className="tag tag-muted">ANN EMERG MED</span>
         </div>
@@ -331,11 +322,11 @@ export default function DSIPage() {
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
             <div
               className="mono"
-              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700, letterSpacing: "0.02em" }}
+              style={{ color: "var(--accent)", fontSize: "1rem", fontWeight: 700 }}
             >
               Ketamina 1–1.5 mg/kg IV (bolo lento)
             </div>
-            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.72rem", lineHeight: 1.7 }}>
+            <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.7 }}>
               Dosis disociativa · mantiene ventilación espontánea y reflejos
               <br />
               Ej.: paciente de 80 kg → 80–120 mg IV
@@ -400,7 +391,7 @@ export default function DSIPage() {
           evitar succinilcolina en hiperpotasemia, quemaduras/denervación subaguda, riesgo de
           hipertermia maligna).
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Miller&apos;s Anesthesia, 9.ª ed. — Neuromuscular Blocking Agents.
           </span>
         </Callout>
@@ -489,7 +480,7 @@ export default function DSIPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Weingart SD, Trueger NS, Wong N, Scofi J, Singh N, Rudolph SS. Delayed Sequence Intubation: A Prospective Observational Study. Ann Emerg Med 2015;65(4):349-355.</li>
           <li>Weingart SD, Levitan RM. Preoxygenation and Prevention of Desaturation During Emergency Airway Management. Ann Emerg Med 2012;59(3):165-175.</li>
@@ -503,19 +494,19 @@ export default function DSIPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y pasos de literatura aceptada (Weingart, Ann Emerg Med 2015/2012; Miller; Stoelting)"}
+          {"Dosis y pasos de literatura aceptada (Weingart, Ann Emerg Med 2015/2012; Miller; Stoelting)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// la 'D' es de diferida, no de dormido: la ketamina calma, no ventila por él"}
+          {"La 'D' es de diferida, no de dormido: la ketamina calma, no ventila por él"}
           <br />
-          {"// prepara la RSI antes del bolo; el paciente decide cuándo se convierte"}
+          Prepara la RSI antes del bolo; el paciente decide cuándo se convierte
         </p>
-        <Link href="/algoritmos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más algoritmos
-        </Link>
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
+      </Link>
       </footer>
     </div>
   );

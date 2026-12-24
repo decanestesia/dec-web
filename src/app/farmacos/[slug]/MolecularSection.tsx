@@ -152,7 +152,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
   return (
     <div className="panel">
       <div className="panel-header">
-        <span className="dot" /> DATOS MOLECULARES
+        <span className="dot" /> Datos moleculares
       </div>
       <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
         {/* Top row: 2D drawing + facts. Flex con wrap: en móvil (≤~375px) la
@@ -199,7 +199,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "#888",
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     pointerEvents: "none",
                   }}
                 >
@@ -216,11 +216,11 @@ export function MolecularSection({ drugName, molecular }: Props) {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "#888",
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     pointerEvents: "none",
                   }}
                 >
-                  // sin render 2D
+                  Sin render 2D
                 </div>
               )}
             </div>
@@ -233,7 +233,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
                 <span
                   style={{
                     color: "var(--text-0)",
-                    fontSize: "0.95rem",
+                    fontSize: "1rem",
                     fontWeight: 600,
                     fontFamily: "var(--font-mono, ui-monospace, monospace)",
                   }}
@@ -258,7 +258,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
               <KV label="Peso molecular">
                 <span
                   className="mono"
-                  style={{ color: "var(--text-0)", fontSize: "0.78rem" }}
+                  style={{ color: "var(--text-0)", fontSize: "0.9rem" }}
                 >
                   {molecular.molecular_weight.toFixed(2)} g/mol
                 </span>
@@ -273,14 +273,14 @@ export function MolecularSection({ drugName, molecular }: Props) {
                       className="mono"
                       style={{
                         color: "var(--text-0)",
-                        fontSize: "0.78rem",
+                        fontSize: "0.9rem",
                       }}
                     >
                       {molecular.logp.toFixed(2)}
                     </span>
                     <span
                       className="tag tag-accent"
-                      style={{ fontSize: "0.55rem" }}
+                      style={{ fontSize: "0.78rem" }}
                     >
                       {logpInterp.label}
                     </span>
@@ -289,7 +289,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
                     className="mono"
                     style={{
                       color: "var(--text-3)",
-                      fontSize: "0.6rem",
+                      fontSize: "0.78rem",
                       marginTop: "0.2rem",
                       lineHeight: 1.4,
                     }}
@@ -304,7 +304,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
               <KV label="pKa">
                 <span
                   className="mono"
-                  style={{ color: "var(--text-0)", fontSize: "0.78rem" }}
+                  style={{ color: "var(--text-0)", fontSize: "0.9rem" }}
                 >
                   {molecular.pka.toFixed(2)}
                   {molecular.pka_type && (
@@ -312,7 +312,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
                       style={{
                         color: "var(--text-3)",
                         marginLeft: "0.4rem",
-                        fontSize: "0.7rem",
+                        fontSize: "0.82rem",
                       }}
                     >
                       ({molecular.pka_type})
@@ -326,7 +326,7 @@ export function MolecularSection({ drugName, molecular }: Props) {
               <KV label="Unión a proteínas">
                 <span
                   className="mono"
-                  style={{ color: "var(--text-0)", fontSize: "0.78rem" }}
+                  style={{ color: "var(--text-0)", fontSize: "0.9rem" }}
                 >
                   {molecular.protein_binding}
                 </span>
@@ -348,17 +348,16 @@ export function MolecularSection({ drugName, molecular }: Props) {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
-                letterSpacing: "0.08em",
+                fontSize: "0.78rem",
                 marginBottom: "0.2rem",
               }}
             >
-              SOLUBILIDAD
+              Solubilidad
             </div>
             <div
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.78rem",
+                fontSize: "0.9rem",
                 lineHeight: 1.5,
               }}
             >
@@ -380,19 +379,18 @@ export function MolecularSection({ drugName, molecular }: Props) {
               style={{
                 cursor: "pointer",
                 color: "var(--text-3)",
-                fontSize: "0.6rem",
-                letterSpacing: "0.08em",
+                fontSize: "0.78rem",
                 userSelect: "none",
               }}
             >
-              IDENTIFICADORES QUÍMICOS
+              Identificadores químicos
             </summary>
             <div
               style={{
                 display: "grid",
                 gap: "0.4rem",
                 marginTop: "0.5rem",
-                fontSize: "0.65rem",
+                fontSize: "0.82rem",
               }}
             >
               {molecular.smiles && (
@@ -417,15 +415,14 @@ export function MolecularSection({ drugName, molecular }: Props) {
               rel="noopener noreferrer"
               className="mono"
               style={{
-                fontSize: "0.6rem",
+                fontSize: "0.78rem",
                 color: "var(--accent)",
                 textDecoration: "none",
                 padding: "0.25rem 0.5rem",
                 border: "1px solid var(--accent)",
-                letterSpacing: "0.05em",
               }}
             >
-              ver en pubchem ↗
+              Ver en PubChem ↗
             </a>
           </div>
         )}
@@ -454,9 +451,7 @@ function KV({
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          fontSize: "0.78rem",
           minWidth: 90,
         }}
       >
@@ -474,8 +469,7 @@ function Identifier({ label, value }: { label: string; value: string }) {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          letterSpacing: "0.08em",
+          fontSize: "0.78rem",
           marginBottom: "0.15rem",
         }}
       >
@@ -488,7 +482,7 @@ function Identifier({ label, value }: { label: string; value: string }) {
           color: "var(--text-1)",
           background: "var(--bg-1)",
           padding: "0.3rem 0.5rem",
-          fontSize: "0.62rem",
+          fontSize: "0.78rem",
           wordBreak: "break-all",
           border: "1px solid var(--border)",
         }}

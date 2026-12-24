@@ -80,8 +80,8 @@ const RISK_BY_SCORE: Record<0 | 1 | 2 | 3 | 4, number> = {
 // ------------------------------------------------------------
 // Interpretación / estrategia de profilaxis
 // Estratificación pragmática de las guías de consenso NVPO:
-//   riesgo bajo (0–1)    → medidas basales; no siempre profilaxis
-//   riesgo moderado (2)  → 1–2 intervenciones antieméticas
+//   riesgo bajo (0)      → medidas basales; no siempre profilaxis
+//   riesgo medio (1–2)   → 1–2 intervenciones antieméticas
 //   riesgo alto (3–4)    → ≥ 2 intervenciones + abordaje multimodal
 // ------------------------------------------------------------
 type RiskLevel = "low" | "moderate" | "high";
@@ -95,7 +95,7 @@ interface Interpretation {
 }
 
 function interpret(score: number): Interpretation {
-  if (score <= 1) {
+  if (score === 0) {
     return {
       level: "low",
       band: "Riesgo bajo",
@@ -105,10 +105,10 @@ function interpret(score: number): Interpretation {
         "Reducir el riesgo basal (anestesia regional cuando sea posible, evitar/limitar opioides y anestésicos volátiles, hidratación adecuada). La profilaxis farmacológica sistemática suele no estar indicada; considerar 1 antiemético en casos seleccionados.",
     };
   }
-  if (score === 2) {
+  if (score <= 2) {
     return {
       level: "moderate",
-      band: "Riesgo moderado",
+      band: "Riesgo medio",
       color: "var(--amber)",
       interventions: "1–2 intervenciones",
       strategy:
@@ -162,25 +162,17 @@ export default function ApfelClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./apfel.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>Score de Apfel</h1>
         <p
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           riesgo de náusea y vómito postoperatorio (NVPO) — 4 factores
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el estómago del paciente no leyó tu plan anestésico"}
-          </span>
         </p>
       </div>
 
@@ -228,7 +220,7 @@ export default function ApfelClient() {
                     }`,
                     background: active ? "var(--accent)" : "transparent",
                     color: active ? "#000" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     lineHeight: 1,
                   }}
@@ -240,7 +232,7 @@ export default function ApfelClient() {
                   <span
                     style={{
                       color: active ? "var(--text-0)" : "var(--text-1)",
-                      fontSize: "0.85rem",
+                      fontSize: "0.95rem",
                       fontWeight: 600,
                     }}
                   >
@@ -248,9 +240,9 @@ export default function ApfelClient() {
                   </span>
                   <span
                     className="mono"
-                    style={{ color: "var(--text-3)", fontSize: "0.58rem" }}
+                    style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
                   >
-                    {"// " + f.hint}
+                    {f.hint}
                   </span>
                 </span>
 
@@ -258,7 +250,7 @@ export default function ApfelClient() {
                   className="mono"
                   style={{
                     color: active ? "var(--accent)" : "var(--text-3)",
-                    fontSize: "0.8rem",
+                    fontSize: "0.9rem",
                     fontWeight: 700,
                     whiteSpace: "nowrap",
                   }}
@@ -274,7 +266,7 @@ export default function ApfelClient() {
       {/* ==================== RESULTADO ==================== */}
       <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> RESULTADO
+          <span className="dot" /> Resultado
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           {/* Score + riesgo grande */}
@@ -298,9 +290,7 @@ export default function ApfelClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -334,9 +324,7 @@ export default function ApfelClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
@@ -380,7 +368,7 @@ export default function ApfelClient() {
                   style={{
                     color: interpretation.color,
                     fontWeight: 700,
-                    fontSize: "0.85rem",
+                    fontSize: "0.95rem",
                   }}
                 >
                   {interpretation.band}
@@ -388,7 +376,7 @@ export default function ApfelClient() {
                 <span
                   className="mono"
                   style={{
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     padding: "0.1rem 0.4rem",
                     background: "var(--bg-3)",
                     color: "var(--text-2)",
@@ -403,7 +391,7 @@ export default function ApfelClient() {
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -422,7 +410,7 @@ export default function ApfelClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          reiniciar factores
+          Reiniciar factores
         </button>
       </div>
 
@@ -449,9 +437,7 @@ export default function ApfelClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.6rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                       }}
                     >
@@ -476,7 +462,7 @@ export default function ApfelClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-0)",
                           fontWeight: 700,
                           whiteSpace: "nowrap",
@@ -488,7 +474,7 @@ export default function ApfelClient() {
                         className="mono"
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.76rem",
+                          fontSize: "0.9rem",
                           color: it.color,
                           fontWeight: 700,
                           whiteSpace: "nowrap",
@@ -499,7 +485,7 @@ export default function ApfelClient() {
                       <td
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.74rem",
+                          fontSize: "0.9rem",
                           color: "var(--text-1)",
                           whiteSpace: "nowrap",
                         }}
@@ -509,7 +495,7 @@ export default function ApfelClient() {
                       <td
                         style={{
                           padding: "0.5rem 0.7rem",
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                           color: "var(--text-2)",
                         }}
                       >
@@ -528,20 +514,20 @@ export default function ApfelClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// probabilidad aproximada de NVPO en las primeras 24 h postoperatorias"}
+          {"Probabilidad aproximada de NVPO en las primeras 24 h postoperatorias"}
           <br />
-          {"// riesgo poblacional del modelo — el paciente concreto puede diferir"}
+          {"Riesgo poblacional del modelo — el paciente concreto puede diferir"}
         </div>
       </div>
 
       {/* ==================== NOTAS CLÍNICAS ==================== */}
       <div className="panel" style={{ marginBottom: "1.25rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -549,7 +535,7 @@ export default function ApfelClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -582,7 +568,7 @@ export default function ApfelClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1.25rem",
         }}
@@ -595,42 +581,21 @@ export default function ApfelClient() {
         cross-validations between two centers. Anesthesiology.
         1999;91(3):693-700.
         <br />
+        Gan TJ, Jin Z, Ayad S, et al. Fifth Consensus Guidelines for the Management of Postoperative Nausea and Vomiting: Executive Summary. Anesth Analg 2026;143(3):497-513. PMID 41237407 · doi:10.1213/ane.0000000000007816 (estratos 0 / 1–2 / ≥ 3).
+        <br />
         Gan TJ, Belani KG, Bergese S, et al. Fourth Consensus Guidelines for the
         Management of Postoperative Nausea and Vomiting. Anesth Analg.
         2020;131(2):411-448.
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
-          textAlign: "center",
-          lineHeight: 1.7,
-        }}
-      >
-        {"// score de Apfel — riesgo poblacional de literatura aceptada, no destino"}
-        <br />
-        {"// no sustituye el juicio clínico ni la valoración individual del paciente"}
-        <br />
-        {"// el antiemético llega tarde si esperas a ver el resultado del score"}
-      </p>
+      
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );

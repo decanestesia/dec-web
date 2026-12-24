@@ -10,7 +10,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Enfoque Vortex (CICO) — Algoritmo de vía aérea — DEC",
+  title: "Enfoque Vortex (CICO) — Algoritmo de vía aérea",
   description:
     "Ayuda cognitiva Vortex para crisis de vía aérea: tres líneas de vida no jerárquicas (mascarilla facial, dispositivo supraglótico, tubo endotraqueal), máximo 3 intentos por línea, cinco optimizaciones, green zone y transición a CICO/eFONA. Chrimes 2016, DAS 2015, ASA 2022.",
   openGraph: {
@@ -52,10 +52,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
       <h2
         className="mono"
         style={{
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
           color: "var(--accent)",
           margin: 0,
           paddingBottom: "0.4rem",
@@ -69,9 +67,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             marginTop: "0.4rem",
-            opacity: 0.7,
           }}
         >
           {note}
@@ -100,9 +97,7 @@ function DataTable({ table }: { table: RefTable }) {
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -156,10 +151,10 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", flexShrink: 0 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", flexShrink: 0 }}>
           {c.icon}
         </span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65 }}>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>
           {children}
         </div>
       </div>
@@ -189,9 +184,8 @@ function LifelineCard({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             margin: "0 0 0.25rem",
-            opacity: 0.75,
           }}
         >
           {subtitle}
@@ -213,9 +207,7 @@ function LifelineCard({
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.62rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
+                fontSize: "0.78rem",
                 flexShrink: 0,
                 maxWidth: "42%",
               }}
@@ -225,7 +217,7 @@ function LifelineCard({
             <span
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.78rem",
+                fontSize: "0.9rem",
                 textAlign: "right",
                 lineHeight: 1.5,
               }}
@@ -249,19 +241,12 @@ export default function VortexPage() {
       style={{ paddingTop: "1.75rem", paddingBottom: "3rem", maxWidth: 860, margin: "0 auto" }}
     >
       {/* Migas */}
-      <Link
-        href="/guias"
-        className="mono"
-        style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}
-      >
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <div style={{ margin: "1rem 0 1.5rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat vortex-cico.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Enfoque Vortex (CICO)
         </h1>
@@ -269,20 +254,15 @@ export default function VortexPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.4rem",
             lineHeight: 1.7,
           }}
         >
           ayuda cognitiva · tres líneas de vida · máx. 3 intentos · green zone · eFONA
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el vórtice no tiene jerarquía; el reloj de la SpO₂ sí"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
+          <span className="tag tag-accent">Algoritmo</span>
           <span className="tag tag-muted">Chrimes 2016</span>
           <span className="tag tag-muted">DAS 2015</span>
           <span className="tag tag-muted">ASA 2022</span>
@@ -298,7 +278,7 @@ export default function VortexPage() {
         jerárquicas. Cuando las tres fallan pese a optimización, se declara{" "}
         <b>CICO</b> y se ejecuta un acceso quirúrgico frontal del cuello (eFONA) sin
         más demora.{" "}
-        <span className="mono" style={{ fontSize: "0.68rem" }}>
+        <span className="mono" style={{ fontSize: "0.82rem" }}>
           Chrimes N. Br J Anaesth 2016;117(Suppl 1):i20-i27.
         </span>
       </Callout>
@@ -306,10 +286,10 @@ export default function VortexPage() {
       {/* ==================== CONCEPTO ==================== */}
       <SectionHeader
         label="1 · El modelo del vórtice"
-        note="// el objetivo es oxigenar, no ganar la discusión sobre qué dispositivo prefieres"
+        note="El objetivo es oxigenar, no ganar la discusión sobre qué dispositivo prefieres"
       />
 
-      <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+      <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
         Imagina un embudo. El <b>anillo exterior</b> (borde del vórtice) es la{" "}
         <b>green zone</b>: oxigenación alveolar lograda por al menos una línea de vida.
         Es una zona de seguridad relativa donde el tiempo se detiene: puedes pensar,
@@ -353,7 +333,7 @@ export default function VortexPage() {
       {/* ==================== LÍNEAS DE VIDA ==================== */}
       <SectionHeader
         label="2 · Las tres líneas de vida (no jerárquicas)"
-        note="// no hay orden fijo: usa la que tenga más probabilidad de oxigenar en TU contexto"
+        note="No hay orden fijo: usa la que tenga más probabilidad de oxigenar en TU contexto"
       />
 
       <Callout variant="info">
@@ -414,10 +394,10 @@ export default function VortexPage() {
       {/* ==================== CINCO OPTIMIZACIONES ==================== */}
       <SectionHeader
         label="3 · Las cinco optimizaciones (por línea)"
-        note="// cada nuevo intento cambia una variable; repetir idéntico no es un intento, es una pérdida de tiempo"
+        note="Cada nuevo intento cambia una variable; repetir idéntico no es un intento, es una pérdida de tiempo"
       />
 
-      <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+      <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
         Dentro de cada línea, el Vortex fuerza a revisar cinco categorías de
         optimización antes de abandonarla. Son el checklist mental que convierte un
         intento repetido en un intento <b>distinto</b> y con más probabilidad de éxito.
@@ -463,7 +443,7 @@ export default function VortexPage() {
         parálisis. En crisis, considerar rocuronio a dosis alta (1.2 mg/kg) para
         condiciones rápidas y completas.
         <br />
-        <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-3)" }}>
+        <span className="mono" style={{ fontSize: "0.82rem", color: "var(--text-3)" }}>
           Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827.
         </span>
       </Callout>
@@ -471,7 +451,7 @@ export default function VortexPage() {
       {/* ==================== CICO / eFONA ==================== */}
       <SectionHeader
         label="4 · Centro del vórtice: CICO → eFONA"
-        note="// declarar CICO no es rendirse: es el paso que salva. El único error irreversible es el retraso."
+        note="Declarar CICO no es rendirse: es el paso que salva. El único error irreversible es el retraso."
       />
 
       <Callout variant="danger">
@@ -483,8 +463,8 @@ export default function VortexPage() {
         aérea superior después de declarar CICO.
       </Callout>
 
-      <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
-        La técnica recomendada por DAS 2015 para el adulto es la{" "}
+      <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+        La técnica recomendada por la DAS (2015 y 2025) para el adulto es la{" "}
         <b>cricotiroidotomía quirúrgica con bisturí (scalpel-bougie-tube)</b>: bisturí,
         bougie y tubo. Es la técnica más fiable y enseñable en el paciente que ya está
         anestesiado y no se oxigena.
@@ -507,11 +487,11 @@ export default function VortexPage() {
             [
               "3 · Localizar",
               "Palpar membrana cricotiroidea (laryngeal handshake).",
-              "Si no palpable (cuello impalpable): incisión vertical de 8–10 cm y disección.",
+              "DAS 2025: si es impalpable o no se evaluó antes de inducir, incisión vertical de piel de 8–10 cm y disección roma (por defecto).",
             ],
             [
               "4 · Incidir",
-              "Incisión transversa en la membrana cricotiroidea.",
+              "Punción transversa en la membrana cricotiroidea.",
               "Rotar hoja del bisturí 90°; mantener la vía abierta.",
             ],
             [
@@ -526,14 +506,13 @@ export default function VortexPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: Frerk C, et al. DAS guidelines for management of unanticipated difficult
         intubation in adults 2015. Br J Anaesth 2015;115(6):827-848 (técnica
-        scalpel-bougie-tube). · vortexapproach.org (Chrimes N).
+        scalpel-bougie-tube). · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (incisión). · vortexapproach.org (Chrimes N).
       </p>
 
       <Callout variant="warn">
@@ -543,7 +522,7 @@ export default function VortexPage() {
         conciencia situacional). El Vortex existe para romper ese bucle: tres líneas,
         tres intentos, luego el centro.
         <br />
-        <span className="mono" style={{ fontSize: "0.68rem", color: "var(--text-3)" }}>
+        <span className="mono" style={{ fontSize: "0.82rem", color: "var(--text-3)" }}>
           Cook TM, et al. NAP4. Br J Anaesth 2011;106(5):617-631.
         </span>
       </Callout>
@@ -551,10 +530,10 @@ export default function VortexPage() {
       {/* ==================== GREEN ZONE / REPLANEO ==================== */}
       <SectionHeader
         label="5 · Green zone: recuperar la oxigenación y replanear"
-        note="// en cuanto oxigenes, deja de improvisar y empieza a decidir"
+        note="En cuanto oxigenes, deja de improvisar y empieza a decidir"
       />
 
-      <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+      <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
         En cuanto <b>cualquier</b> línea logre oxigenación alveolar, has salido de la
         espiral y estás en la <b>green zone</b>. Ahí el objetivo cambia de{" "}
         <b>rescatar</b> a <b>decidir</b>. No sigas escalando por inercia: estabiliza,
@@ -586,7 +565,7 @@ export default function VortexPage() {
       {/* ==================== RESUMEN ==================== */}
       <SectionHeader
         label="6 · Resumen operativo"
-        note="// lo que cabe en una tarjeta pegada al carro de vía aérea difícil"
+        note="Lo que cabe en una tarjeta pegada al carro de vía aérea difícil"
       />
 
       <DataTable
@@ -612,12 +591,13 @@ export default function VortexPage() {
           margin: "0 0 1.5rem",
           paddingLeft: "1.1rem",
           color: "var(--text-2)",
-          fontSize: "0.66rem",
+          fontSize: "0.82rem",
           lineHeight: 1.9,
         }}
       >
         <li>Chrimes N. The Vortex: a universal &apos;high-acuity implementation tool&apos; for emergency airway management. Br J Anaesth 2016;117(Suppl 1):i20-i27.</li>
         <li>vortexapproach.org — The Vortex Approach (Chrimes N). Recurso de la ayuda cognitiva y las tres líneas de vida.</li>
+        <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
         <li>Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
         <li>Apfelbaum JL, et al. 2022 ASA Practice Guidelines for Management of the Difficult Airway. Anesthesiology 2022;136(1):31-81.</li>
         <li>Cook TM, Woodall N, Frerk C. Major complications of airway management in the UK (NAP4). Br J Anaesth 2011;106(5):617-631.</li>
@@ -635,22 +615,21 @@ export default function VortexPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             lineHeight: 1.8,
-            opacity: 0.65,
             textAlign: "center",
           }}
         >
-          {"// estructura y umbrales de literatura aceptada (Chrimes 2016 · DAS 2015 · ASA 2022)"}
+          {"Estructura y umbrales de literatura aceptada (Chrimes 2016 · DAS 2015 y 2025 · ASA 2022)"}
           <br />
-          {"// ayuda cognitiva educativa — no sustituye entrenamiento, simulacro ni protocolo institucional"}
+          {"Ayuda cognitiva educativa — no sustituye entrenamiento, simulacro ni protocolo institucional"}
           <br />
-          {"// el eFONA se aprende con las manos antes de necesitarlo, no leyendo esto a las 3am"}
+          El eFONA se aprende con las manos antes de necesitarlo, no leyendo esto a las 3am
         </p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
-          <Link href="/guias" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
-            ← más guías
-          </Link>
+          <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
         </div>
       </footer>
     </div>

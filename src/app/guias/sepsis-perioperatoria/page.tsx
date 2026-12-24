@@ -5,7 +5,7 @@ import Link from "next/link";
 // Guía de referencia — SEPSIS Y SHOCK SÉPTICO PERIOPERATORIO
 // Server Component (referencia estática, sin estado).
 // EXACTITUD CLÍNICA: dosis, umbrales y objetivos tomados de la
-// Surviving Sepsis Campaign 2021 y literatura aceptada. Cada
+// Surviving Sepsis Campaign 2026 y literatura aceptada. Cada
 // tabla/callout cita su fuente (Vancouver breve). NO inventar cifras.
 // Fuentes primarias:
 //  - Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis
@@ -19,13 +19,13 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Sepsis y shock séptico perioperatorio — Guía clínica · DEC",
+  title: "Sepsis y shock séptico perioperatorio — Guía clínica",
   description:
-    "Referencia perioperatoria de sepsis y shock séptico según Surviving Sepsis Campaign 2021: paquete de la 1.ª hora (lactato, hemocultivos, antibiótico precoz), cristaloides 30 mL/kg, vasopresores para PAM ≥ 65 (noradrenalina, vasopresina 0.03 U/min, adrenalina), reevaluación dinámica de fluidos, control del foco, hidrocortisona 200 mg/día y manejo anestésico del paciente séptico.",
+    "Referencia perioperatoria de sepsis y shock séptico según Surviving Sepsis Campaign 2026: paquete de la 1.ª hora (lactato, hemocultivos, antibiótico precoz), cristaloides 30 mL/kg, vasopresores para PAM ≥ 65 (noradrenalina, vasopresina 0.03 U/min, adrenalina), reevaluación dinámica de fluidos, control del foco, hidrocortisona 200 mg/día y manejo anestésico del paciente séptico.",
   openGraph: {
     title: "Sepsis y shock séptico perioperatorio — Guía clínica · DEC",
     description:
-      "Paquete de la 1.ª hora, objetivos hemodinámicos, vasopresores, corticoides y manejo anestésico del paciente séptico. Surviving Sepsis Campaign 2021.",
+      "Paquete de la 1.ª hora, objetivos hemodinámicos, vasopresores, corticoides y manejo anestésico del paciente séptico. Surviving Sepsis Campaign 2026.",
     type: "article",
   },
 };
@@ -54,8 +54,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -82,9 +82,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -103,7 +101,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -138,7 +136,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -150,7 +148,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -160,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -173,31 +171,24 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function SepsisPerioperatoriaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat sepsis-perioperatoria.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Sepsis y shock séptico perioperatorio
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           paquete de la 1.ª hora · objetivos PAM ≥ 65 · vasopresores · corticoides · control del foco · manejo anestésico
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// en sepsis el reloj es un vasopresor: cada hora de retraso pesa"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
-          <span className="tag tag-muted">SSC 2021</span>
+          <span className="tag tag-accent">Referencia</span>
+          <span className="tag tag-muted">SSC 2026</span>
           <span className="tag tag-muted">Sepsis-3</span>
           <span className="tag tag-muted">Miller</span>
         </div>
@@ -218,28 +209,31 @@ export default function SepsisPerioperatoriaPage() {
           La Surviving Sepsis Campaign agrupa las intervenciones de reanimación inicial en un paquete
           que debe <b>iniciarse en la primera hora</b> desde el reconocimiento de la sepsis o shock
           séptico (tiempo cero = triaje en urgencias o, en el intraoperatorio, el momento de la
-          sospecha clínica). No es un checklist secuencial: las medidas se ejecutan en paralelo.
+          sospecha clínica). La SSC 2026 da una recomendación por intervención en lugar de un paquete
+          nuevo; aquí se conserva como guion práctico. No es un checklist secuencial: las medidas se ejecutan en paralelo.
         </P>
         <Table
           headers={["#", "Intervención", "Detalle"]}
           rows={[
             ["1", "Medir lactato", "Basal; repetir en 2–4 h si estaba elevado (> 2 mmol/L) para guiar la reanimación."],
-            ["2", "Hemocultivos ANTES de antibióticos", "Al menos 2 sets, siempre que no retrase el antibiótico > 45 min."],
-            ["3", "Antibiótico de amplio espectro", "IV precoz: idealmente en < 1 h en shock séptico y sepsis con shock probable."],
+            ["2", "Hemocultivos, idealmente antes del antibiótico", "Al menos 2 sets, lo antes posible y sin retrasar el antibiótico (la SSC 2021 fijaba un máximo de 45 min)."],
+            ["3", "Antibiótico de amplio espectro", "IV inmediato, idealmente en < 1 h, en shock séptico posible, probable o definido y en sepsis probable o definida sin shock."],
             ["4", "Cristaloides 30 mL/kg", "Si hipotensión o lactato ≥ 4 mmol/L. Iniciar en < 3 h; empezar de inmediato."],
-            ["5", "Vasopresores", "Si la hipotensión persiste durante o tras el volumen, para PAM ≥ 65 mmHg."],
+            ["5", "Vasopresores", "Si la hipotensión persiste tras el bolo (a la vez que el volumen si el shock es inestable), para PAM ≥ 65 mmHg; 60–65 en ≥ 65 años."],
           ]}
         />
-        <Src>Evans L, et al. Surviving Sepsis Campaign 2021. Crit Care Med 2021;49(11):e1063-e1143.</Src>
+        <Src>Prescott HC, et al. SSC 2026. Crit Care Med 2026;54(4):725-812. PMID 41869847 · doi:10.1097/ccm.0000000000007075 · Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143. PMID 34605781 · doi:10.1097/ccm.0000000000005337</Src>
         <Callout variant="danger">
-          <b>Antibiótico precoz.</b> En <b>shock séptico</b> (y sepsis con alta probabilidad de shock),
-          administrar antimicrobiano de amplio espectro <b>en la primera hora</b>. Cada hora de retraso
+          <b>Antibiótico precoz.</b> En <b>shock séptico</b> posible, probable o definido, y en{" "}
+          <b>sepsis probable o definida</b> sin shock, administrar antimicrobiano de amplio espectro{" "}
+          <b>en la primera hora</b> (SSC 2026, recomendación fuerte). Cubrir multirresistentes o
+          anaerobios solo si hay factores de riesgo; sin antifúngico empírico de rutina. Cada hora de retraso
           se asocia a mayor mortalidad. No demorar por conseguir todos los cultivos: extraer
           hemocultivos primero <b>solo si no retrasa</b> el antibiótico &gt; 45 min.
         </Callout>
         <Callout variant="warn">
-          En sepsis <b>sin</b> shock y con probabilidad de infección incierta, la SSC 2021 permite una
-          evaluación rápida (hasta 3 h) para decidir infección vs. no infección antes del antibiótico,
+          En sepsis <b>posible sin</b> shock, la SSC 2026 sugiere una evaluación rápida y, si persiste la
+          sospecha de infección, antibiótico en las <b>3 h</b> siguientes a la primera sospecha,
           buscando estrechar el uso empírico. La duda razonable no aplica al shock: ahí se trata ya.
         </Callout>
       </Section>
@@ -247,47 +241,52 @@ export default function SepsisPerioperatoriaPage() {
       {/* ========================================================= */}
       <Section n="02" title="Reanimación con fluidos">
         <P>
-          Ante hipoperfusión inducida por sepsis, la SSC 2021 recomienda administrar al menos{" "}
-          <b>30 mL/kg de cristaloide IV</b> en las primeras 3 horas (SSC 2021: recomendación débil,
-          evidencia de baja certeza para la cifra exacta; se mantiene como umbral operativo). El
+          Ante hipoperfusión inducida por sepsis, la SSC 2026 sugiere administrar al menos{" "}
+          <b>30 mL/kg de cristaloide IV</b> en las primeras 3 horas (recomendación condicional,
+          certeza baja), reevaluando a menudo para no quedarse corto ni pasarse. Se usa el peso real;
+          con <b>IMC &gt; 30</b>, el peso ajustado o ideal. El
           cristaloide es el fluido de <b>primera línea</b>; se sugieren{" "}
           <b>cristaloides balanceados</b> (Ringer lactato, Plasma-Lyte) sobre suero salino 0.9% para
           reducir la carga de cloro.
         </P>
         <Table
-          headers={["Parámetro", "Recomendación SSC 2021", "Nota"]}
+          headers={["Parámetro", "Recomendación", "Nota"]}
           accentCol={1}
           rows={[
             ["Fluido de 1.ª línea", "Cristaloide", "Coloides sintéticos (almidones) contraindicados."],
             ["Tipo de cristaloide", "Balanceado > salino 0.9%", "Menos acidosis hiperclorémica y lesión renal."],
-            ["Bolo inicial", "≥ 30 mL/kg en las 1.as 3 h", "Si hipotensión o lactato ≥ 4 mmol/L."],
+            ["Bolo inicial", "≥ 30 mL/kg en las 1.as 3 h", "Si hipotensión o lactato ≥ 4 mmol/L. Peso ajustado o ideal si IMC > 30 (SSC 2026)."],
             ["Albúmina", "Considerar si grandes volúmenes de cristaloide", "Sugerida como añadido, no de rutina."],
             ["Almidones (HES)", "NO usar", "Mayor lesión renal y mortalidad."],
           ]}
         />
-        <Src>Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143. · SMART/SPLIT (balanceados).</Src>
+        <Src>Prescott HC, et al. SSC 2026. Crit Care Med 2026;54(4):725-812. PMID 41869847 · doi:10.1097/ccm.0000000000007075 · Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143. PMID 34605781 · doi:10.1097/ccm.0000000000005337 (balanceados, albúmina, almidones, PVC, lactato)</Src>
         <Callout variant="warn">
           <b>Reevaluación dinámica, no estática.</b> Tras el bolo inicial, guiar la fluidoterapia con
           medidas <b>dinámicas</b> de respuesta a volumen —elevación pasiva de piernas, variación de
           presión de pulso (VPP) / volumen sistólico (VVS), respuesta del gasto a un bolo— en lugar de
           PVC o PAM aisladas. La SSC 2021 desaconseja usar PVC como objetivo único. Guiar la
           reanimación hacia el <b>aclaramiento / normalización del lactato</b> como criterio dinámico:
-          remedir a las <b>2–4 h</b> y perseguir su descenso como meta terapéutica de perfusión, junto
-          a una diuresis objetivo de <b>≥ 0.5 mL/kg/h</b>.
+          remedir a las <b>2–4 h</b> y perseguir su descenso como meta terapéutica de perfusión. La
+          SSC 2026 sugiere añadir el <b>tiempo de relleno capilar</b> como complemento.
         </Callout>
         <Callout variant="danger">
           El 30 mL/kg es un <b>punto de partida</b>, no una meta que perseguir a ciegas. En
           cardiopatía, disfunción de VD o SDRA, sobre-reanimar empeora el desenlace. Tras la fase
-          inicial, cada bolo adicional debe justificarse por respuesta demostrada a volumen.
+          inicial, cada bolo adicional debe justificarse por respuesta demostrada a volumen. Superada la
+          fase aguda, la SSC 2026 sugiere la <b>retirada activa de líquido</b> (diuréticos y, si no
+          bastan, ultrafiltración).
         </Callout>
       </Section>
 
       {/* ========================================================= */}
       <Section n="03" title="Vasopresores y objetivo de PAM">
         <P>
-          Si la hipotensión persiste durante o tras la reanimación con fluidos, iniciar vasopresor con
-          objetivo de <b>PAM ≥ 65 mmHg</b>. La SSC 2021 recomienda <b>noradrenalina como agente de
-          primera línea</b>. No sobre-objetivar la PAM: apuntar por encima de 65 mmHg no aporta
+          Si la hipotensión persiste tras el bolo inicial, iniciar vasopresor; en el shock inestable puede
+          darse a la vez que el volumen, caso a caso. Objetivo: <b>PAM ≥ 65 mmHg</b>; en{" "}
+          <b>≥ 65 años</b>, la SSC 2026 sugiere un rango inicial de <b>60–65 mmHg</b>. Se usa <b>noradrenalina como agente de
+          primera línea</b>; con disfunción cardíaca, la SSC 2026 acepta noradrenalina o adrenalina
+          como primer vasopresor. No sobre-objetivar la PAM: apuntar por encima de 65 mmHg no aporta
           beneficio y aumenta las arritmias.
         </P>
         <Table
@@ -307,7 +306,7 @@ export default function SepsisPerioperatoriaPage() {
             [
               "Añadir 3.º",
               "Adrenalina",
-              "Añadir si PAM no se alcanza con NA + vasopresina (o en disfunción miocárdica).",
+              "Añadir si la PAM no se alcanza con NA + vasopresina. Con disfunción cardíaca puede ser el primer vasopresor (SSC 2026).",
             ],
             [
               "Inotrópico",
@@ -318,47 +317,50 @@ export default function SepsisPerioperatoriaPage() {
         />
         <Src>Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143.</Src>
         <Callout variant="info">
-          <b>Objetivo de presión.</b> PAM inicial <b>≥ 65 mmHg</b>. Objetivos más altos (p. ej.
+          <b>Objetivo de presión.</b> PAM inicial <b>≥ 65 mmHg</b> (60–65 en ≥ 65 años, SSC 2026). Objetivos más altos (p. ej.
           80–85 mmHg) no mejoran la mortalidad global (ensayo SEPSISPAM) y aumentan la fibrilación
           auricular; individualizar solo en HTA crónica no controlada.
           <br />
-          <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-3)" }}>
+          <span className="mono" style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
             Asfar P, et al. SEPSISPAM. N Engl J Med 2014;370:1583-1593.
           </span>
         </Callout>
         <Callout variant="ok">
           <b>Vía y arranque precoz.</b> La noradrenalina puede iniciarse por <b>vía periférica</b>{" "}
           (idealmente vena gruesa proximal, corto plazo) para no retrasar el soporte mientras se
-          coloca acceso central. Iniciar el vasopresor <b>temprano</b>, incluso durante la reanimación
-          con fluidos, si la PAM es muy baja, restaura la presión de perfusión antes.
+          coloca acceso central. En shock inestable (hipotensión grave, mala perfusión), iniciarlo{" "}
+          <b>a la vez que el volumen</b>, caso a caso, restaura antes la presión de perfusión.
         </Callout>
         <Callout variant="warn">
           <b>Dopamina: no.</b> La SSC 2021 recomienda <b>no usar dopamina</b> como vasopresor de
           primera línea (mayor riesgo de arritmias frente a noradrenalina). Tampoco fenilefrina de
-          rutina salvo casos concretos (arritmia por NA, gasto alto con hipotensión).
+          rutina salvo casos concretos (arritmia por NA, gasto alto con hipotensión). La SSC 2026
+          desaconseja los <b>betabloqueantes</b> en el shock séptico y considera insuficiente la
+          evidencia sobre azul de metileno y midodrina.
         </Callout>
       </Section>
 
       {/* ========================================================= */}
-      <Section n="04" title="Corticoides en shock refractario">
+      <Section n="04" title="Corticoides en shock séptico">
         <P>
-          En <b>shock séptico con requerimiento vasopresor persistente</b>, la SSC 2021 sugiere añadir
-          <b> corticoides IV</b>. El régimen estándar es <b>hidrocortisona 200 mg/día</b>, típicamente
-          50 mg IV cada 6 h o en infusión continua. El umbral operativo habitual: shock que persiste
-          pese a fluidos y noradrenalina ≥ 0.25 µg/kg/min durante al menos 4 h.
+          En el <b>shock séptico</b>, la SSC 2026 sugiere <b>corticoides IV</b> (recomendación
+          condicional, certeza baja) y su enunciado ya no exige un requerimiento vasopresor
+          persistente. El régimen habitual es <b>hidrocortisona 200 mg/día</b>, 50 mg IV cada 6 h o en
+          infusión continua. Referencia para iniciarla: noradrenalina o adrenalina ≥ 0.25 µg/kg/min,
+          al menos 4 h después de empezar el vasopresor.
         </P>
         <Table
           headers={["Aspecto", "Detalle"]}
           rows={[
-            ["Indicación", "Shock séptico con vasopresor en curso pese a reanimación adecuada (shock refractario)."],
+            ["Indicación", "Shock séptico (SSC 2026, sugerencia condicional)."],
             ["Fármaco / dosis", "Hidrocortisona 200 mg/día IV — 50 mg c/6 h o infusión continua de 200 mg/24 h."],
-            ["Umbral típico", "Noradrenalina ≥ 0.25 µg/kg/min (o equivalente) durante ≥ 4 h."],
+            ["Umbral de referencia", "Noradrenalina o adrenalina ≥ 0.25 µg/kg/min, al menos 4 h después de iniciarla (SSC 2021)."],
             ["Retirada", "Suspender cuando ya no se precise vasopresor; no requiere descenso prolongado obligatorio."],
             ["Fludrocortisona", "Opcional (APROCCHSS usó 50 µg VO/día añadida); no imprescindible con hidrocortisona IV."],
           ]}
         />
         <Src>
-          Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143. · Annane D, et al. APROCCHSS.
+          Prescott HC, et al. SSC 2026. Crit Care Med 2026;54(4):725-812. PMID 41869847 · doi:10.1097/ccm.0000000000007075 · Evans L, et al. SSC 2021. Crit Care Med 2021;49(11):e1063-e1143. PMID 34605781 · doi:10.1097/ccm.0000000000005337 · Annane D, et al. APROCCHSS.
           N Engl J Med 2018;378:809-818. · Venkatesh B, et al. ADRENAL. N Engl J Med 2018;378:797-808.
         </Src>
         <Callout variant="warn">
@@ -416,11 +418,11 @@ export default function SepsisPerioperatoriaPage() {
             ],
             [
               "Ventilación",
-              "Estrategia protectora: Vt ≈ 6 mL/kg de peso ideal, presión meseta < 30 cmH₂O si SDRA asociado.",
+              "Con SDRA: Vt ≈ 6 mL/kg de peso ideal y presión meseta < 30 cmH₂O. Insuficiencia hipoxémica sin SDRA: Vt 6–8 mL/kg de peso ideal (SSC 2026).",
             ],
             [
               "Objetivos intra-op",
-              "Mantener PAM ≥ 65 mmHg, perfusión (diuresis, lactato), normotermia, normoglucemia (objetivo glucosa ≤ 180 mg/dL).",
+              "Mantener PAM ≥ 65 mmHg (60–65 en ≥ 65 años), perfusión (diuresis, lactato), normotermia, normoglucemia (objetivo glucosa ≤ 180 mg/dL).",
             ],
           ]}
         />
@@ -447,15 +449,16 @@ export default function SepsisPerioperatoriaPage() {
           headers={["Parámetro", "Valor", "Fuente"]}
           accentCol={1}
           rows={[
-            ["Cristaloide inicial", "≥ 30 mL/kg en las 1.as 3 h", "SSC 2021"],
-            ["Objetivo de PAM", "≥ 65 mmHg", "SSC 2021 / SEPSISPAM"],
+            ["Cristaloide inicial", "≥ 30 mL/kg en las 1.as 3 h", "SSC 2026"],
+            ["Objetivo de PAM", "≥ 65 mmHg · 60–65 en ≥ 65 años", "SSC 2026 / SEPSISPAM"],
             ["Vasopresor 1.ª línea", "Noradrenalina", "SSC 2021"],
             ["Vasopresina (añadir)", "0.03 U/min IV (dosis fija)", "SSC 2021"],
             ["Adrenalina", "3.er agente (añadir a NA + vasopresina)", "SSC 2021"],
-            ["Corticoide en shock refractario", "Hidrocortisona 200 mg/día IV", "SSC 2021 / APROCCHSS"],
-            ["Umbral de corticoide", "NA ≥ 0.25 µg/kg/min ≥ 4 h", "SSC 2021"],
+            ["Corticoide en shock séptico", "Hidrocortisona 200 mg/día IV", "SSC 2026 / APROCCHSS"],
+            ["Umbral de corticoide", "NA o adrenalina ≥ 0.25 µg/kg/min, ≥ 4 h tras iniciarla", "SSC 2021"],
             ["Lactato para bolo de fluidos", "≥ 4 mmol/L (o hipotensión)", "SSC 2021"],
-            ["Antibiótico en shock séptico", "< 1 h desde reconocimiento", "SSC 2021"],
+            ["Antibiótico en shock, o en sepsis probable o definida", "< 1 h desde el reconocimiento", "SSC 2026"],
+            ["Antibiótico en sepsis posible sin shock", "≤ 3 h desde la sospecha, si persiste", "SSC 2026"],
             ["Objetivo de glucemia", "< 180 mg/dL", "SSC 2021"],
             ["Ventilación (SDRA)", "Vt ≈ 6 mL/kg PI · meseta < 30 cmH₂O", "SSC 2021 / ARDSNet"],
           ]}
@@ -466,8 +469,9 @@ export default function SepsisPerioperatoriaPage() {
       <Section n="08" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
+          <li>Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026. Crit Care Med 2026;54(4):725-812. PMID 41869847 · doi:10.1097/ccm.0000000000007075</li>
           <li>Evans L, Rhodes A, Alhazzani W, et al. Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021. Crit Care Med 2021;49(11):e1063-e1143.</li>
           <li>Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315(8):801-810.</li>
           <li>Asfar P, Meziani F, Hamel JF, et al. High versus low blood-pressure target in patients with septic shock (SEPSISPAM). N Engl J Med 2014;370(17):1583-1593.</li>
@@ -480,21 +484,10 @@ export default function SepsisPerioperatoriaPage() {
 
       {/* Disclaimer con humor negro seco */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y objetivos de literatura aceptada (Surviving Sepsis Campaign 2021, Sepsis-3, Miller)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, protocolo institucional ni monitorización"}
-          <br />
-          {"// el paquete de la 1.ª hora se ejecuta en paralelo, no en fila india"}
-          <br />
-          {"// si dudas si es shock, ya perdiste tiempo: reanima y busca el foco"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

@@ -107,7 +107,7 @@ export interface Patient {
   centralLine?: boolean; // acceso venoso central (2)
   varicoseVeins?: boolean; // venas varicosas (1)
   ocpHrt?: boolean; // ACO / THR (1)
-  pregnancyPostpartum?: boolean; // embarazo o postparto <1 mes (1)
+  pregnancyPostpartum?: boolean; // embarazo o posparto <1 mes (1)
   strokeRecent?: boolean; // ACV <1 mes (5)
   spinalCordInjury?: boolean; // lesión medular aguda <1 mes (5)
   majorLowerJointArthroplasty?: boolean; // artroplastia electiva mayor de MI (5)
@@ -162,12 +162,19 @@ export function deriveWeights(p: Patient): DerivedWeights {
   if (w == null || w <= 0) {
     return { real: w ?? null, ideal: null, adjusted: null, lean: null, bmi: null, bsa: null };
   }
-  const ideal = h && h > 0 ? idealBodyWeight(h, p.sex) : null;
+  // Devine y Boer son fórmulas de ADULTO: en un niño dan 0, negativos o pesos
+  // absurdos. Sin edad, se exige talla de adulto (≥ 140 cm). Si no aplican,
+  // quedan en null y `weightOfType` cae al peso real.
+  const adulto =
+    h != null && (p.ageYears != null ? p.ageYears >= 14 && h >= 122 : h >= 140);
+  const ideal = adulto && h ? idealBodyWeight(h, p.sex) : null;
+  // La masa magra nunca supera al peso real (Boer lo hace en pacientes delgados).
+  const lean = adulto && h ? Math.min(leanBodyMass(w, h, p.sex), w) : null;
   return {
     real: w,
     ideal,
     adjusted: ideal != null ? adjustedBodyWeight(w, ideal) : null,
-    lean: h && h > 0 ? leanBodyMass(w, h, p.sex) : null,
+    lean: lean != null && lean > 0 ? lean : null,
     bmi: h && h > 0 ? bodyMassIndex(w, h) : null,
     bsa: h && h > 0 ? bodySurfaceArea(w, h) : null,
   };
@@ -385,7 +392,7 @@ export function caprini(p: Patient): CapriniResult {
   if (d.bmi != null && d.bmi > 25) pts += 1; // IMC >25
   if (p.legEdema) pts += 1; // piernas edematizadas
   if (p.varicoseVeins) pts += 1; // venas varicosas
-  if (p.pregnancyPostpartum) pts += 1; // embarazo / postparto
+  if (p.pregnancyPostpartum) pts += 1; // embarazo / posparto
   if (p.recurrentMiscarriage) pts += 1; // aborto espontáneo recurrente
   if (p.ocpHrt) pts += 1; // ACO / THR
   if (p.sepsisRecent) pts += 1; // sepsis <1 mes

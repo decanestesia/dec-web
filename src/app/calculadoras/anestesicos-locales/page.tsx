@@ -10,7 +10,7 @@ import AnestesicosLocalesClient from "./AnestesicosLocalesClient";
 
 export const metadata: Metadata = {
   title:
-    "Anestésicos locales — dosis máxima por peso (LAST) — DEC",
+    "Anestésicos locales — dosis máxima por peso (LAST)",
   description:
     "Calculadora de dosis máxima de anestésicos locales por peso para prevención de toxicidad sistémica (LAST): mg máximos y volumen (mL) por concentración. Lidocaína, bupivacaína, ropivacaína, mepivacaína, prilocaína — con y sin epinefrina. Reconocimiento de LAST y rescate con emulsión lipídica 20% (ASRA 2020).",
   openGraph: {

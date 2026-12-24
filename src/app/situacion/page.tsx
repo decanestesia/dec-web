@@ -11,9 +11,9 @@ import type { Metadata } from "next";
 import SituacionClient from "./SituacionClient";
 
 export const metadata: Metadata = {
-  title: "Búsqueda por situación — ¿qué hago si…? · DEC",
+  title: "Búsqueda por situación — ¿qué hago si…?",
   description:
-    "Buscador de acción rápida para el quirófano: escribe la situación crítica (hipotensión, laringoespasmo, bradicardia, desaturación, broncoespasmo, anafilaxia, hemorragia, despertar intraoperatorio, hipertermia maligna, LAST, NVPO, delirio de emergencia) y obtén los pasos inmediatos, el fármaco de primera línea con su dosis y el enlace a la guía y a la ficha del fármaco. Dosis de literatura aceptada (AHA 2020, ASRA, MHAUS, AAGBI, SAMBA).",
+    "Buscador de acción rápida para el quirófano: escribe la situación crítica (hipotensión, laringoespasmo, bradicardia, desaturación, broncoespasmo, anafilaxia, hemorragia, despertar intraoperatorio, hipertermia maligna, LAST, NVPO, delirio de emergencia) y obtén los pasos inmediatos, el fármaco de primera línea con su dosis y el enlace a la guía y a la ficha del fármaco. Dosis de literatura aceptada (AHA 2025, ASRA, MHAUS, AAGBI, SAMBA).",
   openGraph: {
     title: "Búsqueda por situación — ¿qué hago si…? · DEC",
     description:

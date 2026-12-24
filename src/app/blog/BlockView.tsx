@@ -16,7 +16,7 @@ export function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "p":
       return (
-        <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+        <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
           {block.text}
         </p>
       );
@@ -28,7 +28,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "ul":
       return (
-        <ul style={{ margin: "0 0 1rem", paddingLeft: "1.1rem", color: "var(--text-1)", fontSize: "0.88rem", lineHeight: 1.7 }}>
+        <ul style={{ margin: "0 0 1rem", paddingLeft: "1.1rem", color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.7 }}>
           {block.items.map((it, i) => (
             <li key={i} style={{ marginBottom: "0.4rem" }}>{it}</li>
           ))}
@@ -36,7 +36,7 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "ol":
       return (
-        <ol style={{ margin: "0 0 1rem", paddingLeft: "1.3rem", color: "var(--text-1)", fontSize: "0.88rem", lineHeight: 1.7 }}>
+        <ol style={{ margin: "0 0 1rem", paddingLeft: "1.3rem", color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.7 }}>
           {block.items.map((it, i) => (
             <li key={i} style={{ marginBottom: "0.4rem" }}>{it}</li>
           ))}
@@ -47,8 +47,8 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
           <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-            <span style={{ color: c.border, fontSize: "0.9rem" }}>{c.icon}</span>
-            <p style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65, margin: 0 }}>{block.text}</p>
+            <span style={{ color: c.border, fontSize: "0.95rem" }}>{c.icon}</span>
+            <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65, margin: 0 }}>{block.text}</p>
           </div>
         </div>
       );
@@ -59,7 +59,7 @@ export function BlockView({ block }: { block: Block }) {
           className="mono"
           style={{
             background: "var(--bg-2)", border: "1px solid var(--border)", padding: "0.85rem 1rem",
-            fontSize: "0.72rem", color: "var(--accent)", overflowX: "auto", margin: "0 0 1rem",
+            fontSize: "0.82rem", color: "var(--accent)", overflowX: "auto", margin: "0 0 1rem",
           }}
         >
           {block.text}
@@ -71,7 +71,7 @@ export function BlockView({ block }: { block: Block }) {
           className="mono"
           style={{
             borderLeft: "3px solid var(--accent)", paddingLeft: "1rem", margin: "1.25rem 0",
-            color: "var(--text-2)", fontSize: "0.85rem", fontStyle: "italic",
+            color: "var(--text-2)", fontSize: "0.95rem", fontStyle: "italic",
           }}
         >
           {block.text}
@@ -93,7 +93,7 @@ export function BlockView({ block }: { block: Block }) {
           {block.caption && (
             <figcaption
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.66rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
+              style={{ color: "var(--text-3)", fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
             >
               {block.caption}
             </figcaption>
@@ -107,7 +107,7 @@ export function BlockView({ block }: { block: Block }) {
             <thead>
               <tr style={{ background: "var(--bg-2)" }}>
                 {block.headers.map((h, i) => (
-                  <th key={i} className="mono" style={{ textAlign: "left", padding: "0.5rem 0.7rem", fontSize: "0.6rem", textTransform: "uppercase", letterSpacing: "0.06em", color: "var(--text-2)" }}>
+                  <th key={i} className="mono" style={{ textAlign: "left", padding: "0.5rem 0.7rem", fontSize: "0.78rem", color: "var(--text-2)" }}>
                     {h}
                   </th>
                 ))}
@@ -117,7 +117,7 @@ export function BlockView({ block }: { block: Block }) {
               {block.rows.map((row, ri) => (
                 <tr key={ri} style={{ borderTop: "1px solid var(--border)" }}>
                   {row.map((cell, ci) => (
-                    <td key={ci} style={{ padding: "0.5rem 0.7rem", fontSize: "0.76rem", color: ci === 0 ? "var(--text-0)" : "var(--text-1)", fontWeight: ci === 0 ? 600 : 400 }}>
+                    <td key={ci} style={{ padding: "0.5rem 0.7rem", fontSize: "0.9rem", color: ci === 0 ? "var(--text-0)" : "var(--text-1)", fontWeight: ci === 0 ? 600 : 400 }}>
                       {cell}
                     </td>
                   ))}

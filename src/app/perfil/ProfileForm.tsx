@@ -175,7 +175,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           className="mono"
           role="status"
           style={{
-            fontSize: "0.72rem",
+            fontSize: "0.82rem",
             margin: 0,
             color: feedback.kind === "ok" ? "var(--accent)" : "var(--red)",
           }}
@@ -201,7 +201,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           background: var(--accent);
           color: var(--bg-0);
           border: none;
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-weight: 600;
           font-family: inherit;
           letter-spacing: 0.02em;
@@ -223,11 +223,11 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           background: var(--bg-0);
           color: var(--text-2);
           border: 1px solid var(--border);
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           word-break: break-all;
         }
         :global(.profile-age) {
-          font-size: 0.68rem;
+          font-size: 0.82rem;
           color: var(--text-3);
           white-space: nowrap;
         }
@@ -254,13 +254,13 @@ function Field({
       {hint && <span className="profile-hint mono">{hint}</span>}
       <style jsx>{`
         :global(.profile-label) {
-          font-size: 0.6rem;
+          font-size: 0.78rem;
           letter-spacing: 0.08em;
           color: var(--text-3);
           font-weight: 600;
         }
         :global(.profile-hint) {
-          font-size: 0.62rem;
+          font-size: 0.78rem;
           color: var(--text-3);
           opacity: 0.75;
         }
@@ -324,7 +324,7 @@ function FieldText({
           background: var(--bg-0);
           color: var(--text-0);
           border: 1px solid var(--border);
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-family: inherit;
           width: 100%;
           transition: border-color 0.15s;
@@ -384,7 +384,7 @@ function FieldSelect({
           background: var(--bg-0);
           color: var(--text-0);
           border: 1px solid var(--border);
-          font-size: 0.82rem;
+          font-size: 0.9rem;
           font-family: inherit;
           width: 100%;
           cursor: pointer;

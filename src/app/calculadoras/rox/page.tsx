@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import RoxClient from "./RoxClient";
 
 export const metadata: Metadata = {
-  title: "Índice ROX — predicción de fracaso de CNAF/HFNC — DEC",
+  title: "Índice ROX — predicción de fracaso de CNAF/HFNC",
   description:
     "Calculadora del índice ROX = (SpO2/FiO2)/FR para estratificar el riesgo de intubación en pacientes con cánula nasal de alto flujo. Umbrales a 2, 6 y 12 h (Roca et al. 2016, 2019).",
   openGraph: {

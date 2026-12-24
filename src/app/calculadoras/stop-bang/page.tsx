@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import StopBangClient from "./StopBangClient";
 
 export const metadata: Metadata = {
-  title: "STOP-BANG — cribado de apnea obstructiva del sueño — DEC",
+  title: "STOP-BANG — cribado de apnea obstructiva del sueño",
   description:
     "Cuestionario STOP-BANG (8 ítems, 1 punto c/u) para estratificar el riesgo de apnea obstructiva del sueño (AOS). 0-2 bajo, 3-4 intermedio, 5-8 alto. Implicaciones perioperatorias: opioides, monitorización, CPAP (Chung F, Anesthesiology 2008).",
   openGraph: {

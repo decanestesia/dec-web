@@ -34,6 +34,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -81,7 +82,8 @@ const FORMULATIONS: Record<Formulation, FormulationInfo> = {
 
 // ------------------------------------------------------------
 // Cálculo de dosis de dantroleno
-//   Bolo inicial: 2.5 mg/kg IV
+//   Bolo: 2.5 mg/kg IV (MHAUS); EMHG 2024: 2–2.5 mg/kg de peso real,
+//   máx 300 mg por dosis, cada 10 min.
 //   Techo orientativo acumulado citado con frecuencia: ~10 mg/kg
 //   (puede superarse si persisten los signos — MHAUS/Miller).
 // ------------------------------------------------------------
@@ -95,6 +97,7 @@ interface DantroleneResult {
 }
 
 const BOLUS_MG_PER_KG = 2.5;
+const BOLUS_MAX_MG = 300; // tope por dosis, EMHG 2024
 const CUMULATIVE_MG_PER_KG = 10;
 
 function computeDantrolene(
@@ -102,7 +105,7 @@ function computeDantrolene(
   formulation: Formulation
 ): DantroleneResult {
   const info = FORMULATIONS[formulation];
-  const bolusMg = weightKg * BOLUS_MG_PER_KG;
+  const bolusMg = Math.min(weightKg * BOLUS_MG_PER_KG, BOLUS_MAX_MG);
   const cumulative10Mg = weightKg * CUMULATIVE_MG_PER_KG;
   return {
     weightKg,
@@ -142,11 +145,9 @@ export default function HipertermiaMalignaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -155,23 +156,12 @@ export default function HipertermiaMalignaClient() {
       style={{ paddingTop: "1.75rem", paddingBottom: "3rem", maxWidth: 860 }}
     >
       {/* Migas */}
-      <Link
-        href="/guias"
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.7rem",
-          textDecoration: "none",
-        }}
-      >
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <div style={{ margin: "1rem 0 1.5rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./hipertermia-maligna.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2 }}>
           Hipertermia maligna
         </h1>
@@ -179,17 +169,12 @@ export default function HipertermiaMalignaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.4rem",
             lineHeight: 1.7,
           }}
         >
           reconocimiento · manejo paso a paso · dantroleno por peso · complicaciones
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {"// la fiebre es tardía; el capnógrafo lo dice mucho antes que el termómetro"}
-          </span>
         </p>
       </div>
 
@@ -205,11 +190,11 @@ export default function HipertermiaMalignaClient() {
           className="panel-body"
           style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
         >
-          <span style={{ color: "var(--red)", fontSize: "0.9rem", flexShrink: 0 }}>
+          <span style={{ color: "var(--red)", fontSize: "0.95rem", flexShrink: 0 }}>
             ⛔
           </span>
           <div
-            style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65 }}
+            style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}
           >
             Crisis de HM = <b>emergencia anestésica</b>. Pide ayuda, pide el carro
             de HM y pide dantroleno de inmediato. La primera medida es{" "}
@@ -219,10 +204,9 @@ export default function HipertermiaMalignaClient() {
               className="mono"
               style={{
                 marginTop: "0.5rem",
-                fontSize: "0.72rem",
+                fontSize: "0.82rem",
                 color: "var(--red)",
                 fontWeight: 700,
-                letterSpacing: "0.03em",
               }}
             >
               Línea directa MHAUS (24 h, EUA/Canadá): 1-800-644-9737
@@ -236,7 +220,7 @@ export default function HipertermiaMalignaClient() {
       {/* ==================== 1 · RECONOCIMIENTO ==================== */}
       <SectionHeader
         label="1 · Reconocimiento"
-        note="// el signo más temprano y sensible es la hipercapnia que no cede con más ventilación minuto"
+        note="El signo más temprano y sensible es la hipercapnia que no cede con más ventilación minuto"
       />
 
       <DataTable
@@ -282,8 +266,8 @@ export default function HipertermiaMalignaClient() {
         }}
       />
       <RefLine>
-        Ref: MHAUS — Signs of an MH Event · Glahn KPE, et al. (EMHG). Br J Anaesth
-        2010;105:417 · Gropper MA, et al. Miller&apos;s Anesthesia 9.ª ed.
+        Ref: MHAUS — Signs of an MH Event · Glahn KPE, et al. (EMHG 2024). Br J Anaesth
+        2025;134(1):221-223. PMID 39482150 · doi:10.1016/j.bja.2024.09.022 · Gropper MA, et al. Miller&apos;s Anesthesia 9.ª ed.
       </RefLine>
 
       <Callout variant="warn">
@@ -295,7 +279,7 @@ export default function HipertermiaMalignaClient() {
       {/* ==================== 2 · GATILLANTES ==================== */}
       <SectionHeader
         label="2 · Agentes gatillantes y seguros"
-        note="// halogenados y succinilcolina disparan; casi todo lo demás es seguro"
+        note="Halogenados y succinilcolina disparan; casi todo lo demás es seguro"
       />
 
       <DataTable
@@ -324,7 +308,7 @@ export default function HipertermiaMalignaClient() {
       {/* ==================== 3 · MANEJO PASO A PASO ==================== */}
       <SectionHeader
         label="3 · Manejo paso a paso"
-        note="// suspender · dantroleno · hiperventilar · enfriar · corregir · vigilar"
+        note="Suspender · dantroleno · hiperventilar · enfriar · corregir · vigilar"
       />
 
       <StepList
@@ -340,35 +324,35 @@ export default function HipertermiaMalignaClient() {
             n: 2,
             title: "Hiperventilar con O₂ 100%",
             body:
-              "FiO₂ 1.0 a flujos altos (≥ 10 L/min). Aumenta la ventilación minuto para lavar el CO₂. Si es posible, coloca filtros de carbón activado en las ramas del circuito; no es indispensable retrasar el dantroleno por cambiar la máquina.",
+              "FiO₂ 1.0 a flujos altos (≥ 10 L/min). Hiperventila con 2–3 veces la ventilación minuto normal para lavar el CO₂. Retira el vaporizador y, si los hay, coloca filtros de carbón activado en ambas ramas; no pierdas tiempo cambiando la máquina.",
             color: "var(--cyan)",
           },
           {
             n: 3,
-            title: "DANTROLENO 2.5 mg/kg IV en bolo",
+            title: "Dantroleno 2–2.5 mg/kg IV en bolo",
             body:
-              "Bolo IV inicial de 2.5 mg/kg. Repite cada 5–10 min hasta que cedan los signos (↓ EtCO₂, ↓ rigidez, ↓ taquicardia, ↓ temperatura). A menudo se requiere hasta ~10 mg/kg y puede superarse esa cifra si los signos persisten. Usa la mini-calculadora de abajo.",
+              "Bolo IV inicial de 2.5 mg/kg (MHAUS) o 2–2.5 mg/kg de peso real, máx 300 mg por dosis (EMHG 2024). Repite cada 10 min hasta que cedan los signos (↓ EtCO₂, ↓ rigidez, ↓ taquicardia, ↓ temperatura). A menudo se requiere hasta ~10 mg/kg y puede superarse esa cifra si los signos persisten; en ese caso, reconsidera el diagnóstico. Usa la mini-calculadora de abajo.",
             color: "var(--accent)",
           },
           {
             n: 4,
             title: "Enfriamiento activo",
             body:
-              "Si T ≥ 39 °C: SSN 0.9% frío IV, hielo en ingles/axilas/cuello, lavados de cavidades con suero frío, mantas de enfriamiento. DETÉN el enfriamiento al llegar a ≈ 38 °C para evitar hipotermia por rebote.",
+              "Si T ≥ 39 °C: cristaloide frío IV (EMHG 2024: 2000–3000 mL a 4–8 °C en el adulto), hielo en ingles/axilas/cuello, lavados de cavidades con suero frío, mantas de enfriamiento. Detén el enfriamiento al llegar a ≈ 38 °C (MHAUS) o al bajar de 38.5 °C (EMHG 2024) para evitar hipotermia por rebote.",
             color: "var(--cyan)",
           },
           {
             n: 5,
             title: "Tratar hiperpotasemia y arritmias",
             body:
-              "HiperK: cloruro cálcico o gluconato (estabiliza membrana), insulina + glucosa, bicarbonato; considerar salbutamol; diálisis si es refractaria. Arritmias: tratar por hiperK/acidosis; antiarrítmicos estándar (amiodarona, lidocaína). EVITA bloqueantes de canales de calcio con dantroleno (colapso/hiperK).",
+              "HiperK: cloruro cálcico (gluconato si no hay), insulina + glucosa, agonista β₂ (salbutamol), bicarbonato; diálisis si es refractaria. Arritmias: corrige la hiperK y la acidosis; amiodarona o magnesio, y betabloqueante si persiste la taquicardia (EMHG 2024). EVITA bloqueantes de canales de calcio con dantroleno (colapso/hiperK).",
             color: "var(--amber)",
           },
           {
             n: 6,
             title: "Corregir acidosis",
             body:
-              "Guiada por gasometría. Bicarbonato de sodio para acidosis metabólica significativa. Mantén la hiperventilación para el componente respiratorio.",
+              "Guiada por gasometría. Bicarbonato de sodio si pH < 7.2 (EMHG 2024). Mantén la hiperventilación para el componente respiratorio.",
             color: "var(--amber)",
           },
           {
@@ -382,26 +366,25 @@ export default function HipertermiaMalignaClient() {
             n: 8,
             title: "Monitorizar y trasladar a UCI",
             body:
-              "Temperatura central, EtCO₂, gasometría seriada, K⁺, CK, coagulación (CID), mioglobina, láctico, diuresis. Traslada a UCI ≥ 24 h: la HM puede recrudecer. Notifica MHAUS y registra el caso; refiere a la familia para estudio (test de contractura / genético RYR1).",
+              "Temperatura central, EtCO₂, gasometría seriada, K⁺, CK, coagulación (CID), mioglobina, láctico, diuresis. Traslada a UCI ≥ 24 h: la HM puede recrudecer; si reaparecen los signos, nuevas dosis de 2–2.5 mg/kg cada 10 min. Notifica a MHAUS y registra el caso; refiere a la familia para estudio (test de contractura / genético RYR1).",
             color: "var(--text-2)",
           },
         ]}
       />
 
       <RefLine>
-        Ref: MHAUS — Emergency Therapy for MH · EMHG (Glahn KPE, et al. Br J
-        Anaesth 2010;105:417) · Miller&apos;s Anesthesia 9.ª ed.
+        Ref: MHAUS — Emergency Therapy for MH · EMHG 2024 (Glahn KPE, et al. Br J Anaesth 2025;134(1):221-223. PMID 39482150 · doi:10.1016/j.bja.2024.09.022) · Miller&apos;s Anesthesia 9.ª ed.
       </RefLine>
 
       {/* ==================== 4 · MINI-CALCULADORA DANTROLENO ==================== */}
       <SectionHeader
         label="4 · Dosis de dantroleno por peso"
-        note="// 2.5 mg/kg en bolo, repetible; techo orientativo ~10 mg/kg (superable si persisten los signos)"
+        note="2.5 mg/kg en bolo (máx 300 mg por dosis), cada 10 min; techo orientativo ~10 mg/kg (superable si persisten los signos)"
       />
 
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> CALCULADORA
+          <span className="dot" /> Calculadora
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           {/* Peso */}
@@ -409,7 +392,7 @@ export default function HipertermiaMalignaClient() {
             <label className="mono" style={labelStyle}>
               Peso (kg)
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -444,7 +427,7 @@ export default function HipertermiaMalignaClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.35rem",
-                    fontSize: "0.62rem",
+                    fontSize: "0.78rem",
                     cursor: "pointer",
                     border: "none",
                     background:
@@ -462,14 +445,14 @@ export default function HipertermiaMalignaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "0.35rem",
                 lineHeight: 1.6,
               }}
             >
               {FORMULATIONS[formulation].note}
               <br />
-              {"// reconstitución: "}
+              {"Reconstitución:"}
               {FORMULATIONS[formulation].reconstitution}
             </div>
           </div>
@@ -480,7 +463,7 @@ export default function HipertermiaMalignaClient() {
       {dose ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADO · {dose.weightKg.toFixed(0)} kg
+            <span className="dot" /> Resultado · {dose.weightKg.toFixed(0)} kg
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
             {/* Bolo inicial grande */}
@@ -489,13 +472,11 @@ export default function HipertermiaMalignaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
+                  fontSize: "0.78rem",
                   marginBottom: "0.25rem",
                 }}
               >
-                Bolo inicial · 2.5 mg/kg
+                Bolo inicial · 2.5 mg/kg (máx 300 mg)
               </div>
               <div className="calc-result" style={{ color: "var(--accent)" }}>
                 {dose.bolusMg.toFixed(0)} mg
@@ -504,13 +485,13 @@ export default function HipertermiaMalignaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.6rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.35rem",
                 }}
               >
                 ≈ {dose.vialsBolus} vial(es) de{" "}
-                {dose.formulation.mgPerVial} mg · repetir cada 5–10 min hasta
-                revertir signos
+                {dose.formulation.mgPerVial} mg · repetir cada 10 min hasta
+                revertir los signos
               </div>
             </div>
 
@@ -527,7 +508,7 @@ export default function HipertermiaMalignaClient() {
             >
               <span
                 className="mono"
-                style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+                style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
               >
                 Techo orientativo · 10 mg/kg
               </span>
@@ -537,7 +518,7 @@ export default function HipertermiaMalignaClient() {
                 style={{
                   color: "var(--amber)",
                   fontWeight: 700,
-                  fontSize: "0.95rem",
+                  fontSize: "1rem",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -547,7 +528,7 @@ export default function HipertermiaMalignaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-2)",
-                  fontSize: "0.72rem",
+                  fontSize: "0.82rem",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -558,12 +539,12 @@ export default function HipertermiaMalignaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "-0.4rem",
                 lineHeight: 1.6,
               }}
             >
-              {"// ~10 mg/kg es referencia, NO límite absoluto: puede superarse si persisten los signos (MHAUS/Miller)"}
+              {"~10 mg/kg es referencia, NO límite absoluto: puede superarse si persisten los signos (MHAUS). Si se supera, reconsidera el diagnóstico (EMHG 2024). Un adulto puede necesitar 1200 mg en total: pide más a farmacia pronto."}
             </div>
           </div>
         </div>
@@ -574,7 +555,7 @@ export default function HipertermiaMalignaClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -583,8 +564,8 @@ export default function HipertermiaMalignaClient() {
         >
           Ingresa el peso (0–250 kg) para calcular el bolo de dantroleno.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// pesos fuera de rango no computan"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Los pesos fuera de rango no se calculan"}
           </span>
         </div>
       )}
@@ -596,14 +577,14 @@ export default function HipertermiaMalignaClient() {
           onClick={() => setWeightText("")}
           className="btn btn-outline btn-sm"
         >
-          limpiar peso
+          Limpiar peso
         </button>
       </div>
 
       {/* Tabla de referencia rápida por peso */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> BOLO 2.5 mg/kg — REFERENCIA RÁPIDA
+          <span className="dot" /> Bolo de 2.5 mg/kg: referencia rápida
         </div>
         <div className="panel-body" style={{ padding: 0 }}>
           <div style={{ overflowX: "auto" }}>
@@ -624,9 +605,7 @@ export default function HipertermiaMalignaClient() {
                       style={{
                         textAlign: "left",
                         padding: "0.5rem 0.7rem",
-                        fontSize: "0.58rem",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
+                        fontSize: "0.78rem",
                         color: "var(--text-2)",
                         whiteSpace: "nowrap",
                       }}
@@ -638,7 +617,7 @@ export default function HipertermiaMalignaClient() {
               </thead>
               <tbody>
                 {[10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((kg) => {
-                  const bolus = kg * BOLUS_MG_PER_KG;
+                  const bolus = Math.min(kg * BOLUS_MG_PER_KG, BOLUS_MAX_MG);
                   const cum = kg * CUMULATIVE_MG_PER_KG;
                   return (
                     <tr
@@ -649,7 +628,7 @@ export default function HipertermiaMalignaClient() {
                         className="mono"
                         style={{
                           padding: "0.45rem 0.7rem",
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                           color: "var(--text-0)",
                           fontWeight: 600,
                         }}
@@ -660,7 +639,7 @@ export default function HipertermiaMalignaClient() {
                         className="mono"
                         style={{
                           padding: "0.45rem 0.7rem",
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                           color: "var(--accent)",
                           fontWeight: 700,
                         }}
@@ -671,7 +650,7 @@ export default function HipertermiaMalignaClient() {
                         className="mono"
                         style={{
                           padding: "0.45rem 0.7rem",
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                           color: "var(--text-1)",
                         }}
                       >
@@ -681,7 +660,7 @@ export default function HipertermiaMalignaClient() {
                         className="mono"
                         style={{
                           padding: "0.45rem 0.7rem",
-                          fontSize: "0.72rem",
+                          fontSize: "0.82rem",
                           color: "var(--amber)",
                           fontWeight: 600,
                         }}
@@ -701,18 +680,18 @@ export default function HipertermiaMalignaClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// viales calculados para presentación clásica de 20 mg (1 vial nano de 250 mg cubre casi cualquier bolo de adulto)"}
+          {"Viales calculados para presentación clásica de 20 mg (1 vial nano de 250 mg cubre casi cualquier bolo de adulto)"}
         </div>
       </div>
 
       {/* ==================== 5 · PRESENTACIONES ==================== */}
       <SectionHeader
         label="5 · Presentaciones de dantroleno"
-        note="// el clásico de 20 mg exige reconstituir muchos viales bajo presión; el de 250 mg simplifica"
+        note="El clásico de 20 mg exige reconstituir muchos viales bajo presión; el de 250 mg simplifica"
       />
 
       <DataTable
@@ -749,7 +728,7 @@ export default function HipertermiaMalignaClient() {
       {/* ==================== 6 · COMPLICACIONES ==================== */}
       <SectionHeader
         label="6 · Complicaciones y objetivos"
-        note="// la crisis no termina con el dantroleno: vigila hiperK, rabdomiólisis, CID y recrudecimiento"
+        note="La crisis no termina con el dantroleno: vigila hiperK, rabdomiólisis, CID y recrudecimiento"
       />
 
       <DataTable
@@ -763,12 +742,12 @@ export default function HipertermiaMalignaClient() {
             ],
             [
               "Arritmias",
-              "Tratar hiperK/acidosis de base; amiodarona/lidocaína. NO usar bloqueantes de canales de Ca con dantroleno.",
+              "Tratar hiperK/acidosis de base; amiodarona o magnesio; betabloqueante si persiste la taquicardia. NO usar bloqueantes de canales de Ca con dantroleno.",
               "Ritmo estable sin BCC concomitantes.",
             ],
             [
               "Acidosis metabólica",
-              "Bicarbonato guiado por gasometría; mantener hiperventilación.",
+              "Bicarbonato si pH < 7.2; mantener hiperventilación.",
               "Corregir pH; lavar CO₂.",
             ],
             [
@@ -810,7 +789,7 @@ export default function HipertermiaMalignaClient() {
           margin: "0 0 1.5rem",
           paddingLeft: "1.1rem",
           color: "var(--text-2)",
-          fontSize: "0.66rem",
+          fontSize: "0.82rem",
           lineHeight: 1.9,
         }}
       >
@@ -824,9 +803,10 @@ export default function HipertermiaMalignaClient() {
           Malignant Hyperthermia.
         </li>
         <li>
-          Glahn KPE, et al. Recognizing and managing a malignant hyperthermia
-          crisis: guidelines from the European Malignant Hyperthermia Group. Br J
-          Anaesth. 2010;105(4):417-420.
+          Glahn KPE, Girard T, Hellblom A, et al. Recognition and management of a malignant
+          hyperthermia crisis: updated 2024 guideline from the European Malignant
+          Hyperthermia Group. Br J Anaesth 2025;134(1):221-223. PMID 39482150 ·
+          doi:10.1016/j.bja.2024.09.022
         </li>
         <li>
           Larach MG, et al. Clinical presentation, treatment, and complications
@@ -851,28 +831,23 @@ export default function HipertermiaMalignaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             lineHeight: 1.8,
-            opacity: 0.65,
             textAlign: "center",
           }}
         >
-          {"// dosis y umbrales de literatura aceptada (MHAUS · Miller · EMHG)"}
+          {"Dosis y umbrales de literatura aceptada (MHAUS · Miller · EMHG)"}
           <br />
-          {"// no sustituye el protocolo institucional de HM, el carro ni la línea directa"}
+          {"No sustituye el protocolo institucional de HM, el carro ni la línea directa"}
           <br />
-          {"// la calculadora orienta el bolo; el paciente marca cuántos hacen falta"}
+          La calculadora orienta el bolo; el paciente marca cuántos hacen falta
         </p>
         <div
           style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}
         >
-          <Link
-            href="/guias"
-            className="btn btn-outline btn-sm"
-            style={{ textDecoration: "none" }}
-          >
-            ← guías clínicas
-          </Link>
+          <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
         </div>
       </footer>
     </div>
@@ -888,10 +863,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
       <h2
         className="mono"
         style={{
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
           color: "var(--accent)",
           margin: 0,
           paddingBottom: "0.4rem",
@@ -905,9 +878,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             marginTop: "0.4rem",
-            opacity: 0.7,
           }}
         >
           {note}
@@ -923,9 +895,8 @@ function RefLine({ children }: { children: React.ReactNode }) {
       className="mono"
       style={{
         color: "var(--text-3)",
-        fontSize: "0.58rem",
+        fontSize: "0.78rem",
         margin: "-0.5rem 0 1rem",
-        opacity: 0.7,
         lineHeight: 1.6,
       }}
     >
@@ -959,11 +930,11 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", flexShrink: 0 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", flexShrink: 0 }}>
           {c.icon}
         </span>
         <div
-          style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65 }}
+          style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}
         >
           {children}
         </div>
@@ -995,9 +966,7 @@ function DataTable({ table }: RefTableProps) {
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -1062,7 +1031,7 @@ function StepList({ steps }: { steps: Step[] }) {
               style={{
                 color: s.color,
                 fontWeight: 700,
-                fontSize: "0.95rem",
+                fontSize: "1rem",
                 flexShrink: 0,
                 minWidth: "1.4rem",
                 textAlign: "center",
@@ -1075,7 +1044,7 @@ function StepList({ steps }: { steps: Step[] }) {
                 className="mono"
                 style={{
                   color: "var(--text-0)",
-                  fontSize: "0.82rem",
+                  fontSize: "0.9rem",
                   fontWeight: 700,
                   marginBottom: "0.3rem",
                 }}
@@ -1085,7 +1054,7 @@ function StepList({ steps }: { steps: Step[] }) {
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.78rem",
+                  fontSize: "0.9rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}

@@ -25,7 +25,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title:
-    "KOBI — Intubación con ketamina en ventilación espontánea · Algoritmo · DEC",
+    "KOBI — Intubación con ketamina en ventilación espontánea · Algoritmo",
   description:
     "Algoritmo KOBI (Ketamine-Only Breathing Intubation): intubación manteniendo ventilación espontánea con ketamina disociativa (1–2 mg/kg IV titulada), sin relajante, en vía aérea difícil o fisiológicamente inestable donde la apnea es peligrosa. Pasos, dosis exactas, comparación con AFOI y DSI, precauciones (laringoespasmo, secreciones, antisialagogo). Merelman/Driver, DAS 2015.",
   openGraph: {
@@ -66,11 +66,11 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6 }}>
           {c.icon}
         </span>
         <div
-          style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}
+          style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}
         >
           {children}
         </div>
@@ -106,9 +106,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -127,7 +125,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -169,7 +167,7 @@ function Section({
           marginBottom: "0.5rem",
         }}
       >
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>
@@ -186,7 +184,7 @@ function P({ children }: { children: React.ReactNode }) {
     <p
       style={{
         color: "var(--text-1)",
-        fontSize: "0.9rem",
+        fontSize: "0.95rem",
         lineHeight: 1.75,
         margin: "0 0 1rem",
       }}
@@ -202,7 +200,7 @@ function Src({ children }: { children: React.ReactNode }) {
       className="mono"
       style={{
         color: "var(--text-3)",
-        fontSize: "0.6rem",
+        fontSize: "0.78rem",
         lineHeight: 1.65,
         margin: "-0.6rem 0 1.25rem",
         opacity: 0.85,
@@ -233,7 +231,7 @@ function Step({
           className="mono"
           style={{
             color: "var(--accent)",
-            fontSize: "0.9rem",
+            fontSize: "0.95rem",
             fontWeight: 700,
             flexShrink: 0,
             minWidth: "1.4rem",
@@ -245,7 +243,7 @@ function Step({
           <div
             style={{
               color: "var(--text-0)",
-              fontSize: "0.85rem",
+              fontSize: "0.95rem",
               fontWeight: 700,
               marginBottom: "0.3rem",
             }}
@@ -253,7 +251,7 @@ function Step({
             {title}
           </div>
           <div
-            style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65 }}
+            style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}
           >
             {children}
           </div>
@@ -277,19 +275,12 @@ export default function KobiPage() {
         margin: "0 auto",
       }}
     >
-      <Link
-        href="/guias"
-        className="mono"
-        style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}
-      >
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat kobi.md
-        </div>
         <h1
           style={{
             fontSize: "1.7rem",
@@ -304,21 +295,17 @@ export default function KobiPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.66rem",
+            fontSize: "0.82rem",
             marginTop: "0.4rem",
             lineHeight: 1.7,
           }}
         >
           ketamine-only breathing intubation · ventilación espontánea · sin relajante
           · vía aérea difícil / fisiológicamente inestable
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// cuando la apnea no es una opción, dejas al paciente respirando y solo apagas la película"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
-          <span className="tag tag-muted">VÍA AÉREA</span>
+          <span className="tag tag-accent">Algoritmo</span>
+          <span className="tag tag-muted">Vía aérea</span>
           <span className="tag tag-muted">Merelman 2019</span>
           <span className="tag tag-muted">DAS 2015</span>
         </div>
@@ -490,7 +477,7 @@ export default function KobiPage() {
         </Step>
         <Step n={6} title="Intubación y confirmación">
           Pasar el tubo aprovechando la movilidad de las cuerdas con la respiración.
-          Confirmar posición con <b>capnografía</b> (onset de EtCO₂), auscultación y,
+          Confirmar posición con <b>capnografía</b> (aparición de EtCO₂), auscultación y,
           si procede, ecografía. Fijar el tubo.
         </Step>
         <Step n={7} title="Post-intubación">
@@ -634,7 +621,7 @@ export default function KobiPage() {
           className="mono"
           style={{
             color: "var(--text-2)",
-            fontSize: "0.66rem",
+            fontSize: "0.82rem",
             lineHeight: 1.85,
             paddingLeft: "1.4rem",
             margin: 0,
@@ -695,23 +682,19 @@ export default function KobiPage() {
       >
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y pasos de literatura aceptada (Merelman 2019 · DAS 2015 · Miller · Stoelting)"}
+          {"Dosis y pasos de literatura aceptada (Merelman 2019 · DAS 2015 · Miller · Stoelting)"}
           <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
+          {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"// KOBI conserva el drive: la ventilación espontánea es la red; ten siempre el plan B (RSI/quirúrgico) montado"}
+          {"KOBI conserva el drive: la ventilación espontánea es la red; ten siempre el plan B (RSI/quirúrgico) montado"}
           <br />
-          {"// si el paciente deja de respirar, dejaste de hacer KOBI — actúa"}
+          Si el paciente deja de respirar, dejaste de hacer KOBI — actúa
         </p>
-        <Link
-          href="/guias"
-          className="btn btn-outline btn-sm"
-          style={{ marginTop: "1rem", textDecoration: "none" }}
-        >
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

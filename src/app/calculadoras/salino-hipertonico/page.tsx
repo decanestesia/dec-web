@@ -9,6 +9,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { InputDecimal } from "@/components/NumInput";
 
 // ---- Tipos -------------------------------------------------
 
@@ -239,9 +240,6 @@ export default function SalinoHipertonicoPage() {
     >
       {/* Header estándar DEC */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./salino-hipertonico.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Salino hipertónico
         </h1>
@@ -249,7 +247,7 @@ export default function SalinoHipertonicoPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
@@ -257,7 +255,7 @@ export default function SalinoHipertonicoPage() {
           Preparación de NaCl 3% / 7.5% / 23.4% por mezcla.
           <br />
           <span style={{ opacity: 0.6 }}>
-            // el sodio no perdona errores de dilución — verifica cada mL
+            El sodio no perdona errores de dilución — verifica cada mL
           </span>
         </p>
       </div>
@@ -265,7 +263,7 @@ export default function SalinoHipertonicoPage() {
       {/* ---- INPUTS: Volumen y soluciones ---- */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> VOLUMEN Y SOLUCIONES
+          <span className="dot" /> Volumen y soluciones
         </div>
         <div
           className="panel-body"
@@ -303,7 +301,7 @@ export default function SalinoHipertonicoPage() {
           >
             <span
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.6rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
             >
               PRESETS:
             </span>
@@ -333,7 +331,7 @@ export default function SalinoHipertonicoPage() {
       {/* ---- INPUTS: Concentración objetivo ---- */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> CONCENTRACIÓN OBJETIVO
+          <span className="dot" /> Concentración objetivo
         </div>
         <div
           className="panel-body"
@@ -359,7 +357,7 @@ export default function SalinoHipertonicoPage() {
           >
             <span
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.6rem" }}
+              style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
             >
               QUICK:
             </span>
@@ -396,7 +394,7 @@ export default function SalinoHipertonicoPage() {
               className="mono"
               style={{
                 color: "var(--red)",
-                fontSize: "0.8rem",
+                fontSize: "0.9rem",
                 fontWeight: 600,
               }}
             >
@@ -409,7 +407,7 @@ export default function SalinoHipertonicoPage() {
           {/* Preparación (swift:174-179) */}
           <div className="panel scanline">
             <div className="panel-header">
-              <span className="dot" /> PREPARACIÓN
+              <span className="dot" /> Preparación
             </div>
             <div className="panel-body" style={{ display: "grid", gap: "0.9rem" }}>
               <BigResult
@@ -426,7 +424,7 @@ export default function SalinoHipertonicoPage() {
           {/* Composición final (swift:181-186) */}
           <div className="panel">
             <div className="panel-header">
-              <span className="dot" /> COMPOSICIÓN FINAL
+              <span className="dot" /> Composición final
             </div>
             <div className="panel-body" style={{ display: "grid", gap: "0.1rem" }}>
               <CompactResult
@@ -456,7 +454,7 @@ export default function SalinoHipertonicoPage() {
           {clinicalFindings.length > 0 && (
             <div className="panel">
               <div className="panel-header">
-                <span className="dot" /> INFORMACIÓN CLÍNICA
+                <span className="dot" /> Información clínica
               </div>
               <div
                 className="panel-body"
@@ -477,15 +475,15 @@ export default function SalinoHipertonicoPage() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
           }}
         >
           Completa volumen y concentraciones para calcular la mezcla.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            // volumen &gt; 0 · base &lt; objetivo &lt; hipertónica
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            Volumen &gt; 0 · base &lt; objetivo &lt; hipertónica
           </span>
         </div>
       )}
@@ -495,7 +493,7 @@ export default function SalinoHipertonicoPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginTop: "1.25rem",
         }}
@@ -533,7 +531,7 @@ export default function SalinoHipertonicoPage() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -542,24 +540,20 @@ export default function SalinoHipertonicoPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           marginTop: "1.5rem",
-          opacity: 0.55,
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        // dosis y osmolaridades de literatura aceptada · verifica con farmacia
+        Dosis y osmolaridades de literatura aceptada · verifica con farmacia
         local
         <br />
-        // corrige el Na⁺ lento — la mielina no vuelve a crecer
+        Corrige el Na⁺ lento — la mielina no vuelve a crecer
         <br />
-        <Link
-          href="/calculadoras"
-          style={{ color: "var(--accent)", textDecoration: "none" }}
-        >
-          ← otras calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </p>
     </div>
   );
@@ -586,14 +580,14 @@ function NumberField({
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.6rem",
+          fontSize: "0.78rem",
           display: "block",
           marginBottom: "0.25rem",
         }}
       >
         {label}
       </label>
-      <input
+      <InputDecimal
         type="text"
         inputMode="decimal"
         className="calc-input mono"
@@ -621,8 +615,7 @@ function ChipButton({
       className="mono"
       style={{
         padding: "0.25rem 0.5rem",
-        fontSize: "0.6rem",
-        letterSpacing: "0.03em",
+        fontSize: "0.78rem",
         background: active ? "var(--accent)" : "var(--bg-1)",
         color: active ? "#000" : "var(--text-2)",
         border: "1px solid",
@@ -648,7 +641,7 @@ function BigResult({ title, value }: { title: string; value: string }) {
         flexWrap: "wrap",
       }}
     >
-      <span style={{ color: "var(--text-1)", fontSize: "0.8rem" }}>
+      <span style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
         {title}
       </span>
       <span
@@ -676,7 +669,7 @@ function CompactResult({ title, value }: { title: string; value: string }) {
         alignItems: "center",
         padding: "0.4rem 0",
         borderBottom: "1px solid var(--border)",
-        fontSize: "0.8rem",
+        fontSize: "0.9rem",
       }}
     >
       <span style={{ color: "var(--text-2)" }}>{title}</span>
@@ -704,11 +697,11 @@ function FindingCard({ finding }: { finding: ClinicalFinding }) {
           marginBottom: "0.25rem",
         }}
       >
-        <span style={{ fontSize: "0.8rem", color, lineHeight: 1 }}>{icon}</span>
+        <span style={{ fontSize: "0.9rem", color, lineHeight: 1 }}>{icon}</span>
         <span
           style={{
             color: "var(--text-0)",
-            fontSize: "0.8rem",
+            fontSize: "0.9rem",
             fontWeight: 600,
           }}
         >
@@ -718,7 +711,7 @@ function FindingCard({ finding }: { finding: ClinicalFinding }) {
       <p
         style={{
           color: "var(--text-2)",
-          fontSize: "0.7rem",
+          fontSize: "0.82rem",
           lineHeight: 1.6,
           whiteSpace: "pre-line", // conserva los saltos "\n" del Swift
         }}

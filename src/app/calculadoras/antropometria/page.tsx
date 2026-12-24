@@ -7,8 +7,10 @@
 // EXACTAMENTE del Swift. No inventar. No redondear distinto.
 // ============================================================
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Tipos / enums — port de CalculatorEngine.swift:8-27
@@ -268,11 +270,9 @@ export default function AntropometriaPage() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -280,41 +280,37 @@ export default function AntropometriaPage() {
       className="wrap"
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
+      <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
+
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./antropometria.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>Antropometría</h1>
         <p
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           IBW · LBM · ABW · VSC · PSP · clasificación IMC
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// el paciente pesa lo que pesa; el fármaco se dosifica por lo que debería"}
-          </span>
         </p>
       </div>
 
       {/* ==================== DATOS DEL PACIENTE ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> DATOS DEL PACIENTE
+          <span className="dot" /> Datos del paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <p
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", opacity: 0.7 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", }}
           >
-            {"// usa el paciente activo (barra superior) — editar aquí actualiza la barra y todas las calculadoras"}
+            Usa el paciente activo (barra superior) — editar aquí actualiza la barra y todas las calculadoras
           </p>
           <div
             style={{
@@ -328,7 +324,7 @@ export default function AntropometriaPage() {
               <label className="mono" style={labelStyle}>
                 Talla (cm)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -345,7 +341,7 @@ export default function AntropometriaPage() {
               <label className="mono" style={labelStyle}>
                 Peso real (kg)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -362,7 +358,7 @@ export default function AntropometriaPage() {
               <label className="mono" style={labelStyle}>
                 Edad (años)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -382,7 +378,7 @@ export default function AntropometriaPage() {
                   — opcional (PSP)
                 </span>
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -399,7 +395,7 @@ export default function AntropometriaPage() {
               <label className="mono" style={labelStyle}>
                 BMI objetivo
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -433,7 +429,7 @@ export default function AntropometriaPage() {
                     className="mono"
                     style={{
                       padding: "0.5rem 0.25rem",
-                      fontSize: "0.65rem",
+                      fontSize: "0.82rem",
                       cursor: "pointer",
                       border: "none",
                       background: s === active.sex ? "var(--accent)" : "var(--bg-1)",
@@ -453,7 +449,7 @@ export default function AntropometriaPage() {
       {/* ==================== CONFIGURACIÓN ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> CONFIGURACIÓN
+          <span className="dot" /> Configuración
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           {/* Raza/Etnia — port de ContentView.swift:107-109 */}
@@ -520,7 +516,7 @@ export default function AntropometriaPage() {
       {outputs ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> RESULTADOS
+            <span className="dot" /> Resultados
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.6rem" }}>
             {/* IMC + clasificación — port de ContentView.swift:120 (%.2f) */}
@@ -529,6 +525,13 @@ export default function AntropometriaPage() {
               value={outputs.bmi.toFixed(2)}
               badge={outputs.bmiClass}
             />
+            {active.ageYears != null && active.ageYears < 18 ? (
+              <p style={{ color: "var(--amber)", fontSize: "0.85rem", lineHeight: 1.6, margin: 0 }}>
+                Menor de 18 años: la clasificación del IMC, el peso ideal, la masa magra y la
+                volemia usan fórmulas de adulto. En niños usa percentiles de IMC y volemia por
+                edad (≈ 70–90 mL/kg).
+              </p>
+            ) : null}
             {/* IBW — port de ContentView.swift:121 (%.1f kg) */}
             <ResultRow title="IBW" value={`${outputs.ibw.toFixed(1)} kg`} />
             {/* LBM — port de ContentView.swift:122 (%.1f kg) */}
@@ -561,7 +564,7 @@ export default function AntropometriaPage() {
                 >
                   <span
                     className="mono"
-                    style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+                    style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
                   >
                     PSP
                   </span>
@@ -571,7 +574,7 @@ export default function AntropometriaPage() {
                     style={{
                       color: "var(--accent)",
                       fontWeight: 700,
-                      fontSize: "0.95rem",
+                      fontSize: "1rem",
                     }}
                   >
                     {outputs.pspMl.toFixed(0)} mL
@@ -582,7 +585,7 @@ export default function AntropometriaPage() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     marginTop: "0.2rem",
                   }}
                 >
@@ -598,7 +601,7 @@ export default function AntropometriaPage() {
                   paddingTop: "0.6rem",
                   marginTop: "0.2rem",
                   color: "var(--text-3)",
-                  fontSize: "0.65rem",
+                  fontSize: "0.82rem",
                 }}
               >
                 PSP: ingresa hematocrito para calcular
@@ -614,7 +617,7 @@ export default function AntropometriaPage() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -622,8 +625,8 @@ export default function AntropometriaPage() {
         >
           Ingresa talla, peso y edad para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// sin datos no hay antropometría, solo suposiciones"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            
           </span>
         </div>
       )}
@@ -635,7 +638,7 @@ export default function AntropometriaPage() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -644,17 +647,16 @@ export default function AntropometriaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// IBW/LBM/ABW/VSC/PSP — fórmulas de literatura aceptada"}
+        {"IBW/LBM/ABW/VSC/PSP — fórmulas de literatura aceptada"}
         <br />
-        {"// ajusta según respuesta clínica, comorbilidades y monitorización"}
+        {"Ajusta según respuesta clínica, comorbilidades y monitorización"}
         <br />
-        {"// la responsabilidad clínica final es del profesional"}
+        La responsabilidad clínica final es del profesional
       </p>
     </div>
   );
@@ -682,7 +684,7 @@ function ResultRow({
     >
       <span
         className="mono"
-        style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+        style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
       >
         {title}
       </span>
@@ -690,7 +692,7 @@ function ResultRow({
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             padding: "0.1rem 0.4rem",
             background: "var(--bg-3)",
             color: "var(--text-2)",
@@ -708,7 +710,7 @@ function ResultRow({
         style={{
           color: "var(--accent)",
           fontWeight: 600,
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           whiteSpace: "nowrap",
         }}
       >

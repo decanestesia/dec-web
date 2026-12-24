@@ -38,7 +38,7 @@ export function SignOutButton() {
           background: transparent;
           color: var(--red);
           border: 1px solid var(--border);
-          font-size: 0.78rem;
+          font-size: 0.9rem;
           font-family: inherit;
           cursor: pointer;
           transition: border-color 0.15s, background 0.1s;

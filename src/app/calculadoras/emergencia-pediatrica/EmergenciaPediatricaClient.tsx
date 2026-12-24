@@ -29,6 +29,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePatient, useActiveWeight } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto como separador decimal
@@ -86,6 +87,7 @@ interface TubeSize {
 }
 function tetSize(ageYears: number): TubeSize | null {
   if (ageYears < 2) return null; // < 2 a → tabla por edad (Cole da tubos mayores)
+  if (ageYears > 12) return null; // > 12 a → tallas de adulto (Cole seguiría creciendo sin tope)
   return {
     uncuffed: ageYears / 4 + 4,
     cuffed: ageYears / 4 + 3.5,
@@ -296,7 +298,7 @@ function computeInduction(w: number): InductionRow[] {
       name: "Fentanilo",
       perKg: "1–3 mcg/kg IV",
       dose: range(1, 3, "mcg"),
-      detail: "coadyuvante analgésico; titular por rigidez torácica si rápido",
+      detail: "coadyuvante analgésico; administrar lento: el bolo rápido puede causar rigidez torácica",
     },
     {
       name: "Rocuronio",
@@ -372,8 +374,8 @@ export default function EmergenciaPediatricaClient() {
     return null;
   }, [mode, weightInput, ageInput, activeWeight]);
 
-  // Edad para TET: en modo edad la tenemos; en modo peso no.
-  const ageForTube = mode === "age" ? ageInput : null;
+  // Edad para el TET: la del paciente activo, también en modo peso.
+  const ageForTube = ageInput;
   const tube = useMemo(
     () => (ageForTube !== null ? tetSize(ageForTube) : null),
     [ageForTube]
@@ -393,11 +395,9 @@ export default function EmergenciaPediatricaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   return (
@@ -407,9 +407,6 @@ export default function EmergenciaPediatricaClient() {
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./emergencia-pediatrica.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Emergencia pediátrica
         </h1>
@@ -417,18 +414,13 @@ export default function EmergenciaPediatricaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           dosis de reanimación por peso · adrenalina · atropina · amiodarona ·
           adenosina · energías · fluidos · glucosa · TET · inducción
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>
-            {"// en un paro nadie tiene tiempo de multiplicar; deja que el app lo haga y verifica"}
-          </span>
         </p>
       </div>
 
@@ -441,15 +433,14 @@ export default function EmergenciaPediatricaClient() {
           border: "1px solid var(--red)",
           background: "rgba(211,95,95,0.08)",
           color: "var(--red)",
-          fontSize: "0.68rem",
+          fontSize: "0.82rem",
           fontWeight: 700,
-          letterSpacing: "0.05em",
           display: "flex",
           gap: "0.5rem",
           alignItems: "center",
         }}
       >
-        <span style={{ fontSize: "0.9rem" }}>⚠</span>
+        <span style={{ fontSize: "0.95rem" }}>⚠</span>
         <span>
           DOSIS DE EMERGENCIA / PARO — no son dosis de mantenimiento ni de
           sedación electiva. Confirmar con el algoritmo vigente.
@@ -459,7 +450,7 @@ export default function EmergenciaPediatricaClient() {
       {/* ==================== ENTRADA ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PACIENTE
+          <span className="dot" /> Paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           {/* Nota: los campos están cableados al paciente activo (bidireccional). */}
@@ -467,11 +458,11 @@ export default function EmergenciaPediatricaClient() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.6,
             }}
           >
-            {"// usa el paciente activo (barra superior) · editar aquí lo actualiza en todas las calculadoras"}
+            {"Usa el paciente activo (barra superior) · editar aquí lo actualiza en todas las calculadoras"}
           </div>
           {/* Selector de modo */}
           <div>
@@ -500,7 +491,7 @@ export default function EmergenciaPediatricaClient() {
                   className="mono"
                   style={{
                     padding: "0.5rem 0.25rem",
-                    fontSize: "0.65rem",
+                    fontSize: "0.82rem",
                     cursor: "pointer",
                     border: "none",
                     background: m === mode ? "var(--accent)" : "var(--bg-1)",
@@ -520,7 +511,7 @@ export default function EmergenciaPediatricaClient() {
               <label className="mono" style={labelStyle}>
                 Peso real (kg)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -534,12 +525,12 @@ export default function EmergenciaPediatricaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   marginTop: "0.35rem",
                   lineHeight: 1.6,
                 }}
               >
-                {"// si tienes báscula o cinta de Broselow, úsala: el peso real manda"}
+                {"Si tienes báscula o cinta de Broselow, úsala: el peso real manda"}
               </div>
             </div>
           ) : (
@@ -547,7 +538,7 @@ export default function EmergenciaPediatricaClient() {
               <label className="mono" style={labelStyle}>
                 Edad (años)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -567,7 +558,7 @@ export default function EmergenciaPediatricaClient() {
                         className="mono"
                         style={{
                           color: "var(--amber)",
-                          fontSize: "0.6rem",
+                          fontSize: "0.78rem",
                           marginTop: "0.35rem",
                           lineHeight: 1.6,
                         }}
@@ -583,12 +574,12 @@ export default function EmergenciaPediatricaClient() {
                       className="mono"
                       style={{
                         color: "var(--text-3)",
-                        fontSize: "0.58rem",
+                        fontSize: "0.78rem",
                         marginTop: "0.35rem",
                         lineHeight: 1.7,
                       }}
                     >
-                      {`// APLS ${est.aplsFormula} = ${r1(est.apls)} kg`}
+                      {`APLS ${est.aplsFormula} = ${r1(est.apls)} kg`}
                     </div>
                   );
                 })()
@@ -597,12 +588,12 @@ export default function EmergenciaPediatricaClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.55rem",
+                    fontSize: "0.78rem",
                     marginTop: "0.35rem",
                     lineHeight: 1.6,
                   }}
                 >
-                  {"// el peso estimado es un puente hasta que llegue la báscula, no un dogma"}
+                  
                 </div>
               )}
             </div>
@@ -622,9 +613,8 @@ export default function EmergenciaPediatricaClient() {
               border: "1px solid var(--accent-border)",
               background: "var(--accent-glow)",
               color: "var(--accent)",
-              fontSize: "0.72rem",
+              fontSize: "0.82rem",
               fontWeight: 700,
-              letterSpacing: "0.05em",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -641,7 +631,7 @@ export default function EmergenciaPediatricaClient() {
           {/* ---------- DOSIS DE PARO / EMERGENCIA ---------- */}
           <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> DOSIS DE PARO / EMERGENCIA
+              <span className="dot" /> Dosis de paro / emergencia
             </div>
             <div className="panel-body" style={{ padding: 0 }}>
               {rows.map((row, i) => (
@@ -664,7 +654,7 @@ export default function EmergenciaPediatricaClient() {
                       className="mono"
                       style={{
                         color: "var(--text-0)",
-                        fontSize: "0.82rem",
+                        fontSize: "0.9rem",
                         fontWeight: 600,
                       }}
                     >
@@ -673,7 +663,7 @@ export default function EmergenciaPediatricaClient() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.53rem",
+                        fontSize: "0.78rem",
                         padding: "0.1rem 0.4rem",
                         background: "var(--bg-3)",
                         color: "var(--text-2)",
@@ -688,7 +678,7 @@ export default function EmergenciaPediatricaClient() {
                       <span
                         className="mono"
                         style={{
-                          fontSize: "0.53rem",
+                          fontSize: "0.78rem",
                           padding: "0.1rem 0.4rem",
                           background: "rgba(212,161,58,0.12)",
                           color: "var(--amber)",
@@ -706,7 +696,7 @@ export default function EmergenciaPediatricaClient() {
                       style={{
                         color: row.color,
                         fontWeight: 700,
-                        fontSize: "0.95rem",
+                        fontSize: "1rem",
                         whiteSpace: "nowrap",
                         textAlign: "right",
                       }}
@@ -719,7 +709,7 @@ export default function EmergenciaPediatricaClient() {
                       className="mono"
                       style={{
                         color: "var(--text-3)",
-                        fontSize: "0.56rem",
+                        fontSize: "0.78rem",
                         marginTop: "0.25rem",
                         lineHeight: 1.6,
                       }}
@@ -735,7 +725,7 @@ export default function EmergenciaPediatricaClient() {
           {/* ---------- VÍA AÉREA / TET ---------- */}
           <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> VÍA AÉREA
+              <span className="dot" /> Vía aérea
             </div>
             <div className="panel-body" style={{ display: "grid", gap: "0.6rem" }}>
               {tube ? (
@@ -754,7 +744,7 @@ export default function EmergenciaPediatricaClient() {
                     className="mono"
                     style={{
                       color: "var(--text-3)",
-                      fontSize: "0.56rem",
+                      fontSize: "0.78rem",
                       marginTop: "-0.25rem",
                       lineHeight: 1.6,
                     }}
@@ -768,11 +758,13 @@ export default function EmergenciaPediatricaClient() {
                   className="mono"
                   style={{
                     color: "var(--text-3)",
-                    fontSize: "0.62rem",
+                    fontSize: "0.78rem",
                     lineHeight: 1.6,
                   }}
                 >
-                  {mode === "weight"
+                  {ageInput !== null && ageInput > 12
+                    ? "> 12 años: usa tallas de adulto (la fórmula de Cole no aplica)."
+                    : mode === "weight" && ageInput === null
                     ? "El diámetro del TET se calcula por EDAD. Cambia a modo «Edad → peso» para obtenerlo, o usa la tabla de referencia abajo."
                     : ageInput !== null && ageInput < 2
                     ? "< 2 años: usa la tabla por edad (1 a: 4.0 mm sin balón / 3.5 mm con balón)"
@@ -785,7 +777,7 @@ export default function EmergenciaPediatricaClient() {
           {/* ---------- DOSIS DE INDUCCIÓN / RSI ---------- */}
           <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
             <div className="panel-header">
-              <span className="dot" /> INDUCCIÓN / SECUENCIA RÁPIDA (RSI)
+              <span className="dot" /> Inducción / secuencia rápida (RSI)
             </div>
             <div className="panel-body" style={{ padding: 0 }}>
               {induction.map((row, i) => (
@@ -808,7 +800,7 @@ export default function EmergenciaPediatricaClient() {
                       className="mono"
                       style={{
                         color: "var(--text-0)",
-                        fontSize: "0.82rem",
+                        fontSize: "0.9rem",
                         fontWeight: 600,
                       }}
                     >
@@ -817,7 +809,7 @@ export default function EmergenciaPediatricaClient() {
                     <span
                       className="mono"
                       style={{
-                        fontSize: "0.53rem",
+                        fontSize: "0.78rem",
                         padding: "0.1rem 0.4rem",
                         background: "var(--bg-3)",
                         color: "var(--text-2)",
@@ -834,7 +826,7 @@ export default function EmergenciaPediatricaClient() {
                       style={{
                         color: "var(--cyan)",
                         fontWeight: 700,
-                        fontSize: "0.92rem",
+                        fontSize: "1rem",
                         whiteSpace: "nowrap",
                         textAlign: "right",
                       }}
@@ -846,7 +838,7 @@ export default function EmergenciaPediatricaClient() {
                     className="mono"
                     style={{
                       color: "var(--text-3)",
-                      fontSize: "0.56rem",
+                      fontSize: "0.78rem",
                       marginTop: "0.25rem",
                       lineHeight: 1.6,
                     }}
@@ -862,11 +854,11 @@ export default function EmergenciaPediatricaClient() {
                 padding: "0.6rem 0.75rem",
                 borderTop: "1px solid var(--border)",
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.6,
               }}
             >
-              {"// dosis de inducción = punto de partida; titular según hemodinamia y objetivo"}
+              {"Dosis de inducción = punto de partida; titular según hemodinamia y objetivo"}
             </div>
           </div>
         </>
@@ -877,7 +869,7 @@ export default function EmergenciaPediatricaClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -888,8 +880,8 @@ export default function EmergenciaPediatricaClient() {
             ? "Ingresa el peso (kg) para calcular las dosis de emergencia."
             : "Ingresa la edad (1–12 años) para estimar el peso y calcular."}
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// sin peso no se calculan las dosis: ingrésalo para continuar"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            {"Sin peso no se calculan las dosis: ingrésalo para continuar"}
           </span>
         </div>
       )}
@@ -901,7 +893,7 @@ export default function EmergenciaPediatricaClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
@@ -953,18 +945,18 @@ export default function EmergenciaPediatricaClient() {
             padding: "0.6rem 0.75rem",
             borderTop: "1px solid var(--border)",
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             lineHeight: 1.6,
           }}
         >
-          {"// por debajo de 2 años la fórmula de Cole da tubos mayores que los de esta tabla; usa la tabla"}
+          {"Por debajo de 2 años la fórmula de Cole da tubos mayores que los de esta tabla; usa la tabla"}
         </div>
       </div>
 
       {/* ==================== NOTAS DE SEGURIDAD ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NOTAS
+          <span className="dot" /> Notas
         </div>
         <div className="panel-body">
           <ul
@@ -972,7 +964,7 @@ export default function EmergenciaPediatricaClient() {
               margin: 0,
               paddingLeft: "1.1rem",
               color: "var(--text-1)",
-              fontSize: "0.76rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -1015,11 +1007,11 @@ export default function EmergenciaPediatricaClient() {
               className="panel-body"
               style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
             >
-              <span style={{ color: "var(--red)", fontSize: "0.9rem" }}>⚠</span>
+              <span style={{ color: "var(--red)", fontSize: "0.95rem" }}>⚠</span>
               <p
                 style={{
                   color: "var(--text-1)",
-                  fontSize: "0.72rem",
+                  fontSize: "0.82rem",
                   lineHeight: 1.6,
                   margin: 0,
                 }}
@@ -1040,7 +1032,7 @@ export default function EmergenciaPediatricaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
+          fontSize: "0.78rem",
           lineHeight: 1.8,
           marginBottom: "1rem",
         }}
@@ -1075,32 +1067,23 @@ export default function EmergenciaPediatricaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// dosis de literatura aceptada — no sustituyen el algoritmo ni al equipo de reanimación"}
+        {"Dosis de literatura aceptada — no sustituyen el algoritmo ni al equipo de reanimación"}
         <br />
-        {"// verifica concentración, dilución y volumen antes de administrar"}
+        {"Verifica concentración, dilución y volumen antes de administrar"}
         <br />
-        {"// la responsabilidad clínica final es del profesional"}
+        La responsabilidad clínica final es del profesional
       </p>
 
       {/* Volver */}
       <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-        <Link
-          href="/calculadoras"
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.7rem",
-            textDecoration: "none",
-          }}
-        >
-          ← /calculadoras
-        </Link>
+        <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
       </div>
     </div>
   );
@@ -1122,7 +1105,7 @@ function ResultRow({
     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
       <span
         className="mono"
-        style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+        style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
       >
         {title}
       </span>
@@ -1130,7 +1113,7 @@ function ResultRow({
         <span
           className="mono"
           style={{
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             padding: "0.1rem 0.4rem",
             background: "var(--bg-3)",
             color: "var(--text-2)",
@@ -1148,7 +1131,7 @@ function ResultRow({
         style={{
           color: "var(--accent)",
           fontWeight: 600,
-          fontSize: "0.9rem",
+          fontSize: "0.95rem",
           whiteSpace: "nowrap",
           textAlign: "right",
         }}
@@ -1183,9 +1166,7 @@ function RefTable({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                 }}
               >
@@ -1203,7 +1184,7 @@ function RefTable({
                   className="mono"
                   style={{
                     padding: "0.45rem 0.7rem",
-                    fontSize: "0.7rem",
+                    fontSize: "0.82rem",
                     color: ci === 0 ? "var(--text-0)" : "var(--text-1)",
                     fontWeight: ci === 0 ? 600 : 400,
                   }}

@@ -20,13 +20,13 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Delirium postoperatorio y agitación al despertar — Guía clínica — DEC",
+  title: "Delirium postoperatorio y agitación al despertar — Guía clínica",
   description:
-    "Referencia perioperatoria de delirium postoperatorio (CAM-ICU) y agitación al despertar / emergence delirium pediátrico (escala PAED): factores de riesgo, prevención (evitar benzodiacepinas y anticolinérgicos, profundidad guiada por EEG, ahorro de opioides, dexmedetomidina), manejo agudo y dosis de dexmedetomidina, haloperidol y propofol. Guía ESAIC 2017.",
+    "Referencia perioperatoria de delirium postoperatorio (CAM-ICU) y agitación al despertar / emergence delirium pediátrico (escala PAED): factores de riesgo, prevención (evitar benzodiacepinas y anticolinérgicos, profundidad guiada por EEG, ahorro de opioides, dexmedetomidina), manejo agudo y dosis de dexmedetomidina, haloperidol y propofol. Guía ESAIC 2024.",
   openGraph: {
     title: "Delirium postoperatorio y agitación al despertar — Guía clínica — DEC",
     description:
-      "CAM-ICU, PAED, factores de riesgo, prevención y manejo agudo del delirium postoperatorio y la agitación al despertar. Dosis de dexmedetomidina y haloperidol. ESAIC 2017.",
+      "CAM-ICU, PAED, factores de riesgo, prevención y manejo agudo del delirium postoperatorio y la agitación al despertar. Dosis de dexmedetomidina y haloperidol. ESAIC 2024.",
     type: "article",
   },
 };
@@ -61,10 +61,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
       <h2
         className="mono"
         style={{
-          fontSize: "0.75rem",
+          fontSize: "0.9rem",
           fontWeight: 700,
-          letterSpacing: "0.08em",
-          textTransform: "uppercase",
           color: "var(--accent)",
           margin: 0,
           paddingBottom: "0.4rem",
@@ -78,9 +76,8 @@ function SectionHeader({ label, note }: { label: string; note?: string }) {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             marginTop: "0.4rem",
-            opacity: 0.7,
           }}
         >
           {note}
@@ -111,9 +108,7 @@ function DataTable({ table }: { table: RefTable }) {
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.58rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -167,13 +162,13 @@ function Callout({
         className="panel-body"
         style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
       >
-        <span style={{ color: c.border, fontSize: "0.9rem", flexShrink: 0 }}>
+        <span style={{ color: c.border, fontSize: "0.95rem", flexShrink: 0 }}>
           {c.icon}
         </span>
         <div
           style={{
             color: "var(--text-1)",
-            fontSize: "0.8rem",
+            fontSize: "0.9rem",
             lineHeight: 1.65,
           }}
         >
@@ -206,9 +201,8 @@ function DrugCard({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             margin: "0 0 0.25rem",
-            opacity: 0.75,
           }}
         >
           {subtitle}
@@ -230,9 +224,7 @@ function DrugCard({
               className="mono"
               style={{
                 color: "var(--text-2)",
-                fontSize: "0.62rem",
-                textTransform: "uppercase",
-                letterSpacing: "0.04em",
+                fontSize: "0.78rem",
                 flexShrink: 0,
                 maxWidth: "42%",
               }}
@@ -242,7 +234,7 @@ function DrugCard({
             <span
               style={{
                 color: "var(--text-1)",
-                fontSize: "0.78rem",
+                fontSize: "0.9rem",
                 textAlign: "right",
                 lineHeight: 1.5,
               }}
@@ -266,23 +258,12 @@ export default function DeliriumEmergenciaPage() {
       style={{ paddingTop: "1.75rem", paddingBottom: "3rem", maxWidth: 860 }}
     >
       {/* Migas */}
-      <Link
-        href="/guias"
-        className="mono"
-        style={{
-          color: "var(--text-3)",
-          fontSize: "0.7rem",
-          textDecoration: "none",
-        }}
-      >
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <div style={{ margin: "1rem 0 1.5rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat delirium-emergencia.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2 }}>
           Delirium postoperatorio y agitación al despertar
         </h1>
@@ -290,24 +271,17 @@ export default function DeliriumEmergenciaPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.4rem",
             lineHeight: 1.7,
           }}
         >
           CAM-ICU · PAED · factores de riesgo · prevención · manejo agudo ·
           dexmedetomidina
-          <br />
-          {/* humor negro — no aplica al contenido clínico real */}
-          <span style={{ opacity: 0.6 }}>
-            {
-              "// el paciente que se arranca la vía no está 'inquieto': está diciendo algo"
-            }
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
-          <span className="tag tag-muted">ESAIC 2017</span>
+          <span className="tag tag-accent">Referencia</span>
+          <span className="tag tag-muted">ESAIC 2024</span>
           <span className="tag tag-muted">CAM-ICU</span>
           <span className="tag tag-muted">PAED</span>
         </div>
@@ -329,7 +303,7 @@ export default function DeliriumEmergenciaPage() {
       {/* ==================== DEFINICIONES ==================== */}
       <SectionHeader
         label="1 · Delirium postop (adulto) vs agitación al despertar (niño)"
-        note="// misma cara, distinto libro: uno predice mortalidad, el otro suele autolimitarse"
+        note="Misma cara, distinto libro: uno predice mortalidad, el otro suele autolimitarse"
       />
 
       <DataTable
@@ -368,13 +342,11 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Ref: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 (solo adultos) ·
         Ely EW, et al. JAMA 2001;286:2703 · PMID 11730446 ·
         doi:10.1001/jama.286.21.2703 (CAM-ICU) · Sikich N, Lerman J.
         Anesthesiology 2004;100:1138 · PMID 15114210 ·
@@ -384,7 +356,7 @@ export default function DeliriumEmergenciaPage() {
       {/* ==================== CAM-ICU ==================== */}
       <SectionHeader
         label="2 · Evaluación del DPO — CAM-ICU"
-        note="// delirium = fallo agudo de atención; si no lo buscas activamente, el hipoactivo se te escapa"
+        note="Delirium = fallo agudo de atención; si no lo buscas activamente, el hipoactivo se te escapa"
       />
 
       <Callout variant="info">
@@ -426,23 +398,20 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: Ely EW, et al. Delirium in mechanically ventilated patients
         (CAM-ICU). JAMA 2001;286(21):2703-2710 · PMID 11730446 ·
         doi:10.1001/jama.286.21.2703 · Devlin JW, et al. PADIS Guidelines. Crit
         Care Med 2018;46:e825. PMID 30113379 · doi:10.1097/ccm.0000000000003299
-        La ESAIC recomienda cribado rutinario del DPO con una herramienta
-        validada.
       </p>
 
       {/* ==================== PAED ==================== */}
       <SectionHeader
         label="3 · Agitación al despertar (pediátrico) — escala PAED"
-        note="// no todo llanto es dolor, pero descarta dolor antes de llamarlo emergence delirium"
+        note="No todo llanto es dolor, pero descarta dolor antes de llamarlo emergence delirium"
       />
 
       <Callout variant="info">
@@ -470,9 +439,8 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
         Ref: Sikich N, Lerman J. Development and psychometric evaluation of the
@@ -490,7 +458,7 @@ export default function DeliriumEmergenciaPage() {
       {/* ==================== FACTORES DE RIESGO ==================== */}
       <SectionHeader
         label="4 · Factores de riesgo"
-        note="// la mayoría son modificables o al menos anticipables; identificarlos ES la prevención"
+        note="La mayoría son modificables o al menos anticipables; identificarlos ES la prevención"
       />
 
       <DataTable
@@ -524,13 +492,11 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Ref: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 (solo adultos) ·
         Vlisides P, Avidan M. F1000Res 2019;8:F1000 Faculty Rev-607 · PMID
         31105934 · doi:10.12688/f1000research.16780.1 · Dahmani S, et al. Br J
         Anaesth 2010;104:216 · PMID 20047899 · doi:10.1093/bja/aep376
@@ -540,14 +506,15 @@ export default function DeliriumEmergenciaPage() {
       {/* ==================== PREVENCIÓN ==================== */}
       <SectionHeader
         label="5 · Prevención"
-        note="// más barato y más efectivo que tratar: casi todo se juega antes de que empiece"
+        note="Más barato y más efectivo que tratar: casi todo se juega antes de que empiece"
       />
 
       <Callout variant="danger">
         <b>Evitar benzodiacepinas y anticolinérgicos de acción central</b>{" "}
         (atropina, escopolamina) en el adulto mayor: son un factor de riesgo
-        precipitante bien establecido de DPO. La ESAIC recomienda minimizar
-        ambos y evitar la premedicación sistemática con benzodiacepinas.
+        precipitante de DPO. La ESAIC 2024 pide revisar la polifarmacia antes de
+        la cirugía y no sugiere benzodiacepinas para tratar el DPO, salvo en la
+        deprivación alcohólica.
       </Callout>
 
       <DataTable
@@ -561,22 +528,22 @@ export default function DeliriumEmergenciaPage() {
             ],
             [
               "Profundidad guiada por EEG",
-              "Monitor de profundidad (BIS/EEG procesado) para evitar anestesia excesivamente profunda (recomendación ESAIC 2017). Efecto sobre el DPO inconsistente: CODA y SuDoCo lo redujeron; ENGAGES no (guiado por EEG 26.0 % vs habitual 23.0 %; P = 0.22); metaanálisis de 4 ensayos OR 0.76 (IC 95 % 0.55–1.06).",
+              "Monitor de profundidad (BIS/EEG procesado) para evitar anestesia excesivamente profunda (ESAIC 2024: recomendación débil, evidencia baja). Efecto sobre el DPO inconsistente: CODA y SuDoCo lo redujeron; ENGAGES no (guiado por EEG 26.0 % vs habitual 23.0 %; P = 0.22); metaanálisis de 4 ensayos OR 0.76 (IC 95 % 0.55–1.06); metaanálisis ESAIC 2024 de 8 ensayos OR 0.78 (0.60–1.01).",
               "Adulto (esp. mayor).",
             ],
             [
               "Analgesia multimodal ahorradora de opioides",
-              "Paracetamol, AINE, bloqueos regionales, dexametasona, lidocaína, ketamina a dosis baja; dolor controlado ↓ DPO.",
+              "Paracetamol, AINE, bloqueos regionales, dexametasona, lidocaína; el dolor controlado ↓ DPO. La ketamina intraoperatoria no redujo el DPO y aumentó alucinaciones y pesadillas (PODCAST).",
               "Ambos.",
             ],
             [
               "Dexmedetomidina",
-              "Como sedante/coadyuvante (perfil no-BZD); reduce incidencia de DPO y de emergence delirium.",
+              "Adulto: la ESAIC 2024 no sugiere ningún fármaco como profilaxis; frente a placebo redujo el DPO en cirugía no cardíaca, no en la cardíaca, con más bradicardia (OR 1.60) e hipotensión (OR 1.23). Niño: reduce la agitación al despertar tras volátiles (Dahmani 2010).",
               "Ambos.",
             ],
             [
               "Medidas no farmacológicas (bundle)",
-              "Orientación, gafas/audífonos, movilización precoz, higiene del sueño, hidratación, evitar sondas innecesarias.",
+              "Orientación, gafas/audífonos, movilización precoz, higiene del sueño (antifaz y tapones), hidratación y nutrición precoz, retirada precoz de sondas. ESAIC 2024: recomendación fuerte en todo paciente en riesgo (RR 0.62; IC 95 % 0.41–0.92).",
               "Adulto (protocolo tipo HELP).",
             ],
             [
@@ -591,13 +558,11 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · PMID 28187050 ·
-        doi:10.1097/eja.0000000000000594 · Inouye SK, et al. (HELP) N Engl J Med
+        Ref: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 (solo adultos) · Inouye SK, et al. (HELP) N Engl J Med
         1999;340:669 · PMID 10053175 · doi:10.1056/nejm199903043400901 · Su X, et
         al. Dexmedetomidina profiláctica y delirium postop. Lancet 2016;388:1893.
         PMID 27542303 · doi:10.1016/s0140-6736(16)30580-3 · Vlisides P, Avidan M.
@@ -609,7 +574,7 @@ export default function DeliriumEmergenciaPage() {
       {/* ==================== MANEJO AGUDO ==================== */}
       <SectionHeader
         label="6 · Manejo agudo — primero descartar causas"
-        note="// agitación al despertar = hipoxia hasta demostrar lo contrario; el sedante nunca es el paso 1"
+        note="Agitación al despertar = hipoxia hasta demostrar lo contrario; el sedante nunca es el paso 1"
       />
 
       <Callout variant="danger">
@@ -659,13 +624,11 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1rem",
-          opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline 2017 · PMID 28187050 ·
-        doi:10.1097/eja.0000000000000594 · Práctica de recuperación
+        Ref: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 (solo adultos) · Práctica de recuperación
         postanestésica (PACU) — descartar hipoxia/dolor/globo vesical antes de
         sedación farmacológica.
       </p>
@@ -673,14 +636,14 @@ export default function DeliriumEmergenciaPage() {
       <Callout variant="warn">
         Solo tras descartar/tratar causas orgánicas y agotar medidas no
         farmacológicas se considera tratamiento farmacológico, y únicamente si
-        hay <b>riesgo de daño</b> (autolesión, retirada de vías/tubo, imposibilidad
+        hay angustia intensa y refractaria o <b>riesgo de daño</b> (autolesión, retirada de vías/tubo, imposibilidad
         de cuidado). No se usan fármacos para tratar el delirium <i>hipoactivo</i>.
       </Callout>
 
       {/* ==================== FÁRMACOS ==================== */}
       <SectionHeader
         label="7 · Fármacos en el episodio agudo"
-        note="// dosis mínima eficaz, titulada; el objetivo es seguridad, no dejar al paciente inconsciente"
+        note="Dosis mínima eficaz, titulada; el objetivo es seguridad, no dejar al paciente inconsciente"
       />
 
       <DrugCard
@@ -691,7 +654,7 @@ export default function DeliriumEmergenciaPage() {
           ["Perfusión (adulto)", "0.2–0.7 µg/kg/h IV, titular a efecto (rango hasta ~1.4)"],
           ["Bolo de carga (opcional)", "0.5–1 µg/kg IV en 10 min (vigilar bradicardia/hipotensión)"],
           ["Emergence delirium (niño)", "Rescate 0.5 µg/kg IV, dosis única (Han 2022, ECA unicéntrico, n=53, en delirium establecido, PAED ≥15); profilaxis intraop ~0.3–0.5 µg/kg"],
-          ["Ventaja", "No es benzodiacepina; ↓ incidencia de DPO y de emergence delirium"],
+          ["Ventaja", "No es benzodiacepina. Para tratar el DPO, la ESAIC 2024 solo la sugiere en cirugía cardíaca; en el niño, ↓ agitación del despertar. En el adulto de UCI con ventilación mecánica, PADIS 2025 la sugiere sobre propofol cuando se prioriza sedación ligera o reducir el delirium (condicional)"],
           ["Precaución", "Bradicardia e hipotensión; evitar carga rápida"],
         ]}
       />
@@ -701,11 +664,11 @@ export default function DeliriumEmergenciaPage() {
         name="Haloperidol (dosis baja)"
         subtitle="Antipsicótico típico · para delirium hiperactivo con agitación peligrosa en el adulto"
         rows={[
-          ["Dosis baja (adulto)", "0.5–1 mg IV/IM, repetible cada 15–30 min según respuesta"],
-          ["Anciano", "Iniciar en el extremo bajo (0.25–0.5 mg); titular"],
+          ["Dosis baja (adulto)", "0.5–1 mg IV/IM; repetir solo si persiste el riesgo, a la mínima dosis eficaz. Total diario < 3 mg (ESAIC 2024: más mortalidad con ≥ 6 mg/día)"],
+          ["Anciano", "Dosis inicial 0.125–0.25 mg; titular a la mínima eficaz (ESAIC 2024)"],
           ["Indicación", "Agitación con riesgo de daño; NO para delirium hipoactivo"],
           ["Vigilar", "QTc (ECG), riesgo torsade; extrapiramidalismo"],
-          ["Evidencia", "No previene ni acorta el delirium; solo control sintomático puntual"],
+          ["Evidencia", "PADIS 2018 sugiere no usarlo para prevenir el delirium y no ha demostrado acortarlo (MIND-USA); PADIS 2025 no emite recomendación sobre antipsicóticos para tratarlo. Solo control sintomático puntual"],
         ]}
       />
 
@@ -725,15 +688,15 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "0 0 1rem",
-          opacity: 0.7,
         }}
       >
-        Ref: Aldecoa C, et al. ESAIC POD Guideline. Eur J Anaesthesiol
-        2017;34:192-214 · PMID 28187050 · doi:10.1097/eja.0000000000000594 ·
+        Ref: Aldecoa C, et al. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876 (solo adultos) ·
         Devlin JW, et al. PADIS. Crit Care Med 2018;46:e825 · PMID 30113379 ·
-        doi:10.1097/ccm.0000000000003299 (haloperidol no previene delirium) ·
+        doi:10.1097/ccm.0000000000003299 · Lewis K, et al. PADIS 2025. Crit Care Med
+        2025;53(3):e711-e727 · PMID 39982143 · doi:10.1097/ccm.0000000000006574 · Girard TD, et al. (MIND-USA).
+        N Engl J Med 2018;379(26):2506-2516 · PMID 30346242 · doi:10.1056/nejmoa1808217 ·
         Dahmani S, et al. Br J Anaesth 2010;104:216 · PMID 20047899 ·
         doi:10.1093/bja/aep376 (profilaxis de la agitación al despertar:
         propofol OR 0.21, agonistas α₂ OR 0.23; no evalúa el tratamiento del
@@ -745,16 +708,18 @@ export default function DeliriumEmergenciaPage() {
       </p>
 
       <Callout variant="danger">
-        <b>Haloperidol:</b> no acorta ni previene el delirium (PADIS/MIND-USA); es
+        <b>Haloperidol:</b> PADIS 2018 sugiere no usarlo para prevenir el delirium y no
+        ha demostrado acortarlo (MIND-USA); PADIS 2025 no emite recomendación para tratarlo. Es
         solo control sintomático de la agitación peligrosa. Contraindicado o de
         alto riesgo en Parkinson, demencia por cuerpos de Lewy y QTc prolongado.
-        En estos, preferir dexmedetomidina.
+        En estos, valorar dexmedetomidina (la ESAIC 2024 solo la sugiere tras
+        cirugía cardíaca).
       </Callout>
 
       {/* ==================== PEDIÁTRICO — SEVOFLURANO ==================== */}
       <SectionHeader
         label="8 · Foco pediátrico — sevoflurano como causa"
-        note="// el despertar demasiado limpio y demasiado rápido tiene un precio: el niño se despierta en pánico"
+        note="El despertar demasiado limpio y demasiado rápido tiene un precio: el niño se despierta en pánico"
       />
 
       <Callout variant="info">
@@ -796,9 +761,8 @@ export default function DeliriumEmergenciaPage() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.58rem",
+          fontSize: "0.78rem",
           margin: "-0.5rem 0 1.5rem",
-          opacity: 0.7,
         }}
       >
         Ref: Dahmani S, et al. Pharmacological prevention of sevoflurane- and
@@ -819,14 +783,16 @@ export default function DeliriumEmergenciaPage() {
           margin: "0 0 1.5rem",
           paddingLeft: "1.1rem",
           color: "var(--text-2)",
-          fontSize: "0.66rem",
+          fontSize: "0.82rem",
           lineHeight: 1.9,
         }}
       >
-        <li>Aldecoa C, Bettelli G, Bilotta F, et al. European Society of Anaesthesiology (ESA, hoy ESAIC) evidence-based and consensus-based guideline on postoperative delirium. Eur J Anaesthesiol 2017;34(4):192-214. PMID 28187050 · doi:10.1097/eja.0000000000000594</li>
+        <li>Aldecoa C, Bettelli G, Bilotta F, et al. Update of the European Society of Anaesthesiology and Intensive Care Medicine evidence-based and consensus-based guideline on postoperative delirium in adult patients. Eur J Anaesthesiol 2024;41(2):81-108. PMID 37599617 · doi:10.1097/eja.0000000000001876</li>
         <li>Ely EW, Inouye SK, Bernard GR, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. JAMA 2001;286(21):2703-2710. PMID 11730446 · doi:10.1001/jama.286.21.2703</li>
         <li>Sikich N, Lerman J. Development and psychometric evaluation of the Pediatric Anesthesia Emergence Delirium (PAED) scale. Anesthesiology 2004;100(5):1138-1145. PMID 15114210 · doi:10.1097/00000542-200405000-00015</li>
         <li>Devlin JW, Skrobik Y, Gélinas C, et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption (PADIS). Crit Care Med 2018;46(9):e825-e873. PMID 30113379 · doi:10.1097/ccm.0000000000003299</li>
+        <li>Lewis K, Balas MC, Stollings JL, et al. A Focused Update to the Clinical Practice Guidelines for the Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU. Crit Care Med 2025;53(3):e711-e727. PMID 39982143 · doi:10.1097/ccm.0000000000006574</li>
+        <li>Girard TD, et al. Haloperidol and Ziprasidone for Treatment of Delirium in Critical Illness. N Engl J Med 2018;379(26):2506-2516. PMID 30346242 · doi:10.1056/nejmoa1808217</li>
         <li>Dahmani S, Stany I, Brasher C, et al. Pharmacological prevention of sevoflurane- and desflurane-related emergence agitation in children: meta-analysis. Br J Anaesth 2010;104(2):216-223. PMID 20047899 · doi:10.1093/bja/aep376</li>
         <li>Su X, Meng ZT, Wu XH, et al. Dexmedetomidine for prevention of delirium in elderly patients after non-cardiac surgery. Lancet 2016;388(10054):1893-1902. PMID 27542303 · doi:10.1016/s0140-6736(16)30580-3</li>
         <li>Inouye SK, Bogardus ST, Charpentier PA, et al. A multicomponent intervention to prevent delirium in hospitalized older patients (HELP). N Engl J Med 1999;340(9):669-676. PMID 10053175 · doi:10.1056/nejm199903043400901</li>
@@ -846,22 +812,21 @@ export default function DeliriumEmergenciaPage() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.58rem",
+            fontSize: "0.78rem",
             lineHeight: 1.8,
-            opacity: 0.65,
             textAlign: "center",
           }}
         >
-          {"// dosis y escalas de literatura aceptada (ESAIC 2017 · CAM-ICU · PAED · PADIS)"}
+          {"Dosis y escalas de literatura aceptada (ESAIC 2024 · CAM-ICU · PAED · PADIS)"}
           <br />
-          {"// no sustituye juicio clínico, protocolo institucional ni monitorización"}
+          {"No sustituye juicio clínico, protocolo institucional ni monitorización"}
           <br />
-          {"// antes de sedar al agitado: O₂, dolor, vejiga, glucosa — en ese orden"}
+          Antes de sedar al agitado: O₂, dolor, vejiga, glucosa — en ese orden
         </p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
-          <Link href="/guias" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
-            ← más guías
-          </Link>
+          <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
         </div>
       </footer>
     </div>

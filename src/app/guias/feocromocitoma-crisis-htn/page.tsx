@@ -20,7 +20,7 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Feocromocitoma y crisis hipertensiva — Guía clínica — DEC",
+  title: "Feocromocitoma y crisis hipertensiva — Guía clínica",
   description:
     "Referencia perioperatoria del feocromocitoma: bloqueo alfa antes que beta (fenoxibenzamina/doxazosina 10-14 días), manejo intraop de crisis hipertensiva (fentolamina 1-5 mg IV, nitroprusiato, nicardipino, magnesio, esmolol), hipotensión tras ligar la vena e hipoglucemia. Metas y fármacos IV titulables en crisis HTA general. Endocrine Society 2014, ACC/AHA.",
   openGraph: {
@@ -55,8 +55,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -83,9 +83,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -104,7 +102,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -139,7 +137,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -151,7 +149,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -161,7 +159,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -174,30 +172,23 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function FeocromocitomaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./feocromocitoma.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Feocromocitoma y crisis hipertensiva
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           bloqueo alfa antes que beta · crisis catecolaminérgica intraop · hipotensión post-ligadura · crisis HTA general
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// un tumor que dispara adrenalina a demanda; el orden de los bloqueos no es opcional"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">REFERENCIA</span>
+          <span className="tag tag-accent">Referencia</span>
           <span className="tag tag-muted">Endocrine Society 2014</span>
           <span className="tag tag-muted">ACC/AHA</span>
           <span className="tag tag-muted">Miller · Stoelting</span>
@@ -409,7 +400,7 @@ export default function FeocromocitomaPage() {
           rows={[
             [
               "Emergencia HTA (general)",
-              "↓ ≤ 25% de la TAM en la 1.ª hora; luego a ~160/100–110 en 2–6 h; normalizar en 24–48 h",
+              "↓ ≤ 25% de la PAS en la 1.ª hora; luego < 160/100 mmHg en 2–6 h; después 130–140 mmHg de PAS en 24–48 h",
             ],
             [
               "Disección aórtica",
@@ -426,7 +417,7 @@ export default function FeocromocitomaPage() {
           ]}
         />
         <Src>
-          Whelton PK, et al. 2017 ACC/AHA Hypertension Guideline. J Am Coll Cardiol 2018;71:e127-e248. ·
+          Jones DW, et al. 2025 AHA/ACC Hypertension Guideline. J Am Coll Cardiol 2025;86(18):1567-1678. PMID 40815242 · doi:10.1016/j.jacc.2025.05.007 (meta general). · Whelton PK, et al. 2017 ACC/AHA. J Am Coll Cardiol 2018;71:e127-e248 (disección aórtica). ·
           Lenders JWM, et al. J Clin Endocrinol Metab 2014;99:1915 (contexto catecolaminérgico).
         </Src>
         <Table
@@ -465,7 +456,7 @@ export default function FeocromocitomaPage() {
             ["Esmolol (taquiarritmia)", "0.5 mg/kg bolo → 50–200 µg/kg/min", "Miller"],
             ["Post-ligadura hipoTA", "Fluidos 1.º → noradrenalina si refractaria", "Endocrine Soc / Stoelting"],
             ["Post-ligadura glucemia", "Vigilar; dextrosa IV si hipoglucemia", "Stoelting / Miller"],
-            ["Emergencia HTA general", "↓ ≤ 25% TAM en 1.ª h", "ACC/AHA 2017"],
+            ["Emergencia HTA general", "↓ ≤ 25% de la PAS en 1.ª h", "AHA/ACC 2025"],
           ]}
         />
       </Section>
@@ -474,11 +465,12 @@ export default function FeocromocitomaPage() {
       <Section n="07" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
           <li>Lenders JWM, Duh QY, Eisenhofer G, et al. Pheochromocytoma and Paraganglioma: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab 2014;99(6):1915-1942.</li>
           <li>Roizen MF, Fleisher LA. Anesthetic implications of concurrent diseases — pheochromocytoma. En: Miller&apos;s Anesthesia.</li>
           <li>Hines RL, Marschall KE. Stoelting&apos;s Anesthesia and Co-Existing Disease — endocrine disease / pheochromocytoma.</li>
+          <li>Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. J Am Coll Cardiol 2025;86(18):1567-1678. PMID 40815242 · doi:10.1016/j.jacc.2025.05.007</li>
           <li>Whelton PK, Carey RM, Aronow WS, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. J Am Coll Cardiol 2018;71(19):e127-e248.</li>
           <li>Roizen MF. Preoperative preparation criteria for pheochromocytoma resection (Roizen criteria).</li>
         </ol>
@@ -486,21 +478,10 @@ export default function FeocromocitomaPage() {
 
       {/* Disclaimer con humor negro seco (SOLO en el footer) */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p
-          className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
-        >
-          {"// dosis y metas de literatura aceptada (Endocrine Society 2014, ACC/AHA 2017, Miller, Stoelting)"}
-          <br />
-          {"// referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
-          <br />
-          {"// alfa antes que beta: el único orden en el que el paciente sale del quirófano por su propio pie"}
-          <br />
-          {"// si inviertes los bloqueos, la crisis la firmas tú, no el tumor"}
-        </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

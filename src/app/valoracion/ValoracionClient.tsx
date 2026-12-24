@@ -54,6 +54,7 @@ import {
   type Patient,
 } from "@/lib/patient/PatientContext";
 import { openPatientReport } from "@/lib/patient/patientReport";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Parsing — acepta coma o punto; vacío = null.
@@ -175,7 +176,7 @@ const CAPRINI_FIELDS: { key: BoolPatientKey; label: string; hint: string }[] = [
   { key: "varicoseVeins", label: "Venas varicosas", hint: "Caprini +1" },
   { key: "legEdema", label: "Piernas edematizadas", hint: "Caprini +1" },
   { key: "ocpHrt", label: "ACO / terapia hormonal", hint: "Caprini +1" },
-  { key: "pregnancyPostpartum", label: "Embarazo / postparto (<1 mes)", hint: "Caprini +1" },
+  { key: "pregnancyPostpartum", label: "Embarazo / posparto (<1 mes)", hint: "Caprini +1" },
   { key: "recurrentMiscarriage", label: "Aborto espontáneo recurrente", hint: "Caprini +1" },
   { key: "sepsisRecent", label: "Sepsis (<1 mes)", hint: "Caprini +1" },
   { key: "acuteMi", label: "IAM agudo", hint: "Caprini +1" },
@@ -243,35 +244,29 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
     >
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./valoracion-preanestesica.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>Valoración preanestésica</h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.65rem", marginTop: "0.25rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.25rem", lineHeight: 1.7 }}
         >
           scores de riesgo + hoja PDF · usa el paciente activo (barra superior)
-          <br />
-          {/* humor negro — no aplica al contenido clínico */}
-          <span style={{ opacity: 0.6 }}>{"// una historia clínica sin escribirla; la firma sigue siendo tuya"}</span>
         </p>
       </div>
 
       {/* ==================== DATOS BÁSICOS (paciente activo) ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> DATOS BÁSICOS
+          <span className="dot" /> Datos básicos
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}>
-            {"// estos campos son el paciente activo compartido: editarlos aquí los actualiza en toda la app"}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
+            {"Estos campos son el paciente activo compartido: editarlos aquí los actualiza en toda la app"}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: "0.6rem" }}>
-            <FieldNum label="peso (kg)" value={numToText(active.weightKg)} onChange={(t) => setActive({ weightKg: parseNumber(t) })} placeholder="70" />
-            <FieldNum label="talla (cm)" value={numToText(active.heightCm)} onChange={(t) => setActive({ heightCm: parseNumber(t) })} placeholder="170" />
-            <FieldNum label="edad (años)" value={numToText(active.ageYears)} onChange={(t) => setActive({ ageYears: parseNumber(t) })} placeholder="68" />
-            <Field label="sexo">
+            <FieldNum label="Peso (kg)" value={numToText(active.weightKg)} onChange={(t) => setActive({ weightKg: parseNumber(t) })} placeholder="70" />
+            <FieldNum label="Talla (cm)" value={numToText(active.heightCm)} onChange={(t) => setActive({ heightCm: parseNumber(t) })} placeholder="170" />
+            <FieldNum label="Edad (años)" value={numToText(active.ageYears)} onChange={(t) => setActive({ ageYears: parseNumber(t) })} placeholder="68" />
+            <Field label="Sexo">
               <select
                 className="calc-select mono"
                 value={active.sex}
@@ -281,11 +276,11 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
                 <option value="female">♀ femenino</option>
               </select>
             </Field>
-            <Field label="etiqueta">
-              <input className="calc-input mono" value={active.label} onChange={(e) => setActive({ label: e.target.value })} placeholder="paciente" />
+            <Field label="Etiqueta">
+              <input className="calc-input mono" value={active.label} onChange={(e) => setActive({ label: e.target.value })} placeholder="Paciente" />
             </Field>
-            <Field label="expediente">
-              <input className="calc-input mono" value={active.mrn ?? ""} onChange={(e) => setActive({ mrn: e.target.value })} placeholder="opcional" />
+            <Field label="Expediente">
+              <input className="calc-input mono" value={active.mrn ?? ""} onChange={(e) => setActive({ mrn: e.target.value })} placeholder="Opcional" />
             </Field>
           </div>
         </div>
@@ -294,10 +289,10 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       {/* ==================== ASA · VÍA AÉREA · CIRUGÍA ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> ASA · VÍA AÉREA · CIRUGÍA
+          <span className="dot" /> ASA · vía aérea · cirugía
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
-          <Field label="clasificación ASA">
+          <Field label="Clasificación ASA">
             <select
               className="calc-select mono"
               value={active.asaClass ?? ""}
@@ -309,12 +304,12 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
               ))}
             </select>
           </Field>
-          <label className="mono" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--text-1)", fontSize: "0.72rem", cursor: "pointer" }}>
+          <label className="mono" style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "var(--text-1)", fontSize: "0.82rem", cursor: "pointer" }}>
             <input type="checkbox" checked={active.asaEmergency ?? false} onChange={(e) => setActive({ asaEmergency: e.target.checked })} />
             modificador de emergencia (sufijo &laquo;E&raquo;)
           </label>
 
-          <Field label="vía aérea — Mallampati">
+          <Field label="Vía aérea — Mallampati">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "1px", background: "var(--border)", border: "1px solid var(--border)" }}>
               <Segment active={active.mallampati == null} onClick={() => setActive({ mallampati: undefined })} label="—" />
               {MALLAMPATI_OPTIONS.map((o) => (
@@ -323,15 +318,15 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
             </div>
           </Field>
 
-          <Field label="riesgo quirúrgico (RCRI)">
+          <Field label="Riesgo quirúrgico (RCRI)">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1px", background: "var(--border)", border: "1px solid var(--border)" }}>
               <Segment active={active.surgeryRisk == null} onClick={() => setActive({ surgeryRisk: undefined })} label="—" />
               {SURGERY_RISK_OPTIONS.map((o) => (
                 <Segment key={o.value} active={active.surgeryRisk === o.value} onClick={() => setActive({ surgeryRisk: o.value })} label={o.label} />
               ))}
             </div>
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
-              {"// alto = intraperitoneal / intratorácica / vascular suprainguinal (Lee 1999) → +1 RCRI"}
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
+              {"Alto = intraperitoneal / intratorácica / vascular suprainguinal (Lee 1999) → +1 RCRI"}
             </div>
           </Field>
         </div>
@@ -340,7 +335,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       {/* ==================== COMORBILIDADES ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> COMORBILIDADES / ANTECEDENTES
+          <span className="dot" /> Comorbilidades / antecedentes
         </div>
         <div className="panel-body" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.5rem" }}>
           {COMORBIDITIES.map((c) => {
@@ -367,14 +362,14 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
                     alignItems: "center", justifyContent: "center",
                     border: `1px solid ${on ? "var(--accent)" : "var(--border-hi)"}`,
                     background: on ? "var(--accent)" : "transparent",
-                    color: on ? "#000" : "var(--text-3)", fontSize: "0.75rem", fontWeight: 700, lineHeight: 1,
+                    color: on ? "#000" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
                   }}
                 >
                   {on ? "✓" : ""}
                 </span>
                 <span style={{ display: "grid", gap: "0.1rem" }}>
-                  <span style={{ color: on ? "var(--text-0)" : "var(--text-1)", fontSize: "0.76rem", fontWeight: 600 }}>{c.label}</span>
-                  <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem" }}>{"// " + c.hint}</span>
+                  <span style={{ color: on ? "var(--text-0)" : "var(--text-1)", fontSize: "0.9rem", fontWeight: 600 }}>{c.label}</span>
+                  <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>{c.hint}</span>
                 </span>
               </button>
             );
@@ -385,7 +380,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       {/* ==================== NVPO (Apfel) · LABS · AYUNO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> NVPO · LABORATORIO · AYUNO
+          <span className="dot" /> NVPO · laboratorio · ayuno
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.5rem" }}>
@@ -393,12 +388,12 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
             <Check label="Opioides postoperatorios previstos" hint="Apfel +1" checked={active.postopOpioids ?? false} onChange={(v) => setActive({ postopOpioids: v })} />
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "0.6rem" }}>
-            <FieldNum label="hematocrito (%)" value={numToText(active.hematocrit)} onChange={(t) => setActive({ hematocrit: parseNumber(t) ?? undefined })} placeholder="42" />
-            <FieldNum label="creatinina (mg/dL)" value={numToText(active.creatinine)} onChange={(t) => setActive({ creatinine: parseNumber(t) ?? undefined })} placeholder="1.1" />
-            <FieldNum label="ayuno (horas)" value={numToText(active.fastingHours)} onChange={(t) => setActive({ fastingHours: parseNumber(t) ?? undefined })} placeholder="8" />
+            <FieldNum label="Hematocrito (%)" value={numToText(active.hematocrit)} onChange={(t) => setActive({ hematocrit: parseNumber(t) ?? undefined })} placeholder="42" />
+            <FieldNum label="Creatinina (mg/dL)" value={numToText(active.creatinine)} onChange={(t) => setActive({ creatinine: parseNumber(t) ?? undefined })} placeholder="1.1" />
+            <FieldNum label="Ayuno (horas)" value={numToText(active.fastingHours)} onChange={(t) => setActive({ fastingHours: parseNumber(t) ?? undefined })} placeholder="8" />
           </div>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}>
-            {"// creatinina > 2 mg/dL suma +1 al RCRI y alimenta Cockcroft-Gault · hematocrito alimenta la MABL (Hct mín 21%)"}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}>
+            {"Creatinina > 2 mg/dL suma +1 al RCRI y alimenta Cockcroft-Gault · hematocrito alimenta la MABL (Hct mín 21%)"}
           </div>
         </div>
       </div>
@@ -406,13 +401,13 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       {/* ==================== PROCEDIMIENTO (dependiente de procedimiento) ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PROCEDIMIENTO
+          <span className="dot" /> Procedimiento
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}>
-            {"// alimenta ARISCAT (sitio/duración/emergencia), SORT (magnitud/urgencia/especialidad/cáncer) y Gupta MICA (tipo/estado funcional)"}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
+            {"Alimenta ARISCAT (sitio/duración/emergencia), SORT (magnitud/urgencia/especialidad/cáncer) y Gupta MICA (tipo/estado funcional)"}
           </div>
-          <Field label="sitio quirúrgico (ARISCAT)">
+          <Field label="Sitio quirúrgico (ARISCAT)">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1px", background: "var(--border)", border: "1px solid var(--border)" }}>
               <Segment active={active.surgicalSite == null} onClick={() => setActive({ surgicalSite: undefined })} label="—" />
               {SURGICAL_SITE_OPTIONS.map((o) => (
@@ -421,26 +416,26 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
             </div>
           </Field>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0.6rem" }}>
-            <FieldNum label="duración prevista (h)" value={numToText(active.surgeryDurationHours)} onChange={(t) => setActive({ surgeryDurationHours: parseNumber(t) ?? undefined })} placeholder="1.5" />
-            <Field label="urgencia (SORT)">
+            <FieldNum label="Duración prevista (h)" value={numToText(active.surgeryDurationHours)} onChange={(t) => setActive({ surgeryDurationHours: parseNumber(t) ?? undefined })} placeholder="1.5" />
+            <Field label="Urgencia (SORT)">
               <select className="calc-select mono" value={active.surgeryUrgency ?? ""} onChange={(e) => setActive({ surgeryUrgency: e.target.value === "" ? undefined : (e.target.value as SurgeryUrgency) })}>
                 <option value="">— sin definir —</option>
                 {URGENCY_OPTIONS.map((o) => (<option key={o.value} value={o.value}>{o.label}</option>))}
               </select>
             </Field>
-            <Field label="magnitud quirúrgica (SORT)">
+            <Field label="Magnitud quirúrgica (SORT)">
               <select className="calc-select mono" value={active.surgeryMagnitude ?? ""} onChange={(e) => setActive({ surgeryMagnitude: e.target.value === "" ? undefined : (e.target.value as SurgeryMagnitude) })}>
                 <option value="">— sin definir —</option>
                 {MAGNITUDE_OPTIONS.map((o) => (<option key={o.value} value={o.value}>{o.label}</option>))}
               </select>
             </Field>
-            <Field label="estado funcional (Gupta)">
+            <Field label="Estado funcional (Gupta)">
               <select className="calc-select mono" value={active.functionalStatus ?? ""} onChange={(e) => setActive({ functionalStatus: e.target.value === "" ? undefined : (e.target.value as FunctionalStatus) })}>
                 <option value="">— sin definir —</option>
                 {FUNCTIONAL_OPTIONS.map((o) => (<option key={o.value} value={o.value}>{o.label}</option>))}
               </select>
             </Field>
-            <Field label="tipo de cirugía (Gupta MICA)">
+            <Field label="Tipo de cirugía (Gupta MICA)">
               <select className="calc-select mono" value={active.guptaSurgeryType ?? ""} onChange={(e) => setActive({ guptaSurgeryType: e.target.value === "" ? undefined : (e.target.value as GuptaSurgeryType) })}>
                 <option value="">— sin definir —</option>
                 {GUPTA_SURGERY_OPTIONS.map((o) => (<option key={o.value} value={o.value}>{o.label}</option>))}
@@ -463,13 +458,13 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
         <div className="panel-body" style={{ display: "grid", gap: "0.85rem" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0.6rem" }}>
             <FieldNum label="SpO₂ preop (%)" value={numToText(active.spo2Preop)} onChange={(t) => setActive({ spo2Preop: parseNumber(t) ?? undefined })} placeholder="98" />
-            <FieldNum label="hemoglobina (g/dL)" value={numToText(active.hemoglobin)} onChange={(t) => setActive({ hemoglobin: parseNumber(t) ?? undefined })} placeholder="14" />
+            <FieldNum label="Hemoglobina (g/dL)" value={numToText(active.hemoglobin)} onChange={(t) => setActive({ hemoglobin: parseNumber(t) ?? undefined })} placeholder="14" />
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "0.5rem" }}>
             <Check label="Infección respiratoria (<1 mes)" hint="ARISCAT +17" checked={active.respInfectionRecent ?? false} onChange={(v) => setActive({ respInfectionRecent: v })} />
           </div>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}>
-            {"// SpO₂ ≥96→0 · 91-95→8 · ≤90→24 · anemia Hb≤10→+11 (si solo hay Hct, se deriva Hb≈Hct/3) · edad/sitio/duración/emergencia arriba"}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}>
+            {"SpO₂ ≥96→0 · 91-95→8 · ≤90→24 · anemia Hb≤10→+11 (si solo hay Hct, se deriva Hb≈Hct/3) · edad/sitio/duración/emergencia arriba"}
           </div>
         </div>
       </div>
@@ -480,8 +475,8 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
           <span className="dot" /> TEV (Caprini 2005)
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.6rem" }}>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.6 }}>
-            {"// edad, IMC>25, EPOC, ICC, cáncer y magnitud quirúrgica se toman de las secciones anteriores · aquí van los factores restantes"}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.6 }}>
+            {"Edad, IMC>25, EPOC, ICC, cáncer y magnitud quirúrgica se toman de las secciones anteriores · aquí van los factores restantes"}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.5rem" }}>
             {CAPRINI_FIELDS.map((f) => (
@@ -500,17 +495,17 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       {/* ==================== TEXTO LIBRE ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> ALERGIAS · MEDICACIÓN · NOTAS
+          <span className="dot" /> Alergias · medicación · notas
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
-          <Field label="alergias">
+          <Field label="Alergias">
             <textarea className="calc-input mono" style={{ resize: "vertical", minHeight: "2.2rem" }} value={active.allergies ?? ""} onChange={(e) => setActive({ allergies: e.target.value })} placeholder="NKDA / látex / fármacos…" />
           </Field>
-          <Field label="medicación habitual">
-            <textarea className="calc-input mono" style={{ resize: "vertical", minHeight: "2.2rem" }} value={active.medications ?? ""} onChange={(e) => setActive({ medications: e.target.value })} placeholder="antihipertensivos, anticoagulantes, insulina…" />
+          <Field label="Medicación habitual">
+            <textarea className="calc-input mono" style={{ resize: "vertical", minHeight: "2.2rem" }} value={active.medications ?? ""} onChange={(e) => setActive({ medications: e.target.value })} placeholder="Antihipertensivos, anticoagulantes, insulina…" />
           </Field>
-          <Field label="notas">
-            <textarea className="calc-input mono" style={{ resize: "vertical", minHeight: "2.2rem" }} value={active.notes ?? ""} onChange={(e) => setActive({ notes: e.target.value })} placeholder="plan anestésico, hallazgos, consideraciones…" />
+          <Field label="Notas">
+            <textarea className="calc-input mono" style={{ resize: "vertical", minHeight: "2.2rem" }} value={active.notes ?? ""} onChange={(e) => setActive({ notes: e.target.value })} placeholder="Plan anestésico, hallazgos, consideraciones…" />
           </Field>
         </div>
       </div>
@@ -595,7 +590,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       </div>
 
       {/* ==================== FUENTES ==================== */}
-      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.8, marginBottom: "1.25rem" }}>
+      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, marginBottom: "1.25rem" }}>
         <div style={{ color: "var(--text-2)", marginBottom: "0.3rem" }}>Fuentes de los scores</div>
         RCRI — Lee TH, et al. Circulation. 1999;100(10):1043-1049.
         <br />
@@ -617,12 +612,12 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
       </div>
 
       {/* Disclaimer con humor negro */}
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", opacity: 0.6, textAlign: "center", lineHeight: 1.7 }}>
-        {"// valoración preanestésica — scores poblacionales de literatura aceptada, no destino"}
+      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", textAlign: "center", lineHeight: 1.7 }}>
+        {"Valoración preanestésica — scores poblacionales de literatura aceptada, no destino"}
         <br />
-        {"// STOP-BANG es parcial (faltan ítems no recogidos); reestratifica con la escala completa si procede"}
+        {"STOP-BANG es parcial (faltan ítems no recogidos); reestratifica con la escala completa si procede"}
         <br />
-        {"// la app calcula, el médico decide y firma"}
+        La app calcula, el médico decide y firma
       </p>
       </div>
     </ProGateClient>
@@ -637,7 +632,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     <label style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
       <span
         className="mono"
-        style={{ color: "var(--text-3)", fontSize: "0.6rem", letterSpacing: "0.05em", textTransform: "uppercase" }}
+        style={{ color: "var(--text-3)", fontSize: "0.78rem" }}
       >
         {label}
       </span>
@@ -659,7 +654,7 @@ function FieldNum({
 }) {
   return (
     <Field label={label}>
-      <input
+      <InputDecimal
         type="number"
         inputMode="decimal"
         className="calc-input mono"
@@ -680,7 +675,7 @@ function Segment({ active, onClick, label }: { active: boolean; onClick: () => v
       onClick={onClick}
       className="mono"
       style={{
-        padding: "0.5rem 0.25rem", fontSize: "0.65rem", cursor: "pointer", border: "none",
+        padding: "0.5rem 0.25rem", fontSize: "0.82rem", cursor: "pointer", border: "none",
         background: active ? "var(--accent)" : "var(--bg-1)",
         color: active ? "#000" : "var(--text-2)", transition: "all 0.15s",
       }}
@@ -722,14 +717,14 @@ function Check({
           alignItems: "center", justifyContent: "center",
           border: `1px solid ${checked ? "var(--accent)" : "var(--border-hi)"}`,
           background: checked ? "var(--accent)" : "transparent",
-          color: checked ? "#000" : "var(--text-3)", fontSize: "0.75rem", fontWeight: 700, lineHeight: 1,
+          color: checked ? "#000" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
         }}
       >
         {checked ? "✓" : ""}
       </span>
       <span style={{ display: "grid", gap: "0.1rem" }}>
-        <span style={{ color: checked ? "var(--text-0)" : "var(--text-1)", fontSize: "0.76rem", fontWeight: 600 }}>{label}</span>
-        <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem" }}>{"// " + hint}</span>
+        <span style={{ color: checked ? "var(--text-0)" : "var(--text-1)", fontSize: "0.9rem", fontWeight: 600 }}>{label}</span>
+        <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>{hint}</span>
       </span>
     </button>
   );
@@ -740,12 +735,12 @@ function ScoreCard({ title, value, sub, color }: { title: string; value: string;
     <div style={{ background: "var(--bg-2)", textAlign: "center", padding: "0.75rem 0.5rem" }}>
       <div
         className="mono"
-        style={{ color: "var(--text-3)", fontSize: "0.55rem", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "0.3rem" }}
+        style={{ color: "var(--text-3)", fontSize: "0.78rem", marginBottom: "0.3rem" }}
       >
         {title}
       </div>
       <div style={{ color, fontSize: "1.5rem", fontWeight: 700, fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>{value}</div>
-      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem", lineHeight: 1.4 }}>{sub}</div>
+      <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem", lineHeight: 1.4 }}>{sub}</div>
     </div>
   );
 }

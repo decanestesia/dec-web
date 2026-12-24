@@ -37,6 +37,7 @@ import {
   type TargetMode,
   type SimConfig,
 } from "@/lib/tci/engine";
+import { InputDecimal } from "@/components/NumInput";
 
 // Densidad de fármaco (mg/mL) de la solución en jeringa/bomba, para
 // convertir masa→volumen (mL/h). Valores por defecto de presentaciones
@@ -67,11 +68,9 @@ function massToMl(massNatural: number, unit: "mg" | "mcg", concMgMl: number): nu
 
 const labelStyle: React.CSSProperties = {
   color: "var(--text-3)",
-  fontSize: "0.6rem",
+  fontSize: "0.78rem",
   display: "block",
   marginBottom: "0.25rem",
-  letterSpacing: "0.05em",
-  textTransform: "uppercase",
 };
 
 export default function TciClient({ isPro = false }: { isPro?: boolean }) {
@@ -229,27 +228,20 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 780 }}>
       {/* Header */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./tci.sh --target-controlled-infusion
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>TCI / TIVA</h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.65rem", marginTop: "0.25rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.25rem", lineHeight: 1.7 }}
         >
           infusión controlada por objetivo · modelos PK poblacionales · plasma / sitio-efecto
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// bolo + velocidad de mantenimiento para alcanzar/mantener Cp o Ce"}
-          </span>
         </p>
       </div>
 
       {/* CAVEAT */}
       <div className="panel" style={{ borderLeft: "3px solid var(--amber)", marginBottom: "1rem" }}>
         <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-          <span style={{ color: "var(--amber)", fontSize: "0.9rem" }}>⚠</span>
-          <p style={{ color: "var(--text-1)", fontSize: "0.72rem", lineHeight: 1.65, margin: 0 }}>
+          <span style={{ color: "var(--amber)", fontSize: "0.95rem" }}>⚠</span>
+          <p style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65, margin: 0 }}>
             Simulación <strong>poblacional</strong> de un TCI de lazo abierto. La
             variabilidad interindividual es grande. No sustituye a una bomba TCI
             certificada ni a la monitorización (BIS/entropía, hemodinámica,
@@ -263,7 +255,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {/* MODELO */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> FÁRMACO Y MODELO
+          <span className="dot" /> Fármaco y modelo
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div>
@@ -281,7 +273,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                 </optgroup>
               ))}
             </select>
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
               {model.citation}
             </div>
           </div>
@@ -291,7 +283,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
               className="mono"
               style={{
                 color: "var(--amber)",
-                fontSize: "0.58rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.5,
                 background: "var(--bg-1)",
                 border: "1px solid var(--border)",
@@ -308,30 +300,30 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {/* PACIENTE */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> PACIENTE
+          <span className="dot" /> Paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5, opacity: 0.85 }}>
-            {"// del "}
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5, opacity: 0.85 }}>
+            {"Del"}
             <span style={{ color: "var(--cyan)" }}>paciente activo</span>
             {" — editar aquí lo actualiza en todas las calculadoras"}
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.75rem" }}>
             <div>
               <label className="mono" style={labelStyle}>Peso (kg)</label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="70" value={weightText} onChange={(e) => setWeightText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="70" value={weightText} onChange={(e) => setWeightText(e.target.value)} min={0} step="any" />
             </div>
             <div>
               <label className="mono" style={labelStyle}>
                 Edad (años){needsFull ? " *" : ""}
               </label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="40" value={ageText} onChange={(e) => setAgeText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="40" value={ageText} onChange={(e) => setAgeText(e.target.value)} min={0} step="any" />
             </div>
             <div>
               <label className="mono" style={labelStyle}>
                 Talla (cm){needsFull ? " *" : ""}
               </label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="170" value={heightText} onChange={(e) => setHeightText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="170" value={heightText} onChange={(e) => setHeightText(e.target.value)} min={0} step="any" />
             </div>
           </div>
           <div>
@@ -344,7 +336,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                   onClick={() => setSex(s)}
                   className="mono"
                   style={{
-                    flex: 1, padding: "0.45rem", fontSize: "0.7rem", cursor: "pointer",
+                    flex: 1, padding: "0.45rem", fontSize: "0.82rem", cursor: "pointer",
                     background: sex === s ? "var(--accent)" : "var(--bg-1)",
                     color: sex === s ? "#000" : "var(--text-2)",
                     border: `1px solid ${sex === s ? "var(--accent)" : "var(--border)"}`,
@@ -356,7 +348,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
             </div>
           </div>
           {needsFull ? (
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.52rem", opacity: 0.7 }}>
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", }}>
               {"* este modelo requiere edad, talla y sexo (covariables)"}
             </div>
           ) : null}
@@ -366,7 +358,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {/* OBJETIVO */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> OBJETIVO DE CONCENTRACIÓN
+          <span className="dot" /> Objetivo de concentración
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           {/* Modo plasma / effect */}
@@ -385,7 +377,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                     className="mono"
                     title={disabled ? "este modelo no tiene ke0 publicado → solo plasma" : ""}
                     style={{
-                      padding: "0.5rem 0.25rem", fontSize: "0.62rem", cursor: disabled ? "not-allowed" : "pointer",
+                      padding: "0.5rem 0.25rem", fontSize: "0.78rem", cursor: disabled ? "not-allowed" : "pointer",
                       border: "none",
                       opacity: disabled ? 0.4 : 1,
                       background: activeMode ? "var(--accent)" : "var(--bg-1)",
@@ -398,8 +390,8 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
               })}
             </div>
             {!model.effectSite ? (
-              <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.52rem", marginTop: "0.3rem", opacity: 0.8 }}>
-                {"// este modelo no incluye ke0 verificado → solo modo plasma"}
+              <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.3rem", opacity: 0.8 }}>
+                {"Este modelo no incluye ke0 verificado → solo modo plasma"}
               </div>
             ) : null}
             {/* Aviso de ke0 no validado / debatido / pump-dependiente */}
@@ -408,7 +400,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                 className="mono"
                 style={{
                   color: "var(--amber)",
-                  fontSize: "0.56rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.5,
                   marginTop: "0.4rem",
                   background: "var(--bg-1)",
@@ -427,20 +419,20 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
               <label className="mono" style={labelStyle}>
                 Objetivo {effectiveMode === "effect" ? "Ce" : "Cp"} ({model.concUnit})
               </label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="3.0" value={targetText} onChange={(e) => setTargetText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="3.0" value={targetText} onChange={(e) => setTargetText(e.target.value)} min={0} step="any" />
             </div>
             <div>
               <label className="mono" style={labelStyle}>Simular durante (min)</label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="10" value={durationText} onChange={(e) => setDurationText(e.target.value)} min={1} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="10" value={durationText} onChange={(e) => setDurationText(e.target.value)} min={1} step="any" />
             </div>
           </div>
 
           <div>
             <label className="mono" style={labelStyle}>Concentración de la jeringa (mg/mL) — para mL/h</label>
-            <input type="number" inputMode="decimal" className="calc-input mono" placeholder="10" value={concText} onChange={(e) => setConcText(e.target.value)} min={0} step="any" />
+            <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="10" value={concText} onChange={(e) => setConcText(e.target.value)} min={0} step="any" />
           </div>
 
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}>
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
             {model.refTarget}
           </div>
         </div>
@@ -450,7 +442,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {result && !result.invalid ? (
         <div className="panel fade-up" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> PLAN DE INFUSIÓN
+            <span className="dot" /> Plan de infusión
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
             {/* Bolo inicial */}
@@ -512,7 +504,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.6rem" }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
-              <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.8rem" }}>
+              <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>
                 BIS a {Math.round(result.lastSample.tMin)} min (Ce {result.lastSample.ce.toFixed(2)} {model.concUnit})
               </span>
               <span style={{ flex: 1 }} />
@@ -528,15 +520,15 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                 {Math.round(result.bisNow)}
               </span>
             </div>
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}>
-              {"// Eleveld 2018: BIS = 93·(1 − Ce^γ/(Ce50^γ+Ce^γ)); γ asimétrico 1.89/1.47; Ce50 baja con la edad."}
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
+              {"Eleveld 2018: BIS = 93·(1 − Ce^γ/(Ce50^γ+Ce^γ)); γ asimétrico 1.89/1.47; Ce50 baja con la edad."}
               {" "}Anestesia ~BIS 40-60; sedación ~70-85.
             </div>
             <div
               className="mono"
               style={{
                 color: "var(--amber)",
-                fontSize: "0.58rem",
+                fontSize: "0.78rem",
                 lineHeight: 1.5,
                 background: "var(--bg-1)",
                 border: "1px solid var(--border)",
@@ -557,7 +549,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
             <span className="dot" /> TRAYECTORIA (Cp / Ce · infusión)
           </div>
           <div className="panel-body" style={{ overflowX: "auto" }}>
-            <table className="mono" style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.66rem", minWidth: 420 }}>
+            <table className="mono" style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.82rem", minWidth: 420 }}>
               <thead>
                 <tr style={{ color: "var(--text-3)", textAlign: "right" }}>
                   <th style={thStyle}>t (min)</th>
@@ -582,8 +574,8 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                   ))}
               </tbody>
             </table>
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.52rem", marginTop: "0.5rem", lineHeight: 1.5 }}>
-              {"// dosis total simulada: "}
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.5rem", lineHeight: 1.5 }}>
+              {"Dosis total simulada:"}
               {result.sim.totalDose.toFixed(result.sim.totalDose < 10 ? 2 : 1)} {unitLabel}
               {effectiveMode === "effect"
                 ? " · en effect-site el plasma se sobredosifica al inicio (overpressure) para acelerar la Ce"
@@ -597,7 +589,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {result ? (
         <div className="panel" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> PARÁMETROS PK DEL PACIENTE
+            <span className="dot" /> Parámetros PK del paciente
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.35rem" }}>
             <PkRow label="V1 (central)" value={`${result.micro.V1.toFixed(2)} L`} />
@@ -608,7 +600,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
             {result.micro.Q3 > 0 ? <PkRow label="Q3" value={`${result.micro.Q3.toFixed(3)} L/min`} /> : null}
             {result.micro.ke0 > 0 ? <PkRow label="ke0 (equilibrio Ce)" value={`${result.micro.ke0.toFixed(3)} min⁻¹`} /> : null}
             {result.invalid ? (
-              <div className="mono" style={{ color: "var(--red)", fontSize: "0.62rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
+              <div className="mono" style={{ color: "var(--red)", fontSize: "0.78rem", marginTop: "0.3rem", lineHeight: 1.5 }}>
                 ⚠ El modelo produce parámetros no válidos con estas covariables
                 (probable IMC/edad fuera de rango — p.ej. LBM de James negativa).
                 No se muestra plan de infusión: usa otro modelo.
@@ -617,12 +609,12 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
           </div>
         </div>
       ) : (
-        <div className="mono" style={{ padding: "1.5rem", textAlign: "center", color: "var(--text-3)", fontSize: "0.7rem", border: "1px dashed var(--border)", background: "var(--bg-1)", marginBottom: "1rem" }}>
+        <div className="mono" style={{ padding: "1.5rem", textAlign: "center", color: "var(--text-3)", fontSize: "0.82rem", border: "1px dashed var(--border)", background: "var(--bg-1)", marginBottom: "1rem" }}>
           {needsFull
             ? "Ingresa peso, edad y talla válidos para simular."
             : "Ingresa un peso válido para simular."}
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>{"// sin covariables no hay farmacocinética"}</span>
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}></span>
         </div>
       )}
 
@@ -634,12 +626,12 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
           onClick={() => setShowNonTci((v) => !v)}
           style={{ width: "100%", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
         >
-          <span className="dot" style={{ background: "var(--text-3)", boxShadow: "none" }} /> FÁRMACOS SIN MODELO TCI — DOSIS POR PESO {showNonTci ? "▾" : "▸"}
+          <span className="dot" style={{ background: "var(--text-3)", boxShadow: "none" }} /> Fármacos sin modelo TCI — dosis por peso {showNonTci ? "▾" : "▸"}
         </button>
         {showNonTci ? (
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
-            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5, marginBottom: "0.2rem" }}>
-              {"// no compartimental: se titula por efecto (TOF, ACT, magnesemia…), no por concentración diana"}
+            <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5, marginBottom: "0.2rem" }}>
+              {"No compartimental: se titula por efecto (TOF, ACT, magnesemia…), no por concentración diana"}
             </div>
             {WEIGHT_DOSE_MODELS.map((d) => {
               const w = weightKg && weightKg > 0 ? weightKg : null;
@@ -648,10 +640,10 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
               return (
                 <div key={d.id} style={{ borderTop: "1px solid var(--border)", paddingTop: "0.45rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" }}>
-                    <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.78rem", fontWeight: 600 }}>{d.drug}</span>
-                    <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem" }}>{d.note} · no-TCI</span>
+                    <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.9rem", fontWeight: 600 }}>{d.drug}</span>
+                    <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>{d.note} · no-TCI</span>
                   </div>
-                  <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.62rem", marginTop: "0.2rem", lineHeight: 1.6 }}>
+                  <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem", marginTop: "0.2rem", lineHeight: 1.6 }}>
                     {d.bolusPerKg ? (
                       <div>
                         bolo {d.bolusPerKg[0]}–{d.bolusPerKg[1]} {d.id === "protamina" ? `mg/100 UI` : `${massUnit}/kg`}
@@ -669,7 +661,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                       </div>
                     ) : null}
                   </div>
-                  <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.5rem", marginTop: "0.15rem", lineHeight: 1.5, opacity: 0.85 }}>
+                  <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.15rem", lineHeight: 1.5, opacity: 0.85 }}>
                     {d.reason} · {d.citation}
                   </div>
                 </div>
@@ -682,10 +674,10 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {/* NOTAS DE MODELO */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> CÓMO FUNCIONA (Y QUÉ NO ES)
+          <span className="dot" /> Cómo funciona (y qué no es)
         </div>
         <div className="panel-body">
-          <ul style={{ margin: "0 0 0 1.1rem", padding: 0, color: "var(--text-1)", fontSize: "0.76rem", lineHeight: 1.7 }}>
+          <ul style={{ margin: "0 0 0 1.1rem", padding: 0, color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.7 }}>
             <li style={{ marginBottom: "0.45rem" }}>
               Modelo mamilar de 3 compartimentos + sitio efecto (ke0), integrado
               numéricamente (Euler, Δt = 1 s). Esquema <strong>BET</strong> (Bolo +
@@ -724,9 +716,9 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       {/* REFERENCIAS */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> REFERENCIAS
+          <span className="dot" /> Referencias
         </div>
-        <div className="panel-body mono" style={{ color: "var(--text-2)", fontSize: "0.58rem", lineHeight: 1.8, display: "grid", gap: "0.3rem" }}>
+        <div className="panel-body mono" style={{ color: "var(--text-2)", fontSize: "0.78rem", lineHeight: 1.8, display: "grid", gap: "0.3rem" }}>
           <div>1. Schnider TW, et al. The influence of method of administration and covariates on the pharmacokinetics of propofol. Anesthesiology. 1998;88(5):1170-82.</div>
           <div>2. Schnider TW, et al. The influence of age on propofol pharmacodynamics. Anesthesiology. 1999;90(6):1502-16.</div>
           <div>3. Marsh B, et al. Pharmacokinetic model driven infusion of propofol in children. Br J Anaesth. 1991;67(1):41-48.</div>
@@ -749,7 +741,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
       </div>
 
       {/* Disclaimer sobrio (contenido clínico → sin humor) */}
-      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", opacity: 0.7, textAlign: "center", lineHeight: 1.7 }}>
+      <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", textAlign: "center", lineHeight: 1.7 }}>
         Modelos poblacionales: no reemplazan el juicio clínico ni la monitorización.
         <br />
         El médico titula la dosis y es el responsable de la administración.
@@ -759,20 +751,20 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
   );
 }
 
-const thStyle: React.CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 400, fontSize: "0.58rem" };
+const thStyle: React.CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 400, fontSize: "0.78rem" };
 const tdStyle: React.CSSProperties = { padding: "0.3rem 0.5rem" };
 
 function ResultRow({ title, value, sub, accent }: { title: string; value: string; sub?: string; accent?: boolean }) {
   return (
     <div>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.8rem" }}>{title}</span>
+        <span className="mono" style={{ color: "var(--text-1)", fontSize: "0.9rem" }}>{title}</span>
         <span style={{ flex: 1 }} />
         <span className="mono" style={{ color: accent ? "var(--accent)" : "var(--text-0)", fontWeight: 700, fontSize: accent ? "1.05rem" : "0.9rem", whiteSpace: "nowrap" }}>
           {value}
         </span>
       </div>
-      {sub ? <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", marginTop: "0.15rem" }}>{sub}</div> : null}
+      {sub ? <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", marginTop: "0.15rem" }}>{sub}</div> : null}
     </div>
   );
 }
@@ -780,8 +772,8 @@ function ResultRow({ title, value, sub, accent }: { title: string; value: string
 function PkRow({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.5rem" }}>
-      <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.7rem" }}>{label}</span>
-      <span className="mono" style={{ color: "var(--cyan)", fontSize: "0.72rem", fontWeight: 600 }}>{value}</span>
+      <span className="mono" style={{ color: "var(--text-2)", fontSize: "0.82rem" }}>{label}</span>
+      <span className="mono" style={{ color: "var(--cyan)", fontSize: "0.82rem", fontWeight: 600 }}>{value}</span>
     </div>
   );
 }
@@ -966,13 +958,13 @@ function TciChart({
           flexWrap: "wrap",
           gap: "0.9rem",
           marginTop: "0.4rem",
-          fontSize: "0.56rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
         }}
       >
         <Legend color="var(--accent)" label={`Cp (plasma, ${concUnit})`} />
         {showCe ? <Legend color="var(--cyan)" label={`Ce (sitio efecto, ${concUnit})`} /> : null}
-        <Legend color="var(--amber)" label="objetivo" dashed />
+        <Legend color="var(--amber)" label="Objetivo" dashed />
         {bisSeries ? <Legend color="var(--magenta, var(--accent))" label="BIS predicho (0-100, eje der.)" dashed /> : null}
         <span style={{ marginLeft: "auto", opacity: 0.7 }}>t (min) →</span>
       </div>

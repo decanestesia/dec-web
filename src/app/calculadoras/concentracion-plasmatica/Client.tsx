@@ -16,9 +16,11 @@
 // parámetros lleva su cita. No inventar. No falsa precisión.
 // ============================================================
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { EXTENDED_MODELS } from "./pk-models-extended";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { InputDecimal } from "@/components/NumInput";
 
 // ------------------------------------------------------------
 // Modelo compartimental mamillar -> macroconstantes
@@ -606,11 +608,9 @@ export default function ConcentracionPlasmaticaClient() {
 
   const labelStyle: React.CSSProperties = {
     color: "var(--text-3)",
-    fontSize: "0.6rem",
+    fontSize: "0.78rem",
     display: "block",
     marginBottom: "0.25rem",
-    letterSpacing: "0.05em",
-    textTransform: "uppercase",
   };
 
   const unitLabel = drug.unit === "mcg" ? "µg" : "mg";
@@ -620,11 +620,12 @@ export default function ConcentracionPlasmaticaClient() {
       className="wrap"
       style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 760 }}
     >
+      <Link href="/calculadoras" className="miga">
+        ‹ Calculadoras
+      </Link>
+
       {/* Header estándar */}
       <div style={{ marginBottom: "1.25rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./concentracion-plasmatica.sh
-        </div>
         <h1 style={{ fontSize: "1.6rem", fontWeight: 700 }}>
           Concentración plasmática (Cp)
         </h1>
@@ -632,16 +633,12 @@ export default function ConcentracionPlasmaticaClient() {
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.65rem",
+            fontSize: "0.82rem",
             marginTop: "0.25rem",
             lineHeight: 1.7,
           }}
         >
           estimación PK poblacional · bolo IV + infusión · modelo bi/tricompartimental
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// esto NO es un TCI: es un modelo, y el modelo no es el paciente"}
-          </span>
         </p>
       </div>
 
@@ -654,11 +651,11 @@ export default function ConcentracionPlasmaticaClient() {
           className="panel-body"
           style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}
         >
-          <span style={{ color: "var(--amber)", fontSize: "0.9rem" }}>⚠</span>
+          <span style={{ color: "var(--amber)", fontSize: "0.95rem" }}>⚠</span>
           <p
             style={{
               color: "var(--text-1)",
-              fontSize: "0.72rem",
+              fontSize: "0.82rem",
               lineHeight: 1.65,
               margin: 0,
             }}
@@ -677,7 +674,7 @@ export default function ConcentracionPlasmaticaClient() {
       {/* ==================== FÁRMACO Y PESO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> FÁRMACO Y PACIENTE
+          <span className="dot" /> Fármaco y paciente
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div>
@@ -702,7 +699,7 @@ export default function ConcentracionPlasmaticaClient() {
               className="mono"
               style={{
                 color: "var(--text-3)",
-                fontSize: "0.55rem",
+                fontSize: "0.78rem",
                 marginTop: "0.3rem",
                 lineHeight: 1.5,
               }}
@@ -715,12 +712,12 @@ export default function ConcentracionPlasmaticaClient() {
             className="mono"
             style={{
               color: "var(--text-3)",
-              fontSize: "0.55rem",
+              fontSize: "0.78rem",
               lineHeight: 1.5,
               opacity: 0.8,
             }}
           >
-            {"// peso · edad · talla · sexo usan el "}
+            {"Peso · edad · talla · sexo usan el"}
             <span style={{ color: "var(--cyan)" }}>paciente activo (barra superior)</span>
             {" — editar aquí lo actualiza en todas las calculadoras"}
           </div>
@@ -734,15 +731,15 @@ export default function ConcentracionPlasmaticaClient() {
           >
             <div>
               <label className="mono" style={labelStyle}>Peso (kg)</label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="70" value={weightText} onChange={(e) => setWeightText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="70" value={weightText} onChange={(e) => setWeightText(e.target.value)} min={0} step="any" />
             </div>
             <div>
               <label className="mono" style={labelStyle}>Edad (años)</label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="40" value={ageText} onChange={(e) => setAgeText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="40" value={ageText} onChange={(e) => setAgeText(e.target.value)} min={0} step="any" />
             </div>
             <div>
               <label className="mono" style={labelStyle}>Talla (cm)</label>
-              <input type="number" inputMode="decimal" className="calc-input mono" placeholder="170" value={heightText} onChange={(e) => setHeightText(e.target.value)} min={0} step="any" />
+              <InputDecimal type="number" inputMode="decimal" className="calc-input mono" placeholder="170" value={heightText} onChange={(e) => setHeightText(e.target.value)} min={0} step="any" />
             </div>
           </div>
 
@@ -756,7 +753,7 @@ export default function ConcentracionPlasmaticaClient() {
                   onClick={() => setSex(s)}
                   className="mono"
                   style={{
-                    flex: 1, padding: "0.45rem", fontSize: "0.7rem", cursor: "pointer",
+                    flex: 1, padding: "0.45rem", fontSize: "0.82rem", cursor: "pointer",
                     background: sex === s ? "var(--accent)" : "var(--bg-1)",
                     color: sex === s ? "#000" : "var(--text-2)",
                     border: `1px solid ${sex === s ? "var(--accent)" : "var(--border)"}`,
@@ -768,7 +765,7 @@ export default function ConcentracionPlasmaticaClient() {
             </div>
           </div>
 
-          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}>
+          <div className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}>
             {drug.refCp}
             {!drug.peds && (
               <span style={{ opacity: 0.6 }}> · edad/talla/sexo solo afectan a modelos generales (Eleveld, Hannivoort…)</span>
@@ -794,7 +791,7 @@ export default function ConcentracionPlasmaticaClient() {
               <label className="mono" style={labelStyle}>
                 Dosis bolo ({unitLabel})
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -809,7 +806,7 @@ export default function ConcentracionPlasmaticaClient() {
               <label className="mono" style={labelStyle}>
                 Tiempo desde bolo (min)
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -823,9 +820,9 @@ export default function ConcentracionPlasmaticaClient() {
           </div>
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}
           >
-            {"// Cp(t) = dosis/V1 al inicio, cae por redistribución (α) y eliminación (β/γ)"}
+            {"Cp(t) = dosis/V1 al inicio, cae por redistribución (α) y eliminación (β/γ)"}
           </div>
         </div>
       </div>
@@ -833,7 +830,7 @@ export default function ConcentracionPlasmaticaClient() {
       {/* ==================== INFUSIÓN ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> INFUSIÓN CONTINUA
+          <span className="dot" /> Infusión continua
         </div>
         <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
           <div
@@ -847,7 +844,7 @@ export default function ConcentracionPlasmaticaClient() {
               <label className="mono" style={labelStyle}>
                 Tasa ({unitLabel}/kg/{infusionRateUnit === "perKgHr" ? "h" : "min"})
               </label>
-              <input
+              <InputDecimal
                 type="number"
                 inputMode="decimal"
                 className="calc-input mono"
@@ -879,7 +876,7 @@ export default function ConcentracionPlasmaticaClient() {
                     className="mono"
                     style={{
                       padding: "0.5rem 0.25rem",
-                      fontSize: "0.6rem",
+                      fontSize: "0.78rem",
                       cursor: "pointer",
                       border: "none",
                       background:
@@ -898,7 +895,7 @@ export default function ConcentracionPlasmaticaClient() {
             <label className="mono" style={labelStyle}>
               Tiempo de infusión (min)
             </label>
-            <input
+            <InputDecimal
               type="number"
               inputMode="decimal"
               className="calc-input mono"
@@ -911,9 +908,9 @@ export default function ConcentracionPlasmaticaClient() {
           </div>
           <div
             className="mono"
-            style={{ color: "var(--text-3)", fontSize: "0.55rem", lineHeight: 1.5 }}
+            style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.5 }}
           >
-            {"// Cp por superposición; asume infusión aún corriendo a ese tiempo"}
+            {"Cp por superposición; asume infusión aún corriendo a ese tiempo"}
           </div>
         </div>
       </div>
@@ -973,7 +970,7 @@ export default function ConcentracionPlasmaticaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.65rem",
+                  fontSize: "0.82rem",
                   padding: "0.5rem 0",
                 }}
               >
@@ -989,7 +986,7 @@ export default function ConcentracionPlasmaticaClient() {
             padding: "1.5rem",
             textAlign: "center",
             color: "var(--text-3)",
-            fontSize: "0.7rem",
+            fontSize: "0.82rem",
             border: "1px dashed var(--border)",
             background: "var(--bg-1)",
             marginBottom: "1rem",
@@ -997,8 +994,8 @@ export default function ConcentracionPlasmaticaClient() {
         >
           Ingresa un peso válido para estimar la Cp.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.6rem" }}>
-            {"// sin peso no hay volumen de distribución que valga"}
+          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+            
           </span>
         </div>
       )}
@@ -1020,12 +1017,12 @@ export default function ConcentracionPlasmaticaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                   marginTop: "0.5rem",
                 }}
               >
-                {"// Ce (sitio efecto) vía dCe/dt = ke0·(Cp − Ce)"}
+                {"Ce (sitio efecto) vía dCe/dt = ke0·(Cp − Ce)"}
                 {ke0Info && ke0Info.ke0 > 0 ? (
                   <>
                     {" · ke0 "}
@@ -1046,7 +1043,7 @@ export default function ConcentracionPlasmaticaClient() {
                 className="mono"
                 style={{
                   color: "var(--text-3)",
-                  fontSize: "0.55rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                   marginTop: "0.5rem",
                 }}
@@ -1055,7 +1052,7 @@ export default function ConcentracionPlasmaticaClient() {
                   Este modelo no tiene ke0 confirmado para su set PK → solo se traza Cp (plasma).
                 </span>
                 <br />
-                {"// no inventamos ke0: el sitio efecto (Ce) requiere un ke0 publicado y validado"}
+                {"No inventamos ke0: el sitio efecto (Ce) requiere un ke0 publicado y validado"}
               </div>
             )}
           </div>
@@ -1066,7 +1063,7 @@ export default function ConcentracionPlasmaticaClient() {
       {result ? (
         <div className="panel" style={{ marginBottom: "1rem" }}>
           <div className="panel-header">
-            <span className="dot" /> PARÁMETROS DEL MODELO
+            <span className="dot" /> Parámetros del modelo
           </div>
           <div className="panel-body" style={{ display: "grid", gap: "0.35rem" }}>
             <PkRow label="V1 (central)" value={`${result.micro.V1.toFixed(2)} L`} />
@@ -1087,7 +1084,7 @@ export default function ConcentracionPlasmaticaClient() {
                   paddingTop: "0.4rem",
                   marginTop: "0.15rem",
                   color: "var(--text-3)",
-                  fontSize: "0.58rem",
+                  fontSize: "0.78rem",
                   lineHeight: 1.6,
                 }}
               >
@@ -1098,7 +1095,7 @@ export default function ConcentracionPlasmaticaClient() {
                   .join(" · ")}
                 <br />
                 <span style={{ opacity: 0.7 }}>
-                  {"// α = redistribución rápida; el último término = eliminación (β/γ)"}
+                  {"α = redistribución rápida; el último término = eliminación (β/γ)"}
                 </span>
               </div>
             ) : null}
@@ -1109,7 +1106,7 @@ export default function ConcentracionPlasmaticaClient() {
       {/* ==================== NOTAS DE MODELO ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> QUÉ ES Y QUÉ NO ES ESTE CÁLCULO
+          <span className="dot" /> Qué es y qué no es este cálculo
         </div>
         <div className="panel-body">
           <ul
@@ -1117,7 +1114,7 @@ export default function ConcentracionPlasmaticaClient() {
               margin: "0 0 0 1.1rem",
               padding: 0,
               color: "var(--text-1)",
-              fontSize: "0.78rem",
+              fontSize: "0.9rem",
               lineHeight: 1.7,
             }}
           >
@@ -1162,20 +1159,20 @@ export default function ConcentracionPlasmaticaClient() {
           onClick={clearAll}
           className="btn btn-outline btn-sm"
         >
-          limpiar campos
+          Limpiar campos
         </button>
       </div>
 
       {/* ==================== REFERENCIAS ==================== */}
       <div className="panel" style={{ marginBottom: "1rem" }}>
         <div className="panel-header">
-          <span className="dot" /> REFERENCIAS
+          <span className="dot" /> Referencias
         </div>
         <div
           className="panel-body mono"
           style={{
             color: "var(--text-2)",
-            fontSize: "0.6rem",
+            fontSize: "0.78rem",
             lineHeight: 1.8,
             display: "grid",
             gap: "0.3rem",
@@ -1220,17 +1217,14 @@ export default function ConcentracionPlasmaticaClient() {
         className="mono"
         style={{
           color: "var(--text-3)",
-          fontSize: "0.55rem",
-          opacity: 0.6,
+          fontSize: "0.78rem",
           textAlign: "center",
           lineHeight: 1.7,
         }}
       >
-        {"// Cp estimada de parámetros poblacionales — el paciente no leyó el paper"}
+        {"Cp estimada de parámetros poblacionales"}
         <br />
-        {"// no es TCI, no es Ce, no es dosis: es una brújula, no un GPS"}
-        <br />
-        {"// titula por clínica y monitorización; la responsabilidad clínica es del profesional"}
+        Titula por clínica y monitorización; la responsabilidad clínica es del profesional
       </p>
     </div>
   );
@@ -1262,7 +1256,7 @@ function CpRow({
       >
         <span
           className="mono"
-          style={{ color: "var(--text-1)", fontSize: "0.8rem" }}
+          style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
         >
           {title}
         </span>
@@ -1277,7 +1271,7 @@ function CpRow({
           }}
         >
           {f.value}{" "}
-          <span style={{ fontSize: "0.7rem", color: "var(--text-2)", fontWeight: 400 }}>
+          <span style={{ fontSize: "0.82rem", color: "var(--text-2)", fontWeight: 400 }}>
             {f.unit}
           </span>
         </span>
@@ -1287,7 +1281,7 @@ function CpRow({
           className="mono"
           style={{
             color: "var(--text-3)",
-            fontSize: "0.55rem",
+            fontSize: "0.78rem",
             marginTop: "0.15rem",
           }}
         >
@@ -1313,13 +1307,13 @@ function PkRow({ label, value }: { label: string; value: string }) {
     >
       <span
         className="mono"
-        style={{ color: "var(--text-2)", fontSize: "0.7rem" }}
+        style={{ color: "var(--text-2)", fontSize: "0.82rem" }}
       >
         {label}
       </span>
       <span
         className="mono"
-        style={{ color: "var(--cyan)", fontSize: "0.72rem", fontWeight: 600 }}
+        style={{ color: "var(--cyan)", fontSize: "0.82rem", fontWeight: 600 }}
       >
         {value}
       </span>
@@ -1508,7 +1502,7 @@ function CpCeChart({
           flexWrap: "wrap",
           gap: "0.9rem",
           marginTop: "0.4rem",
-          fontSize: "0.56rem",
+          fontSize: "0.78rem",
           color: "var(--text-3)",
         }}
       >

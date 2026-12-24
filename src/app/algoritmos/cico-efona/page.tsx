@@ -19,13 +19,13 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "CICO / eFONA — cricotiroidotomía · Algoritmo de vía aérea · DEC",
+  title: "CICO / eFONA — cricotiroidotomía · Algoritmo de vía aérea",
   description:
-    "Algoritmo Can't Intubate Can't Oxygenate (CICO) y acceso frontal del cuello de emergencia (eFONA): cricotiroidotomía quirúrgica bisturí-bougie-tubo (DAS 2015), membrana cricotiroidea, laryngeal handshake, técnica según palpabilidad, cánula vs quirúrgica, manejo pediátrico y cuidado post-CICO. Guías DAS 2015 y ASA 2022.",
+    "Algoritmo Can't Intubate Can't Oxygenate (CICO) y acceso frontal del cuello de emergencia (eFONA): cricotiroidotomía quirúrgica bisturí-bougie-tubo (DAS 2025), membrana cricotiroidea, laryngeal handshake, técnica según palpabilidad, cánula vs quirúrgica, manejo pediátrico y cuidado post-CICO. Guías DAS 2015 y ASA 2022.",
   openGraph: {
     title: "CICO / eFONA — cricotiroidotomía · DEC",
     description:
-      "Acceso frontal del cuello de emergencia: cricotiroidotomía scalpel-bougie-tube (DAS 2015), técnica según palpabilidad de la membrana, cánula vs quirúrgica, pediátrico y post-CICO.",
+      "Acceso frontal del cuello de emergencia: cricotiroidotomía scalpel-bougie-tube (DAS 2025), incisión vertical por defecto, cánula vs quirúrgica, pediátrico y post-CICO.",
     type: "article",
   },
 };
@@ -54,8 +54,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -82,9 +82,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -103,7 +101,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -138,7 +136,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -150,7 +148,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -160,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -196,10 +194,10 @@ function Step({
           {n}
         </span>
         <div>
-          <div style={{ color: "var(--text-0)", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.25rem" }}>
+          <div style={{ color: "var(--text-0)", fontSize: "0.95rem", fontWeight: 600, marginBottom: "0.25rem" }}>
             {title}
           </div>
-          <div style={{ color: "var(--text-1)", fontSize: "0.8rem", lineHeight: 1.65 }}>{children}</div>
+          <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
         </div>
       </div>
     </div>
@@ -212,33 +210,26 @@ function Step({
 export default function CicoEfonaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/farmacos" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /farmacos
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> cat cico-efona.md
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           CICO / eFONA — cricotiroidotomía
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           can&apos;t intubate can&apos;t oxygenate · acceso frontal del cuello de emergencia · scalpel-bougie-tube
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// el plan D no se improvisa: se declara en voz alta, se ejecuta y no se abandona"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
-          <span className="tag tag-muted">DAS 2015</span>
+          <span className="tag tag-accent">Algoritmo</span>
+          <span className="tag tag-muted">DAS 2025</span>
           <span className="tag tag-muted">ASA 2022</span>
-          <span className="tag tag-muted">EMERGENCIA</span>
+          <span className="tag tag-muted">Emergencia</span>
         </div>
       </header>
 
@@ -256,20 +247,20 @@ export default function CicoEfonaPage() {
           <b>CICO</b> (Can&apos;t Intubate, Can&apos;t Oxygenate) es la vía sin salida del algoritmo
           de vía aérea difícil no anticipada: han fallado la intubación traqueal, la ventilación con
           mascarilla facial y el dispositivo supraglótico, y persiste hipoxemia. Es el{" "}
-          <b>Plan D</b> del algoritmo DAS 2015. La respuesta es <b>eFONA</b> (emergency Front Of
-          Neck Access): abrir la vía aérea por delante del cuello a través de la membrana
+          <b>Plan D</b> del algoritmo DAS 2025. La respuesta es <b>eFONA</b> (emergency front-of-neck
+          airway; «access» en la versión de 2015): abrir la vía aérea por delante del cuello a través de la membrana
           cricotiroidea.
         </P>
         <Table
-          headers={["Plan (DAS 2015)", "Contenido", "Salida"]}
+          headers={["Plan (DAS 2025)", "Contenido", "Salida"]}
           rows={[
-            ["A · Intubación", "Laringoscopia / videolaringoscopia; máx. 3 (+1 experto) intentos", "Éxito → seguir · Fallo → Plan B"],
+            ["A · Intubación", "Videolaringoscopio de base; máx. 3 (+1 experto) intentos", "Éxito → seguir · Fallo → Plan B"],
             ["B · SGA", "Dispositivo supraglótico de 2.ª generación; máx. 3 intentos", "Oxigena → parar y pensar · Fallo → Plan C"],
-            ["C · Mascarilla facial", "Ventilación con máscara ± cánulas, 2 personas, relajación plena", "Oxigena → despertar · Fallo → Plan D"],
+            ["C · Mascarilla facial", "Intento final con mascarilla ± cánulas, 2 personas, relajación plena", "Oxigena → con apoyo sénior: despertar o FONA · Fallo → Plan D"],
             ["D · eFONA", "Declarar CICO → acceso frontal del cuello inmediato", "Cricotiroidotomía scalpel-bougie-tube"],
           ]}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827-848.</Src>
+        <Src>Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (actualiza a Frerk C, et al. DAS 2015; los límites 3 + 1 y 3 no cambian).</Src>
         <Callout variant="warn">
           El disparador del CICO es la <b>oxigenación fallida</b>, no la intubación fallida. &quot;No
           intubo pero oxigeno&quot; NO es un CICO: se puede despertar o buscar plan alterno. &quot;No
@@ -287,7 +278,7 @@ export default function CicoEfonaPage() {
       {/* ========================================================= */}
       <Section n="02" title="Técnica de elección: cricotiroidotomía quirúrgica (scalpel-bougie-tube)">
         <P>
-          La DAS 2015 recomienda como técnica de elección la{" "}
+          La DAS (2015 y 2025) recomienda como técnica de elección la{" "}
           <b>cricotiroidotomía quirúrgica bisturí-bougie-tubo</b> por su fiabilidad y por usar
           material simple, siempre disponible y de dominio universal. Equipo mínimo:{" "}
           <b>bisturí con hoja nº 10</b> (hoja ancha), <b>bougie</b> (guía elástica) y{" "}
@@ -302,7 +293,7 @@ export default function CicoEfonaPage() {
             ["Tubo", "TET con balón, 6.0 mm DI", "Vía aérea definitiva con balón para ventilar/proteger"],
           ]}
         />
-        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827-848 (scalpel-bougie-tube, hoja nº 10, tubo 6.0).</Src>
+        <Src>Frerk C, et al. DAS 2015. Br J Anaesth 2015;115(6):827-848 (scalpel-bougie-tube, hoja nº 10, tubo 6.0; sin cambios en 2025). · Ahmad I, et al. DAS 2025. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006 (incisión).</Src>
 
         <div style={{ marginTop: "1.25rem" }}>
           <Step n="1" title="Identificar la membrana cricotiroidea — laryngeal handshake">
@@ -314,14 +305,14 @@ export default function CicoEfonaPage() {
           </Step>
           <Step n="2" title="Incisión">
             Con la laringe estabilizada, incide con el bisturí nº 10 sobre la membrana. La técnica de
-            la incisión depende de si <b>palpas o no</b> la membrana (ver paso 3).
+            la incisión depende de si la membrana se evaluó <b>antes de inducir</b> (ver paso 3).
           </Step>
-          <Step n="3" title="Técnica según palpabilidad">
-            <b>Membrana palpable:</b> incisión <b>transversa</b> única a través de piel y membrana en
-            un solo gesto. <b>Membrana NO palpable</b> (cuello grueso, obeso, anatomía distorsionada):
-            incisión <b>vertical de 8–10 cm</b> en la línea media, luego disección roma con los dedos
-            para exponer la laringe, palpar la membrana y practicar la incisión <b>horizontal</b>{" "}
-            sobre ella.
+          <Step n="3" title="Incisión vertical por defecto (DAS 2025)">
+            <b>Por defecto</b> (membrana impalpable o no evaluada antes de inducir): incisión{" "}
+            <b>vertical de 8–10 cm</b> en la línea media, disección roma con los dedos hasta la
+            laringe, palpar la membrana y practicar la punción <b>transversa</b> sobre ella.{" "}
+            <b>Solo si la membrana se evaluó antes como palpable o se marcó con ecografía:</b>{" "}
+            punción <b>transversa</b> directa a través de piel y membrana en un solo gesto.
           </Step>
           <Step n="4" title="Bougie">
             Gira el bisturí 90° para mantener abierto el estoma (o inserta el mango/dedo). Desliza el{" "}
@@ -436,12 +427,12 @@ export default function CicoEfonaPage() {
           rows={[
             ["Disparador CICO", "Fallo de intubación + máscara + SGA con hipoxemia", "DAS 2015"],
             ["Técnica de elección (adulto)", "Cricotiroidotomía quirúrgica scalpel-bougie-tube", "DAS 2015"],
-            ["Hoja de bisturí", "Nº 10 (ancha)", "DAS 2015"],
-            ["Guía", "Bougie", "DAS 2015"],
-            ["Tubo", "TET con balón, 6.0 mm DI", "DAS 2015"],
-            ["Membrana palpable", "Incisión transversa única", "DAS 2015"],
-            ["Membrana no palpable", "Incisión vertical 8–10 cm → horizontal sobre membrana", "DAS 2015"],
-            ["Confirmación", "Capnografía (EtCO₂)", "DAS 2015 / ASA 2022"],
+            ["Hoja de bisturí", "Nº 10 (ancha)", "DAS 2015 / 2025"],
+            ["Guía", "Bougie", "DAS 2015 / 2025"],
+            ["Tubo", "TET con balón, 6.0 mm DI", "DAS 2015 / 2025"],
+            ["Membrana evaluada antes (palpable o marcada con eco)", "Punción transversa directa", "DAS 2025"],
+            ["Por defecto (impalpable o no evaluada)", "Incisión vertical 8–10 cm → punción transversa en la membrana", "DAS 2025"],
+            ["Confirmación", "Capnografía (EtCO₂)", "DAS 2025 / ASA 2022"],
             ["Localización", "Laryngeal handshake (apretón laríngeo)", "DAS 2015"],
             ["Pediátrico (< 8–10 a)", "Cánula/aguja + oxigenación (no quirúrgica de entrada)", "APAGBI 2015"],
           ]}
@@ -452,8 +443,9 @@ export default function CicoEfonaPage() {
       <Section n="07" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
+          <li>Ahmad I, El-Boghdadly K, Iliff H, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2026;136(1):283-307. PMID 41203471 · doi:10.1016/j.bja.2025.10.006</li>
           <li>Frerk C, Mitchell VS, McNarry AF, Mendonca C, Bhagrath R, Patel A, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults. Br J Anaesth 2015;115(6):827-848.</li>
           <li>Apfelbaum JL, Hagberg CA, Connis RT, et al. 2022 American Society of Anesthesiologists Practice Guidelines for Management of the Difficult Airway. Anesthesiology 2022;136(1):31-81.</li>
           <li>Black AE, Flynn PER, Smith HL, Thomas ML, Wilkinson KA; APAGBI. Development of a guideline for the management of the unanticipated difficult airway in paediatric practice. Paediatr Anaesth 2015;25(4):346-362.</li>
@@ -465,15 +457,15 @@ export default function CicoEfonaPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// técnica y calibres de literatura aceptada (DAS 2015, ASA 2022, APAGBI 2015)"}
+          {"Técnica y calibres de literatura aceptada (DAS 2015 y 2025, ASA 2022, APAGBI 2015)"}
           <br />
-          {"// referencia educativa — no sustituye entrenamiento práctico, juicio clínico ni protocolo institucional"}
+          {"Referencia educativa — no sustituye entrenamiento práctico, juicio clínico ni protocolo institucional"}
           <br />
-          {"// el CICO no se lee, se entrena: el día que lo declares no habrá tiempo de abrir esta página"}
+          {"El CICO no se lee, se entrena: el día que lo declares no habrá tiempo de abrir esta página"}
           <br />
-          {"// dudar entre cortar y no cortar cuando ya no oxigena es la única decisión que aquí mata"}
+          Dudar entre cortar y no cortar cuando ya no oxigena es la única decisión que aquí mata
         </p>
         <Link href="/farmacos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
           ← catálogo de fármacos

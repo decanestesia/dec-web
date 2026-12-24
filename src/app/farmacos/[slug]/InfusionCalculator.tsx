@@ -1,330 +1,107 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+// Calculadora de infusión en ambos sentidos: dosis → mL/h y mL/h → dosis.
+// La mezcla propuesta es editable, porque cada hospital prepara la suya.
+
+import { useState } from "react";
 import type { DrugInfusionEntry } from "@/lib/drugs";
 import { usePatient } from "@/lib/patient/PatientContext";
+import { leerNumero, NumInput } from "@/components/NumInput";
+import { cifra, dosisAMlh, esBolo, leerUnidad, mlhADosis, unidadVisible } from "@/lib/infusion";
 
-interface Props {
-  drugName: string;
-  entries: DrugInfusionEntry[];
-}
+interface Props { drugName: string; entries: DrugInfusionEntry[] }
 
 export function InfusionCalculator({ drugName, entries }: Props) {
-  // Peso ligado al PACIENTE ACTIVO (barra superior): bidireccional y reactivo.
-  const { active, setActive } = usePatient();
-  const weight = active.weightKg != null ? String(active.weightKg) : "";
-
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [dose, setDose] = useState("");
-
-  const entry = entries[activeIdx];
-
-  // Initialize dose to midpoint when entry changes
-  useEffect(() => {
-    if (entry) {
-      const mid = (entry.dose_min + entry.dose_max) / 2 || entry.dose_min || 0;
-      setDose(mid > 0 ? mid.toFixed(2).replace(/\.?0+$/, "") : "");
-    }
-  }, [activeIdx, entry]);
-
-  const calculation = useMemo(() => {
-    if (!entry || !entry.ampule_amount || !entry.standard_dilution_ml) {
-      return null;
-    }
-    const w = parseFloat(weight) || 0;
-    const d = parseFloat(dose) || 0;
-    if (d <= 0) return null;
-
-    const concentration = entry.ampule_amount / entry.standard_dilution_ml;
-    const u = entry.dose_unit.toLowerCase();
-    const needsWeight = u.includes("/kg");
-    if (needsWeight && w <= 0) return null;
-
-    let mlPerHour: number;
-    let totalDose: string;
-
-    if (u.includes("mcg/kg/min") || u.includes("µg/kg/min")) {
-      const ugH = d * w * 60;
-      const amtH = entry.ampule_unit === "mg" ? ugH / 1000 : ugH;
-      mlPerHour = amtH / concentration;
-      totalDose = `${(d * w).toFixed(2)} µg/min`;
-    } else if (u.includes("mcg/kg/h") || u.includes("µg/kg/h")) {
-      const ugH = d * w;
-      const amtH = entry.ampule_unit === "mg" ? ugH / 1000 : ugH;
-      mlPerHour = amtH / concentration;
-      totalDose = `${(d * w).toFixed(2)} µg/h`;
-    } else if (u.includes("mg/kg/h")) {
-      const mgH = d * w;
-      const amtH =
-        entry.ampule_unit === "µg" || entry.ampule_unit === "mcg"
-          ? mgH * 1000
-          : mgH;
-      mlPerHour = amtH / concentration;
-      totalDose = `${(d * w).toFixed(2)} mg/h`;
-    } else if (u.includes("mg/kg/min")) {
-      const mgH = d * w * 60;
-      const amtH =
-        entry.ampule_unit === "µg" || entry.ampule_unit === "mcg"
-          ? mgH * 1000
-          : mgH;
-      mlPerHour = amtH / concentration;
-      totalDose = `${(d * w).toFixed(2)} mg/min`;
-    } else if (u.includes("mg/h")) {
-      mlPerHour = d / concentration;
-      totalDose = `${d.toFixed(2)} mg/h`;
-    } else if (u.includes("mg/min")) {
-      mlPerHour = (d * 60) / concentration;
-      totalDose = `${d.toFixed(2)} mg/min`;
-    } else if (u.includes("u/h") || u.includes("ui/h")) {
-      mlPerHour = d / concentration;
-      totalDose = `${d.toFixed(2)} U/h`;
-    } else if (u.includes("u/kg/h") || u.includes("ui/kg/h")) {
-      mlPerHour = (d * w) / concentration;
-      totalDose = `${(d * w).toFixed(2)} U/h`;
-    } else {
-      return null;
-    }
-
-    return {
-      concentration,
-      mlPerHour,
-      mlPerMin: mlPerHour / 60,
-      totalDose,
-    };
-  }, [entry, dose, weight]);
-
-  if (!entry) return null;
-
-  const needsWeight = entry.dose_unit.toLowerCase().includes("/kg");
-
-  // Concentración resultante de la dilución (independiente de la dosis).
-  const conc =
-    entry.ampule_amount && entry.standard_dilution_ml
-      ? entry.ampule_amount / entry.standard_dilution_ml
-      : null;
-  const fmtConc = (n: number) => n.toFixed(3).replace(/\.?0+$/, "");
-  const concLabel =
-    conc == null
-      ? null
-      : entry.ampule_unit === "mg"
-        ? `${fmtConc(conc)} mg/mL · ${fmtConc(conc * 1000)} µg/mL`
-        : entry.ampule_unit === "µg" || entry.ampule_unit === "mcg"
-          ? `${fmtConc(conc)} µg/mL`
-          : `${fmtConc(conc)} ${entry.ampule_unit}/mL`;
-
+  const infusiones = entries.filter((e) => !esBolo(e));
+  const bolos = entries.filter(esBolo);
+  const [i, setI] = useState(0);
+  const e = infusiones[Math.min(i, infusiones.length - 1)];
   return (
-    <div className="panel scanline">
-      <div className="panel-header">
-        <span className="dot" /> INFUSION CALC
-      </div>
-      <div className="panel-body" style={{ display: "grid", gap: "0.75rem" }}>
-        {/* Tabs si hay múltiples indicaciones */}
-        {entries.length > 1 && (
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.25rem",
-              paddingBottom: "0.5rem",
-              borderBottom: "1px solid var(--border)",
-            }}
-          >
-            {entries.map((e, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setActiveIdx(i)}
-                className="mono"
-                style={{
-                  padding: "0.25rem 0.5rem",
-                  fontSize: "0.6rem",
-                  letterSpacing: "0.05em",
-                  textTransform: "uppercase",
-                  background:
-                    i === activeIdx ? "var(--accent)" : "var(--bg-1)",
-                  color: i === activeIdx ? "#000" : "var(--text-2)",
-                  border: "1px solid",
-                  borderColor:
-                    i === activeIdx ? "var(--accent)" : "var(--border)",
-                  cursor: "pointer",
-                  transition: "all 0.15s",
-                }}
-              >
-                {e.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Presentación + concentración resultante (prominente) */}
-        {entry.ampule_presentation && (
-          <div className="mono" style={{ fontSize: "0.7rem", lineHeight: 1.55 }}>
-            <div style={{ color: "var(--text-1)" }}>
-              {entry.ampule_presentation}
-              {entry.standard_dilution_ml && (
-                <span style={{ color: "var(--text-2)" }}>
-                  {" "}
-                  → diluir a {entry.standard_dilution_ml} mL
-                </span>
-              )}
-            </div>
-            {concLabel && (
-              <div
-                style={{
-                  marginTop: "0.3rem",
-                  padding: "0.3rem 0.5rem",
-                  color: "var(--accent)",
-                  fontSize: "0.78rem",
-                  fontWeight: 600,
-                  background: "var(--bg-1)",
-                  border: "1px solid var(--accent-border)",
-                  display: "inline-block",
-                }}
-              >
-                = {concLabel}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Weight */}
-        <div>
-          <label
-            className="mono"
-            style={{
-              color: "var(--text-2)",
-              fontSize: "0.64rem",
-              display: "block",
-              marginBottom: "0.25rem",
-            }}
-          >
-            PESO (kg){" "}
-            {!needsWeight && (
-              <span style={{ opacity: 0.4 }}>
-                — no requerido para esta unidad
-              </span>
-            )}
+    <div className="panel">
+      <div className="panel-body" style={{ display: "grid", gap: "1rem" }}>
+        {bolos.map((b) => <p key={b.label} style={{ color: "var(--text-1)" }}>{b.label}</p>)}
+        {infusiones.length > 1 && (
+          <label className="campo">
+            Indicación
+            <select className="calc-select" value={i} onChange={(ev) => setI(Number(ev.target.value))}>
+              {infusiones.map((x, k) => (
+                <option key={k} value={k}>{x.label}: {x.dose_min === x.dose_max ? x.dose_min : `${x.dose_min}–${x.dose_max}`} {unidadVisible(x.dose_unit, x.ampule_presentation)}</option>
+              ))}
+            </select>
           </label>
-          <input
-            type="number"
-            className="calc-input mono"
-            placeholder="70"
-            value={weight}
-            onChange={(e) => {
-              const v = e.target.value;
-              const n = parseFloat(v);
-              setActive({ weightKg: v === "" || Number.isNaN(n) ? null : n });
-            }}
-            min={0}
-            step="0.5"
-          />
-          <p
-            className="mono"
-            style={{
-              color: "var(--text-3)",
-              fontSize: "0.55rem",
-              opacity: 0.7,
-              marginTop: "0.25rem",
-            }}
-          >
-            // usa el paciente activo (barra superior)
-          </p>
-        </div>
-
-        {/* Dose */}
-        <div>
-          <label
-            className="mono"
-            style={{
-              color: "var(--text-2)",
-              fontSize: "0.64rem",
-              display: "block",
-              marginBottom: "0.25rem",
-            }}
-          >
-            DOSIS ({entry.dose_unit}){" "}
-            <span style={{ opacity: 0.6 }}>
-              [{entry.dose_min} – {entry.dose_max}]
-            </span>
-          </label>
-          <input
-            type="number"
-            className="calc-input mono"
-            placeholder={String(entry.dose_min)}
-            value={dose}
-            onChange={(e) => setDose(e.target.value)}
-            step="any"
-          />
-        </div>
-
-        {/* Result */}
-        {calculation ? (
-          <div
-            style={{
-              background: "var(--bg-1)",
-              padding: "1rem",
-              border: "1px solid var(--accent-border)",
-              textAlign: "center",
-            }}
-          >
-            <div className="calc-result">
-              {calculation.mlPerHour.toFixed(2)} mL/h
-            </div>
-            <div
-              className="mono"
-              style={{
-                color: "var(--text-2)",
-                fontSize: "0.7rem",
-                marginTop: "0.35rem",
-              }}
-            >
-              {calculation.mlPerMin.toFixed(3)} mL/min · dosis total{" "}
-              {calculation.totalDose}
-            </div>
-          </div>
-        ) : entry.ampule_amount && entry.standard_dilution_ml ? (
-          <div
-            className="mono"
-            style={{
-              color: "var(--text-3)",
-              fontSize: "0.65rem",
-              textAlign: "center",
-              padding: "0.75rem",
-              border: "1px dashed var(--border)",
-            }}
-          >
-            {needsWeight && (parseFloat(weight) || 0) <= 0
-              ? "↑ Ingrese el peso del paciente"
-              : !dose || (parseFloat(dose) || 0) <= 0
-                ? "↑ Ingrese una dosis válida"
-                : `Unidad ${entry.dose_unit} no soportada por la calculadora`}
-          </div>
-        ) : (
-          <div
-            className="mono"
-            style={{
-              color: "var(--text-3)",
-              fontSize: "0.65rem",
-              textAlign: "center",
-              padding: "0.5rem",
-            }}
-          >
-            // sin datos de ampolla para esta indicación
-          </div>
         )}
-
-        <p
-          className="mono"
-          style={{
-            color: "var(--text-3)",
-            fontSize: "0.55rem",
-            opacity: 0.7,
-            textAlign: "center",
-          }}
-        >
-          // {drugName} · verificar siempre con la ficha técnica
-        </p>
+        {e ? <Cuenta key={`${drugName}-${i}`} e={e} titulo={infusiones.length === 1 ? e.label : null} /> : <p style={{ color: "var(--text-2)" }}>Se administra en bolo; no hay infusión continua que calcular.</p>}
+        <p className="nota">Verifica la dilución con la ficha técnica y tu farmacia antes de programar la bomba.</p>
       </div>
     </div>
+  );
+}
+
+function Cuenta({ e, titulo }: { e: DrugInfusionEntry; titulo: string | null }) {
+  const { active, setActive } = usePatient();
+  const [cantidad, setCantidad] = useState<number | null>(e.ampule_amount);
+  const [volumen, setVolumen] = useState<number | null>(e.standard_dilution_ml);
+  const [sentido, setSentido] = useState<"dosis" | "ritmo">("dosis");
+  const [texto, setTexto] = useState(cifra(e.dose_min).replace(/,/g, ""));
+
+  const unidad = unidadVisible(e.dose_unit, e.ampule_presentation);
+  const uAmp = unidadVisible(e.ampule_unit ?? "mg", e.ampule_presentation);
+  const porKg = leerUnidad(e.dose_unit)?.porKg ?? false;
+  const mezcla = { cantidad: cantidad ?? 0, volumen: volumen ?? 0, unidadAmpolla: e.ampule_unit ?? "mg" };
+  const peso = active.weightKg;
+  const v = leerNumero(texto);
+
+  const mlh = v == null ? null : sentido === "dosis" ? dosisAMlh(v, e.dose_unit, mezcla, peso) : v;
+  const dosis = v == null ? null : sentido === "dosis" ? v : mlhADosis(v, e.dose_unit, mezcla, peso);
+  const conc = cantidad && volumen ? cantidad / volumen : null;
+  const listo = mlh != null && dosis != null && v! > 0;
+  const margen = 1e-9;
+  const fuera = !listo ? null
+    : dosis > e.dose_max * (1 + margen) ? `Por encima del máximo de referencia (${e.dose_max} ${unidad}).`
+    : dosis < e.dose_min * (1 - margen) ? `Por debajo del mínimo de referencia (${e.dose_min} ${unidad}).` : null;
+
+  const cambiar = (a: "dosis" | "ritmo") => {
+    if (a === sentido) return;
+    const n = a === "dosis" ? dosis : mlh;
+    setSentido(a);
+    setTexto(n == null || n <= 0 ? "" : String(Number(n.toPrecision(4))));
+  };
+
+  return (
+    <>
+      {titulo && <strong>{titulo}</strong>}
+      <div className="campos">
+        {porKg && <label className="campo">Peso real (kg)<NumInput className="calc-input" value={peso} onValue={(n) => setActive({ weightKg: n })} placeholder="70" /></label>}
+        <label className="campo">Fármaco en la mezcla ({uAmp})<NumInput className="calc-input" value={cantidad} onValue={setCantidad} /></label>
+        <label className="campo">Volumen final (mL)<NumInput className="calc-input" value={volumen} onValue={setVolumen} /></label>
+      </div>
+      <p style={{ color: "var(--text-2)", fontSize: "0.9rem" }}>
+        Presentación: {e.ampule_presentation}.
+        {conc != null && <> Concentración: <strong style={{ color: "var(--text-0)" }}>{cifra(conc)} {uAmp}/mL</strong>{uAmp === "mg" && conc < 1 && ` (${cifra(conc * 1000)} µg/mL)`}.</>}
+      </p>
+
+      <div className="segmentos" role="group" aria-label="Qué dato tienes">
+        <button type="button" aria-pressed={sentido === "dosis"} onClick={() => cambiar("dosis")}>Tengo la dosis</button>
+        <button type="button" aria-pressed={sentido === "ritmo"} onClick={() => cambiar("ritmo")}>Tengo los mL/h</button>
+      </div>
+      <label className="campo">
+        {sentido === "dosis" ? `Dosis (${unidad}) · referencia ${e.dose_min === e.dose_max ? e.dose_min : `${e.dose_min}–${e.dose_max}`}` : "Ritmo de la bomba (mL/h)"}
+        <input className="calc-input" type="text" inputMode="decimal" autoComplete="off" value={texto}
+          onChange={(ev) => /^\d*[.,]?\d*$/.test(ev.target.value) && setTexto(ev.target.value)} />
+      </label>
+
+      <div className="resultado" aria-live="polite">
+        {listo ? (
+          <>
+            <strong>{sentido === "dosis" ? `${cifra(mlh)} mL/h` : `${cifra(dosis)} ${unidad}`}</strong>
+            {sentido === "dosis" && mlh < 1 && <span>Ritmo muy bajo para una bomba: considera una mezcla más diluida.</span>}
+            {sentido === "dosis" && mlh > 1200 && <span>Más de 1,200 mL/h: revisa la mezcla o usa infusión rápida.</span>}
+            {fuera && <span style={{ color: "var(--amber)", fontWeight: 600 }}>{fuera}</span>}
+          </>
+        ) : (
+          <span>{porKg && !peso ? "Escribe el peso del paciente." : !conc ? "Completa la mezcla." : sentido === "dosis" ? "Escribe la dosis." : "Escribe los mL/h."}</span>
+        )}
+      </div>
+    </>
   );
 }

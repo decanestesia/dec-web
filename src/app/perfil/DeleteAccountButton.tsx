@@ -18,7 +18,7 @@ export function DeleteAccountButton() {
   function onClick() {
     if (
       !confirm(
-        "¿Eliminar tu cuenta de forma permanente? Se borrarán tu perfil, suscripciones y códigos. Esta acción NO se puede deshacer."
+        "¿Eliminar tu cuenta de forma permanente? Se borrarán tu perfil y tus códigos. Esta acción NO se puede deshacer."
       )
     )
       return;
@@ -51,7 +51,7 @@ export function DeleteAccountButton() {
           background: transparent;
           color: var(--red);
           border: 1px solid var(--red);
-          font-size: 0.78rem;
+          font-size: 0.9rem;
           font-family: inherit;
           cursor: pointer;
           transition: background 0.1s, opacity 0.15s;
@@ -67,7 +67,7 @@ export function DeleteAccountButton() {
         .delete-error {
           margin-top: 0.5rem;
           color: var(--red);
-          font-size: 0.72rem;
+          font-size: 0.82rem;
           font-family: var(--font-mono, monospace);
         }
       `}</style>

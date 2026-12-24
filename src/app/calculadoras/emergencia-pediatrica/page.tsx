@@ -10,9 +10,9 @@ import EmergenciaPediatricaClient from "./EmergenciaPediatricaClient";
 
 export const metadata: Metadata = {
   title:
-    "Tarjeta de emergencia pediátrica — dosis de reanimación por peso — DEC",
+    "Tarjeta de emergencia pediátrica — dosis de reanimación por peso",
   description:
-    "Calculadora de dosis pediátricas de EMERGENCIA por peso (kg): adrenalina RCP, atropina, amiodarona, adenosina, desfibrilación, cardioversión, bolo de fluidos, glucosa, TET, energías y dosis de inducción. Basada en PALS (AHA 2020) y APLS. Estimación de peso APLS si no hay báscula.",
+    "Calculadora de dosis pediátricas de EMERGENCIA por peso (kg): adrenalina RCP, atropina, amiodarona, adenosina, desfibrilación, cardioversión, bolo de fluidos, glucosa, TET, energías y dosis de inducción. Basada en PALS (AHA/AAP 2025) y APLS. Estimación de peso APLS si no hay báscula.",
   openGraph: {
     title: "Tarjeta de emergencia pediátrica — dosis de reanimación por peso",
     description:

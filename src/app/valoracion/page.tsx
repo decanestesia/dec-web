@@ -10,7 +10,7 @@ import ValoracionClient from "./ValoracionClient";
 import { isProUser } from "@/lib/gating.server";
 
 export const metadata: Metadata = {
-  title: "Valoración preanestésica — hoja de riesgo perioperatorio — DEC",
+  title: "Valoración preanestésica — hoja de riesgo perioperatorio",
   description:
     "Valoración preanestésica que auto-genera una hoja/reporte PDF con scores de riesgo (ASA, RCRI, STOP-BANG, Apfel, Cockcroft-Gault, MABL), comorbilidades, vía aérea y datos del paciente. Como una historia clínica sin escribirla.",
   openGraph: {

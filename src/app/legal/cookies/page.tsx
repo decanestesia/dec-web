@@ -5,7 +5,7 @@
 import { LegalShell, LegalSection, Callout } from "../_components/LegalShell";
 
 export const metadata = {
-  title: "Política de Cookies — DEC Anestesia",
+  title: "Política de Cookies",
   description:
     "Cómo DEC utiliza cookies y tecnologías de almacenamiento similares.",
 };
@@ -212,27 +212,9 @@ export default function CookiesPage() {
           La web de DEC <strong>NO utiliza cookies de publicidad</strong>.
         </p>
         <p>
-          En el futuro, los usuarios del tier Free podrían ver publicidad
-          servida por Google AdSense (web) o Google AdMob (iOS). Cuando esto
-          ocurra:
+          Si eso cambiara, actualizaremos esta política, te avisaremos antes y
+          pediremos tu consentimiento.
         </p>
-        <ul>
-          <li>
-            Te lo notificaremos previamente y actualizaremos esta política.
-          </li>
-          <li>
-            Implementaremos un banner de consentimiento conforme a ePrivacy
-            (UE) y CCPA (California).
-          </li>
-          <li>
-            En iOS aplicaremos App Tracking Transparency (ATT) y solo usaremos
-            tracking si das consentimiento expreso.
-          </li>
-          <li>
-            Los usuarios del tier Pro <strong>nunca verán publicidad</strong>{" "}
-            ni serán objeto de cookies de rastreo publicitario por parte de DEC.
-          </li>
-        </ul>
       </LegalSection>
 
       <LegalSection id="terceros" number="7" title="Cookies de terceros">
@@ -241,18 +223,6 @@ export default function CookiesPage() {
           propias cookies cuando interactúas con ellos:
         </p>
         <ul>
-          <li>
-            <strong>Lemon Squeezy</strong> (en el momento de pago): cookies
-            necesarias para procesar la transacción. Sujetas a la{" "}
-            <a
-              href="https://www.lemonsqueezy.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              política de privacidad de Lemon Squeezy
-            </a>
-            .
-          </li>
           <li>
             <strong>Apple y Google</strong> (durante el flujo OAuth): cookies
             del proveedor de identidad para validar tu sesión. Sujetas a las
@@ -357,8 +327,8 @@ export default function CookiesPage() {
           <a href="mailto:privacidad@decanestesia.com">privacidad@decanestesia.com</a>
         </p>
         <p>
-          // las cookies son fáciles de demonizar — pero sin las esenciales no hay sesión.<br />
-          // el banner cookie spam de internet existe porque la mayoría de sitios trackea agresivamente.<br />
+          Las cookies son fáciles de demonizar — pero sin las esenciales no hay sesión.<br />
+          El banner cookie spam de internet existe porque la mayoría de sitios trackea agresivamente.<br />
           // DEC se ahorra el banner porque se ahorra el tracking.
         </p>
       </div>

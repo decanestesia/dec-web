@@ -5,7 +5,7 @@ import Link from "next/link";
 // Guía de referencia — PARO CARDÍACO PERIOPERATORIO (ACLS en quirófano)
 // Server Component (referencia estática, sin estado).
 // EXACTITUD CLÍNICA: dosis, joules y ratios tomados de literatura
-// aceptada (AHA 2020, guía de paro perioperatorio, ASA, ASRA, MHAUS).
+// aceptada (AHA 2025, guía de paro perioperatorio, ASA, ASRA, MHAUS).
 // Cada dato lleva referencia (Vancouver breve). No inventar cifras.
 // Fuentes primarias:
 //  - Panchal AR, et al. 2020 AHA Guidelines for CPR and ECC.
@@ -21,13 +21,13 @@ import Link from "next/link";
 // ============================================================
 
 export const metadata: Metadata = {
-  title: "Paro cardíaco perioperatorio (ACLS en quirófano) — Guía clínica — DEC",
+  title: "Paro cardíaco perioperatorio (ACLS en quirófano) — Guía clínica",
   description:
-    "ACLS adaptado a quirófano: RCP de alta calidad, adrenalina 1 mg IV c/3-5 min, desfibrilación 200 J bifásico en FV/TVsp, amiodarona 300 mg luego 150 mg. Causas reversibles perioperatorias (H y T, anafilaxia, LAST con emulsión lipídica, hipertermia maligna, embolia, hemorragia, neumotórax a tensión, bloqueo neuroaxial alto). Dosis pediátricas por peso. AHA 2020.",
+    "ACLS adaptado a quirófano: RCP de alta calidad, adrenalina 1 mg IV c/3-5 min, desfibrilación bifásica en FV/TVsp, amiodarona 300 mg luego 150 mg. Causas reversibles perioperatorias (H y T, anafilaxia, LAST con emulsión lipídica, hipertermia maligna, embolia, hemorragia, neumotórax a tensión, bloqueo neuroaxial alto). Dosis pediátricas por peso. AHA 2025.",
   openGraph: {
     title: "Paro cardíaco perioperatorio (ACLS en quirófano) — DEC",
     description:
-      "Algoritmo de paro en quirófano: RCP de alta calidad, adrenalina, desfibrilación, amiodarona y causas reversibles perioperatorias (LAST, HM, anafilaxia, embolia, hemorragia). AHA 2020.",
+      "Algoritmo de paro en quirófano: RCP de alta calidad, adrenalina, desfibrilación, amiodarona y causas reversibles perioperatorias (LAST, HM, anafilaxia, embolia, hemorragia). AHA 2025.",
     type: "article",
   },
 };
@@ -56,8 +56,8 @@ function Callout({
   return (
     <div className="panel" style={{ borderLeft: `3px solid ${c.border}`, margin: "1.25rem 0" }}>
       <div className="panel-body" style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-        <span style={{ color: c.border, fontSize: "0.9rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
-        <div style={{ color: "var(--text-1)", fontSize: "0.82rem", lineHeight: 1.65 }}>{children}</div>
+        <span style={{ color: c.border, fontSize: "0.95rem", lineHeight: 1.6, flexShrink: 0 }}>{c.icon}</span>
+        <div style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.65 }}>{children}</div>
       </div>
     </div>
   );
@@ -84,9 +84,7 @@ function Table({
                 style={{
                   textAlign: "left",
                   padding: "0.5rem 0.7rem",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
+                  fontSize: "0.78rem",
                   color: "var(--text-2)",
                   whiteSpace: "nowrap",
                 }}
@@ -105,7 +103,7 @@ function Table({
                   className={ci === (accentCol ?? -1) ? "mono" : undefined}
                   style={{
                     padding: "0.5rem 0.7rem",
-                    fontSize: "0.76rem",
+                    fontSize: "0.9rem",
                     verticalAlign: "top",
                     color:
                       ci === 0
@@ -140,7 +138,7 @@ function Section({
   return (
     <section style={{ marginTop: "2.5rem" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.5rem" }}>
-        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.7rem" }}>
+        <span className="mono" style={{ color: "var(--accent)", fontSize: "0.82rem" }}>
           {n}
         </span>
         <h2 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-0)" }}>{title}</h2>
@@ -152,7 +150,7 @@ function Section({
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
+    <p style={{ color: "var(--text-1)", fontSize: "0.95rem", lineHeight: 1.75, margin: "0 0 1rem" }}>
       {children}
     </p>
   );
@@ -162,7 +160,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
     >
       {children}
     </p>
@@ -175,31 +173,24 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function ParoPerioperatorioPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="mono" style={{ color: "var(--text-3)", fontSize: "0.7rem", textDecoration: "none" }}>
-        ← /guias
+      <Link href="/guias" className="miga">
+        ‹ Guías
       </Link>
 
       {/* Header estándar */}
       <header style={{ margin: "1rem 0 1.75rem" }}>
-        <div className="prompt mono blink" style={{ marginBottom: "0.5rem" }}>
-          <b>$</b> ./paro-perioperatorio.sh
-        </div>
         <h1 style={{ fontSize: "1.7rem", fontWeight: 800, lineHeight: 1.2, color: "var(--text-0)" }}>
           Paro cardíaco perioperatorio (ACLS en quirófano)
         </h1>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.66rem", marginTop: "0.4rem", lineHeight: 1.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.4rem", lineHeight: 1.7 }}
         >
           RCP de alta calidad · adrenalina · desfibrilación · amiodarona · causas reversibles perioperatorias
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {"// aquí el paro es presenciado, monitorizado y con la causa casi siempre a la vista: úsalo"}
-          </span>
         </p>
         <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginTop: "0.85rem" }}>
-          <span className="tag tag-accent">ALGORITMO</span>
-          <span className="tag tag-muted">AHA 2020</span>
+          <span className="tag tag-accent">Algoritmo</span>
+          <span className="tag tag-muted">AHA 2025</span>
           <span className="tag tag-muted">Anesth Analg 2018</span>
           <span className="tag tag-muted">ASRA · MHAUS</span>
         </div>
@@ -233,7 +224,7 @@ export default function ParoPerioperatorioPage() {
           ]}
         />
         <Src>
-          Panchal AR, et al. 2020 AHA Guidelines. Circulation 2020;142(S2):S366-S468. · Moitra VK, et al.
+          Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376. · Moitra VK, et al.
           Cardiac Arrest in the OR. Anesth Analg 2018;126(3):876-900.
         </Src>
         <Callout variant="info">
@@ -263,7 +254,7 @@ export default function ParoPerioperatorioPage() {
             ["Ventilación (sin vía avanzada)", "30:2", "Compresión:ventilación en adulto"],
           ]}
         />
-        <Src>Panchal AR, et al. 2020 AHA Guidelines. Circulation 2020;142(S2):S366-S468.</Src>
+        <Src>Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376.</Src>
         <Callout variant="warn">
           <b>No hiperventilar.</b> La hiperventilación aumenta la presión intratorácica, reduce el
           retorno venoso y empeora el gasto durante la RCP. Diez respiraciones por minuto son
@@ -306,7 +297,7 @@ export default function ParoPerioperatorioPage() {
           ]}
         />
         <Src>
-          Panchal AR, et al. 2020 AHA Guidelines. Circulation 2020;142(S2):S366-S468 (adrenalina,
+          Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376 (adrenalina,
           amiodarona/lidocaína, magnesio en Torsades).
         </Src>
         <Callout variant="danger">
@@ -340,7 +331,7 @@ export default function ParoPerioperatorioPage() {
             ["Ritmos NO desfibrilables", "AESP / asistolia → NO descargar; RCP + adrenalina + causas reversibles"],
           ]}
         />
-        <Src>Panchal AR, et al. 2020 AHA Guidelines. Circulation 2020;142(S2):S366-S468.</Src>
+        <Src>Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376.</Src>
         <Callout variant="warn">
           <b>Seguridad y contexto quirúrgico:</b> retirar la fuente de O₂ del campo antes de descargar
           (riesgo de ignición), avisar “fuera todos”, y en presencia de <b>marcapasos/DAI</b> colocar
@@ -365,12 +356,12 @@ export default function ParoPerioperatorioPage() {
             ["Desfibrilación (siguientes)", "4 J/kg", "Puede escalar hasta 10 J/kg o dosis de adulto"],
             ["Amiodarona", "5 mg/kg IV/IO bolo en FV/TVsp", "Repetible hasta 3 dosis (máx. 15 mg/kg); máx. 300 mg/dosis"],
             ["Lidocaína (alternativa)", "1 mg/kg IV/IO bolo", "Alternativa a amiodarona"],
-            ["Compresiones", "≥ 1/3 del diámetro AP del tórax (≈ 4 cm lactante, 5 cm niño)", "100–120 /min"],
-            ["Ventilación (vía avanzada)", "1 ventilación cada 2–3 s (20–30 /min)", "PALS 2020"],
+            ["Compresiones", "≥ 1/3 del diámetro AP del tórax (≈ 4 cm lactante, 5 cm niño)", "100–120 /min · lactante: 1 mano o 2 pulgares con las manos rodeando el tórax; ya no 2 dedos (BLS pediátrico 2025)"],
+            ["Ventilación (vía avanzada)", "1 ventilación cada 2–3 s (20–30 /min)", "PALS 2025"],
           ]}
         />
         <Src>
-          Topjian AA, et al. 2020 AHA Guidelines for Pediatric Basic and Advanced Life Support (PALS).
+          Lasa JJ, et al. Circulation 2025;152(16_suppl_2):S479-S537. PMID 41122885 · doi:10.1161/cir.0000000000001368 · Joyner BL Jr, et al. Circulation 2025;152(16_suppl_2):S424-S447. PMID 41122891 · doi:10.1161/cir.0000000000001370 · Topjian AA, et al. 2020 AHA Guidelines for Pediatric Basic and Advanced Life Support (PALS).
           Circulation 2020;142(S2):S469-S523.
         </Src>
         <Callout variant="info">
@@ -389,7 +380,7 @@ export default function ParoPerioperatorioPage() {
 
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "0.5rem 0 0.75rem" }}
         >
           Las 5 H y 5 T
         </h3>
@@ -403,12 +394,12 @@ export default function ParoPerioperatorioPage() {
             ["Hipotermia", "Recalentar; RCP prolongada", "Trombosis coronaria", "Manejo de SCA; considerar reperfusión"],
           ]}
         />
-        <Src>Panchal AR, et al. 2020 AHA Guidelines. Circulation 2020;142(S2). · Moitra VK, et al. Anesth Analg 2018;126:876.</Src>
+        <Src>Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376 · Moitra VK, et al. Anesth Analg 2018;126:876.</Src>
 
         {/* --- Anafilaxia --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Anafilaxia (grado IV — paro)
         </h3>
@@ -434,7 +425,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- LAST --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           LAST — toxicidad sistémica por anestésicos locales
         </h3>
@@ -444,17 +435,17 @@ export default function ParoPerioperatorioPage() {
         </P>
         <div className="panel" style={{ margin: "0 0 1rem", borderLeft: "3px solid var(--red)" }}>
           <div className="panel-body" style={{ display: "grid", gap: "0.5rem" }}>
-            <div className="mono" style={{ color: "var(--red)", fontSize: "0.72rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+            <div className="mono" style={{ color: "var(--red)", fontSize: "0.82rem", fontWeight: 700 }}>
               Emulsión lipídica 20% (Intralipid) — protocolo ASRA
             </div>
-            <div className="mono" style={{ color: "var(--text-1)", fontSize: "0.74rem", lineHeight: 1.85 }}>
-              <b style={{ color: "var(--accent)" }}>Bolo:</b> 1.5 mL/kg de peso magro en 2–3 min (≈ 100 mL en adulto de 70 kg)
+            <div className="mono" style={{ color: "var(--text-1)", fontSize: "0.9rem", lineHeight: 1.85 }}>
+              <b style={{ color: "var(--accent)" }}>Bolo:</b> ≥ 70 kg: 100 mL en 2–3 min · &lt; 70 kg: 1.5 mL/kg en 2–3 min
               <br />
-              <b style={{ color: "var(--accent)" }}>Infusión:</b> 0.25 mL/kg/min
+              <b style={{ color: "var(--accent)" }}>Infusión:</b> ≥ 70 kg: 200–250 mL en 15–20 min · &lt; 70 kg: 0.25 mL/kg/min
               <br />
-              <b style={{ color: "var(--accent)" }}>Si persiste inestable:</b> repetir bolo 1–2 veces y/o duplicar la infusión a 0.5 mL/kg/min
+              <b style={{ color: "var(--accent)" }}>Si persiste inestable:</b> repetir el bolo o duplicar la infusión
               <br />
-              <b style={{ color: "var(--accent)" }}>Continuar:</b> ≥ 10 min tras recuperar estabilidad · dosis acumulada máxima orientativa ≈ 12 mL/kg (ASRA)
+              <b style={{ color: "var(--accent)" }}>Continuar:</b> ≥ 15 min tras recuperar la estabilidad · dosis máxima 12 mL/kg (ASRA 2020)
             </div>
           </div>
         </div>
@@ -475,7 +466,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- Hipertermia maligna --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Hipertermia maligna (HM)
         </h3>
@@ -489,21 +480,21 @@ export default function ParoPerioperatorioPage() {
           accentCol={1}
           rows={[
             ["Suspender gatillo", "Detener volátiles y succinilcolina; hiperventilar con O₂ 100% a alto flujo"],
-            ["Dantroleno", "2.5 mg/kg IV en bolo, repetir c/5 min hasta control (frecuente > 10 mg/kg total)"],
-            ["Enfriar", "Enfriamiento activo si T > 39 °C; suspender al llegar a ≈ 38 °C"],
-            ["Corregir", "Acidosis (bicarbonato), hiperkalemia (Ca²⁺, insulina-glucosa), arritmias"],
+            ["Dantroleno", "2–2.5 mg/kg IV (máx 300 mg por dosis), repetir c/10 min hasta control; los 10 mg/kg totales pueden tener que superarse"],
+            ["Enfriar", "Enfriamiento activo si T > 39 °C; suspender al llegar a ≈ 38 °C (EMHG 2024: < 38.5 °C)"],
+            ["Corregir", "Acidosis (bicarbonato si pH < 7.2), hiperkalemia (Ca²⁺, insulina-glucosa, agonista β₂), arritmias (amiodarona o magnesio)"],
             ["Línea MHAUS", "Llamar a la línea de emergencia de HM; UCI ≥ 24 h por riesgo de recrudescencia"],
           ]}
         />
         <Src>
           MHAUS. Emergency Therapy for Malignant Hyperthermia (dantroleno 2.5 mg/kg IV, repetir). ·
-          Glahn KPE, et al. Br J Anaesth 2010;105:417-420 (guía EMHG).
+          Glahn KPE, et al. Br J Anaesth 2025;134(1):221-223. PMID 39482150 · doi:10.1016/j.bja.2024.09.022 (guía EMHG 2024).
         </Src>
 
         {/* --- Embolia --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Embolia (gaseosa venosa y pulmonar)
         </h3>
@@ -530,7 +521,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- Hemorragia --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Hemorragia / hipovolemia
         </h3>
@@ -553,7 +544,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- Neumotórax a tensión --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Neumotórax a tensión
         </h3>
@@ -573,7 +564,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- Bloqueo neuroaxial alto --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Bloqueo neuroaxial alto / raquídeo total
         </h3>
@@ -595,7 +586,7 @@ export default function ParoPerioperatorioPage() {
         {/* --- Auto-PEEP --- */}
         <h3
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.7rem", textTransform: "uppercase", letterSpacing: "0.06em", margin: "1.5rem 0 0.75rem" }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", margin: "1.5rem 0 0.75rem" }}
         >
           Auto-PEEP (atrapamiento aéreo dinámico)
         </h3>
@@ -630,8 +621,8 @@ export default function ParoPerioperatorioPage() {
         <Callout variant="danger">
           <b>Embarazada — cesárea perimortem (histerotomía de reanimación).</b> En paro de la gestante
           con útero a nivel del ombligo o por encima (≈ ≥ 20 sem), iniciar RCP con{" "}
-          <b>desplazamiento uterino manual a la izquierda</b> y, si no hay RCE, <b>extraer al feto en
-          ≤ 4–5 min desde el paro</b> (objetivo: nacimiento hacia los 5 min). La descompresión aortocava
+          <b>desplazamiento uterino manual a la izquierda</b> y <b>preparar la histerotomía
+          desde el inicio</b>, sin esperar a los 4 min; si no hay RCE, el feto debe estar fuera hacia los 5 min. La descompresión aortocava
           mejora la reanimación materna; no es solo por el feto. Compresiones en la posición estándar
           del esternón.
         </Callout>
@@ -647,15 +638,15 @@ export default function ParoPerioperatorioPage() {
           headers={["Intervención", "Valor", "Fuente"]}
           accentCol={1}
           rows={[
-            ["Adrenalina (adulto)", "1 mg IV/IO c/3–5 min", "AHA 2020"],
-            ["Amiodarona FV/TVsp", "300 mg → 150 mg IV/IO", "AHA 2020"],
-            ["Desfibrilación (bifásico)", "200 J", "AHA 2020"],
-            ["Compresiones", "100–120 /min · 5–6 cm · fracción > 60%", "AHA 2020"],
-            ["Emulsión lipídica 20% (LAST)", "Bolo 1.5 mL/kg + infusión 0.25 mL/kg/min", "ASRA 2020"],
-            ["Dantroleno (HM)", "2.5 mg/kg IV, repetir c/5 min", "MHAUS"],
-            ["Adrenalina pediátrica", "0.01 mg/kg (0.1 mL/kg 1:10 000)", "PALS 2020"],
-            ["Desfibrilación pediátrica", "2 J/kg → 4 J/kg", "PALS 2020"],
-            ["Amiodarona pediátrica", "5 mg/kg IV/IO", "PALS 2020"],
+            ["Adrenalina (adulto)", "1 mg IV/IO c/3–5 min", "AHA 2025"],
+            ["Amiodarona FV/TVsp", "300 mg → 150 mg IV/IO", "AHA 2025"],
+            ["Desfibrilación (bifásico)", "Según fabricante (120–200 J); si no se conoce, la máxima", "AHA 2025"],
+            ["Compresiones", "100–120 /min · 5–6 cm · fracción > 60%", "AHA 2025"],
+            ["Emulsión lipídica 20% (LAST)", "≥ 70 kg: 100 mL + 200–250 mL en 15–20 min · < 70 kg: 1.5 mL/kg + 0.25 mL/kg/min", "ASRA 2020"],
+            ["Dantroleno (HM)", "2–2.5 mg/kg IV (máx 300 mg), repetir c/10 min", "MHAUS / EMHG 2024"],
+            ["Adrenalina pediátrica", "0.01 mg/kg (0.1 mL/kg 1:10 000)", "PALS 2025"],
+            ["Desfibrilación pediátrica", "2 J/kg → 4 J/kg", "PALS 2025"],
+            ["Amiodarona pediátrica", "5 mg/kg IV/IO", "PALS 2025"],
             ["Cesárea perimortem", "Feto extraído ≤ 4–5 min del paro", "AHA 2015"],
           ]}
         />
@@ -665,9 +656,12 @@ export default function ParoPerioperatorioPage() {
       <Section n="09" title="Referencias">
         <ol
           className="mono"
-          style={{ color: "var(--text-2)", fontSize: "0.66rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
+          style={{ color: "var(--text-2)", fontSize: "0.82rem", lineHeight: 1.85, paddingLeft: "1.4rem", margin: 0 }}
         >
-          <li>Panchal AR, Bartos JA, Cabañas JG, et al. Part 3: Adult Basic and Advanced Life Support — 2020 AHA Guidelines for CPR and ECC. Circulation 2020;142(16_suppl_2):S366-S468.</li>
+          <li>Wigginton JG, Agarwal S, Bartos JA, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S538-S577. PMID 41122884 · doi:10.1161/cir.0000000000001376</li>
+          <li>Kleinman ME, Buick JE, Huber N, et al. Part 7: Adult Basic Life Support: 2025 American Heart Association Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S448-S478. PMID 41122888 · doi:10.1161/cir.0000000000001369</li>
+          <li>Lasa JJ, Dhillon GS, Duff JP, et al. Part 8: Pediatric Advanced Life Support: 2025 AHA and AAP Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S479-S537. PMID 41122885 · doi:10.1161/cir.0000000000001368</li>
+          <li>Joyner BL Jr, Dewan M, Bavare A, et al. Part 6: Pediatric Basic Life Support: 2025 AHA and AAP Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S424-S447. PMID 41122891 · doi:10.1161/cir.0000000000001370</li>
           <li>Topjian AA, Raymond TT, Atkins D, et al. Part 4: Pediatric Basic and Advanced Life Support (PALS) — 2020 AHA Guidelines. Circulation 2020;142(16_suppl_2):S469-S523.</li>
           <li>Moitra VK, Einav S, Thies KC, et al. Cardiac Arrest in the Operating Room: Resuscitation and Management (Part 1). Anesth Analg 2018;126(3):876-888.</li>
           <li>McEvoy MD, Thies KC, Einav S, et al. Cardiac Arrest in the Operating Room (Part 2): Special Situations. Anesth Analg 2018;126(3):889-903.</li>
@@ -675,9 +669,11 @@ export default function ParoPerioperatorioPage() {
           <li>Neal JM, Barrington MJ, Fettiplace MR, et al. The Third ASRA Practice Advisory on LAST. Reg Anesth Pain Med 2018;43(2):113-123.</li>
           <li>Harper NJN, Cook TM, Garcez T, et al. Anaesthesia, surgery, and life-threatening allergic reactions (NAP6). Br J Anaesth 2018;121(1):159-171.</li>
           <li>Malignant Hyperthermia Association of the United States (MHAUS). Emergency Therapy for Malignant Hyperthermia. www.mhaus.org.</li>
-          <li>Glahn KPE, Ellis FR, Halsall PJ, et al. Recognizing and managing a malignant hyperthermia crisis: EMHG guidelines. Br J Anaesth 2010;105(4):417-420.</li>
+          <li>Glahn KPE, Girard T, Hellblom A, et al. Recognition and management of a malignant hyperthermia crisis: updated 2024 guideline from the EMHG. Br J Anaesth 2025;134(1):221-223. PMID 39482150 · doi:10.1016/j.bja.2024.09.022</li>
           <li>Mirski MA, Lele AV, Fitzsimmons L, Toung TJK. Diagnosis and treatment of vascular air embolism. Anesthesiology 2007;106(1):164-177.</li>
+          <li>Lott C, Karageorgos V, Abelairas-Gomez C, et al. ERC Guidelines 2025: Special Circumstances in Resuscitation. Resuscitation 2025;215 Suppl 1:110753. PMID 41117569 · doi:10.1016/j.resuscitation.2025.110753</li>
           <li>Truhlář A, Deakin CD, Soar J, et al. ERC Guidelines 2015: Cardiac arrest in special circumstances. Resuscitation 2015;95:148-201.</li>
+          <li>Cao D, Arens AM, Chow SL, et al. Part 10: Adult and Pediatric Special Circumstances of Resuscitation: 2025 AHA Guidelines for CPR and ECC. Circulation 2025;152(16_suppl_2):S578-S672. PMID 41122889 · doi:10.1161/cir.0000000000001380</li>
           <li>Jeejeebhoy FM, Zelop CM, Lipman S, et al. Cardiac Arrest in Pregnancy: AHA Scientific Statement. Circulation 2015;132(18):1747-1773.</li>
           <li>CRASH-2 Collaborators. Effects of tranexamic acid on death and transfusion in trauma. Lancet 2010;376(9734):23-32.</li>
         </ol>
@@ -687,19 +683,19 @@ export default function ParoPerioperatorioPage() {
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
         <p
           className="mono"
-          style={{ color: "var(--text-3)", fontSize: "0.6rem", lineHeight: 1.75, opacity: 0.7 }}
+          style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.75, }}
         >
-          {"// dosis y energías de literatura aceptada (AHA 2020, Anesth Analg 2018, ASRA, MHAUS)"}
+          {"Dosis y energías de literatura aceptada (AHA 2025, Anesth Analg 2018, ASRA, MHAUS)"}
           <br />
-          {"// referencia educativa — no sustituye ACLS certificado, juicio clínico ni protocolo institucional"}
+          {"Referencia educativa — no sustituye ACLS certificado, juicio clínico ni protocolo institucional"}
           <br />
-          {"// en el quirófano el paro casi siempre tiene una causa con nombre: dila en voz alta y trátala"}
+          {"En el quirófano el paro casi siempre tiene una causa con nombre: dila en voz alta y trátala"}
           <br />
-          {"// el mejor desfibrilador es el que ya está enchufado antes de necesitarlo"}
+          El mejor desfibrilador es el que ya está enchufado antes de necesitarlo
         </p>
-        <Link href="/guias" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← más guías
-        </Link>
+        <Link href="/guias" className="miga">
+        ‹ Guías
+      </Link>
       </footer>
     </div>
   );

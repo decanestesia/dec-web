@@ -33,6 +33,8 @@ const SUPABASE_URL = "https://smaazlgvonzcajjvbefk.supabase.co";
 const SUPABASE_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtYWF6bGd2b256Y2FqanZiZWZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1MDIyOTUsImV4cCI6MjA5MjA3ODI5NX0.LVVuXue2FljP0mvINWV84NbFaLNbgoXr8Lbg8oiiMK4";
 
+const CLAVE = { drug_category_map: "drug_id.asc,category_id.asc" };
+
 // ── Descarga paginada de una tabla completa (Range de 1000 en 1000) ──────────
 async function fetchAll(table, params = {}) {
   const all = [];
@@ -41,6 +43,10 @@ async function fetchAll(table, params = {}) {
   for (;;) {
     const url = new URL(`${SUPABASE_URL}/rest/v1/${table}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    // Sin un orden único, Postgres puede repetir filas entre páginas y omitir otras:
+    // así faltaban dosis y farmacocinética en el snapshot. Desempata siempre la clave.
+    const clave = CLAVE[table] ?? "id.asc";
+    url.searchParams.set("order", params.order ? `${params.order},${clave}` : clave);
     const res = await fetch(url, {
       headers: {
         apikey: SUPABASE_KEY,

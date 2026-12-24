@@ -387,8 +387,6 @@ export default function AvisoMedicoPage() {
         <p>
           DEC no reemplaza el criterio clínico.
           <br />
-          Los pacientes leen menos los insertos que los anestesiólogos, pero los abogados los leen mucho.
-          <br />
           Ausencia de evidencia ≠ evidencia de ausencia.
         </p>
       </div>

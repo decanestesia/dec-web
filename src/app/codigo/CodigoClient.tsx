@@ -43,6 +43,12 @@ interface EmergencyDrug {
   /** Texto de dosis fija de adulto (cuando perKg es null o como referencia). */
   adultDose: string;
   note: string;
+  /** Dosis mínima por bolo (p. ej. atropina 0.1 mg). */
+  minDose?: number;
+  /** Tope por dosis en el niño, si es menor que el de adulto. */
+  pedMax?: number;
+  /** Dosis fija del adulto: desde 40 kg se muestra esta y no mg/kg. */
+  adultFixed?: number;
   /** Reconstitución / dilución cuando aplica (extra web, no bloquea). */
   recon?: string;
 }
@@ -62,10 +68,10 @@ const CATEGORIES: EmergencyCategory[] = [
     title: "Paro / ACLS",
     accent: "var(--red)",
     drugs: [
-      { name: "Adrenalina (paro)", indication: "PCR", route: "IV/IO", perKg: 0.01, unit: "mg", maxDose: 1, adultDose: "1 mg c/3-5 min", note: "Peds 0.01 mg/kg (0.1 mL/kg 1:10 000), máx 1 mg. Adulto 1 mg.", recon: "1:10 000 = 100 mcg/mL → 0.1 mL/kg." },
-      { name: "Amiodarona (paro)", indication: "FV/TVsp", route: "IV/IO", perKg: 5, unit: "mg", maxDose: 300, adultDose: "300 mg, luego 150 mg", note: "Peds 5 mg/kg. Adulto 300 mg, 2ª dosis 150 mg." },
-      { name: "Atropina", indication: "Bradicardia", route: "IV", perKg: 0.02, unit: "mg", maxDose: 1, adultDose: "0.5-1 mg c/3-5 min", note: "Peds 0.02 mg/kg (mín 0.1, máx 0.5 mg/dosis). Adulto 0.5-1 mg." },
-      { name: "Adenosina", indication: "TSV", route: "IV rápido", perKg: 0.1, unit: "mg", maxDose: 6, adultDose: "6 mg, luego 12 mg", note: "Peds 0.1 mg/kg (máx 6), 2ª 0.2 mg/kg (máx 12). Bolo + flush.", recon: "Empujar rápido seguido de bolo de suero salino." },
+      { name: "Adrenalina (paro)", indication: "PCR", route: "IV/IO", perKg: 0.01, unit: "mg", maxDose: 1, adultFixed: 1, adultDose: "1 mg c/3-5 min", note: "Niño: 0.01 mg/kg (0.1 mL/kg 1:10 000), máx 1 mg. Adulto 1 mg.", recon: "1:10 000 = 100 mcg/mL → 0.1 mL/kg." },
+      { name: "Amiodarona (paro)", indication: "FV/TVsp", route: "IV/IO", perKg: 5, unit: "mg", maxDose: 300, adultFixed: 300, adultDose: "300 mg, luego 150 mg", note: "Niño: 5 mg/kg. Adulto 300 mg, 2ª dosis 150 mg." },
+      { name: "Atropina", indication: "Bradicardia", route: "IV", perKg: 0.02, unit: "mg", maxDose: 1, minDose: 0.1, pedMax: 0.5, adultFixed: 1, adultDose: "1 mg c/3-5 min", note: "Niño 0.02 mg/kg (mín 0.1, máx 0.5 mg/dosis). Adulto 1 mg c/3-5 min, máx 3 mg en total." },
+      { name: "Adenosina", indication: "TSV", route: "IV rápido", perKg: 0.1, unit: "mg", maxDose: 6, adultFixed: 6, adultDose: "6 mg, luego 12 mg", note: "Niño 0.1 mg/kg (máx 6), 2ª 0.2 mg/kg (máx 12). Contraindicada en asma y en WPW con FA.", recon: "Empujar rápido seguido de bolo de suero salino." },
       { name: "Bicarbonato Na", indication: "Acidosis/hiperK", route: "IV", perKg: 1, unit: "mEq", maxDose: null, adultDose: "1 mEq/kg", note: "1 mEq/kg. No de rutina en PCR." },
       { name: "Calcio (cloruro)", indication: "HiperK/hipoCa", route: "IV central", perKg: 10, unit: "mg", maxDose: 1000, adultDose: "0.5-1 g", note: "CaCl₂ 10 mg/kg. Vía central preferida.", recon: "CaCl₂ 10% = 100 mg/mL. Vía central (esclerosante)." },
     ],
@@ -115,14 +121,26 @@ function trimNumber(v: number): string {
 /** Dosis calculada para un peso, con redondeo clínico razonable. */
 function computedDose(drug: EmergencyDrug, weightKg: number): string {
   if (drug.perKg == null) return drug.adultDose;
+  // Desde 40 kg, los fármacos de paro van a dosis fija de adulto: 0.01 mg/kg en
+  // un adulto de 70 kg daría 0.7 mg de adrenalina en vez de 1 mg.
+  if (drug.adultFixed != null && weightKg >= 40) {
+    return `${trimNumber(drug.adultFixed)} ${drug.unit} (adulto)`;
+  }
   const raw = drug.perKg * weightKg;
+  const tope = drug.pedMax ?? drug.maxDose;
   let d = raw;
-  if (drug.maxDose != null) d = Math.min(d, drug.maxDose);
+  if (tope != null) d = Math.min(d, tope);
+  if (drug.minDose != null) d = Math.max(d, drug.minDose);
   let rounded: number;
   if (d < 1) rounded = Math.round(d * 100) / 100;
   else if (d < 10) rounded = Math.round(d * 10) / 10;
   else rounded = Math.round(d);
-  const capped = drug.maxDose != null && raw >= drug.maxDose ? " (máx)" : "";
+  const capped =
+    tope != null && raw >= tope
+      ? " (máx)"
+      : drug.minDose != null && raw < drug.minDose
+        ? " (mín)"
+        : "";
   return `${trimNumber(rounded)} ${drug.unit}${capped}`;
 }
 

@@ -74,6 +74,133 @@ function fixed(value: number, digits: number): string {
 
 // ============================================================
 
+function calcular(V: number | null, cBase: number | null, cHigh: number | null, cTarget: number | null): HSCalc | null {
+  if (
+    V === null ||
+    !(V > 0) ||
+    cBase === null ||
+    cHigh === null ||
+    cTarget === null ||
+    !(cHigh > cBase) ||
+    !(cTarget >= cBase) ||
+    !(cTarget <= cHigh)
+  ) {
+    return null;
+  }
+  // x = V * (cTarget - cBase) / (cHigh - cBase)   ·  swift:53
+  const x = (V * (cTarget - cBase)) / (cHigh - cBase);
+  // meqL(c) = c * 10000 / 58.44   ·  swift:54  (58.44 = PM NaCl)
+  // c en % (g/100 mL) → g/L (×10) → mg/L (×1000) → mEq/L Na⁺ (/58.44, valencia 1)
+  const meqL = (c: number): number => (c * 10000.0) / 58.44;
+  return {
+    volumeToRemove: x, // swift:56
+    volumeToAdd: x, // swift:56
+    volumeRemaining: V - x, // swift:57
+    mEqBaseRemaining: ((V - x) / 1000.0) * meqL(cBase), // swift:58
+    mEqHighAdded: (x / 1000.0) * meqL(cHigh), // swift:59
+    mEqTotalFinal: (V / 1000.0) * meqL(cTarget), // swift:60
+    mEqLFinal: meqL(cTarget), // swift:61
+    osmolarity: meqL(cTarget) * 2, // swift:62  (osmolaridad ≈ mEq/L × 2)
+  };
+}
+
+function errorDeMezcla(cBase: number | null, cHigh: number | null, cTarget: number | null): string | null {
+  if (cBase === null || cHigh === null || cTarget === null) return null;
+  if (cHigh <= cBase) return "Hipertónica debe ser > base";
+  if (cTarget < cBase || cTarget > cHigh) {
+    return "Objetivo debe estar entre base e hipertónica";
+  }
+  return null;
+}
+
+function hallazgos(r: HSCalc | null, cTarget: number | null): ClinicalFinding[] {
+  if (r === null || cTarget === null) return [];
+  const f: ClinicalFinding[] = [];
+
+  // Vía por concentración de la mezcla (ENLS 2015): ≥7.5 % por CVC; por debajo,
+  // periférica en vena de gran calibre vigilando infiltración. Sin datos del
+  // paciente (1.4.2). (swift:87-101)
+  if (cTarget >= 7.5) {
+    f.push({
+      id: "osm",
+      title: "Vía central (CVC)",
+      icon: "exclamationmark.octagon.fill",
+      color: "red",
+      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS: bolos de ≥7.5 % por catéter venoso central. En el código cerebral no se retrasan solo por no tener aún acceso central.`,
+    });
+  } else if (cTarget > 3) {
+    f.push({
+      id: "osm",
+      title: "Periférica aceptable, central preferible",
+      icon: "exclamationmark.triangle.fill",
+      color: "orange",
+      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS admite vía periférica por debajo de 7.5 %: vena de gran calibre y vigilar infiltración. En el metaanálisis de Huang los estudios usan 2-3 % o 23.4 %, no esta concentración.`,
+    });
+  } else {
+    f.push({
+      id: "osm",
+      title: "Apta para vía periférica",
+      icon: "checkmark.circle.fill",
+      color: "green",
+      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. Vena de gran calibre y vigilar infiltración (ENLS). Metaanálisis, casi todo con 3 %: flebitis 2.3 %, infiltración 2.1 %, trombosis 0.8 %, en su mayoría leves.`,
+    });
+  }
+
+  // Concentración objetivo → indicación clínica  (swift:103-112)
+  if (cTarget >= 20) {
+    f.push({
+      id: "conc",
+      title: "Concentración ultrahipertónica",
+      icon: "stethoscope",
+      color: "purple",
+      content:
+        "Herniación cerebral inminente. Bolo IV por CVC. NaCl 23.4% 30 mL ≈ NaCl 3% 250 mL.",
+    });
+  } else if (cTarget >= 5) {
+    f.push({
+      id: "conc",
+      title: "Hipertónica concentrada",
+      icon: "stethoscope",
+      color: "blue",
+      content:
+        "HIC y edema cerebral. CVC si ≥7.5 % (ENLS). Cook 2020 no fija volumen ni ritmo de bolo para estas concentraciones. Hiponatremia: usar la pauta de NaCl 3 %.",
+    });
+  } else if (cTarget >= 2) {
+    f.push({
+      id: "conc",
+      title: "Hipertónica estándar (3%)",
+      icon: "stethoscope",
+      color: "blue",
+      content:
+        "• HIC/edema cerebral: bolos guiados por síntomas en vez de un Na⁺ objetivo (HSA; en hemorragia intraparenquimatosa, cualquiera de las dos). Cook 2020 no fija volumen ni ritmo.\n• Hiponatremia sintomática: 100-150 mL en 10 min, repetir hasta 3 dosis.",
+    });
+  }
+
+  // Velocidad de corrección de Na⁺  (swift:112-115)
+  if (cTarget >= 2) {
+    f.push({
+      id: "rate",
+      title: "Velocidad de corrección Na⁺",
+      icon: "speedometer",
+      color: "orange",
+      content:
+        "MÁX 8-10 mEq/L en 24h. Riesgo de mielinolisis pontina central. Monitorizar Na⁺ c/2-4h.",
+    });
+  }
+
+  // Monitorización (siempre)  (swift:117-118)
+  f.push({
+    id: "monit",
+    title: "Monitorización",
+    icon: "waveform.path.ecg",
+    color: "teal",
+    content:
+      "• Na⁺ sérico c/2-4h\n• Estado neurológico\n• Volemia y diuresis\n• Función renal y K⁺\n• Sitio del catéter",
+  });
+
+  return f;
+}
+
 export default function SalinoHipertonicoPage() {
   // Valores iniciales idénticos al Swift (líneas 28-31)
   const [volumeText, setVolumeText] = useState("500");
@@ -87,135 +214,13 @@ export default function SalinoHipertonicoPage() {
   const cTarget = useMemo(() => parseDouble(targetConcText), [targetConcText]);
 
   // port de HypertonicSalineView.swift:49-64 (var calculation)
-  const calculation = useMemo<HSCalc | null>(() => {
-    if (
-      V === null ||
-      !(V > 0) ||
-      cBase === null ||
-      cHigh === null ||
-      cTarget === null ||
-      !(cHigh > cBase) ||
-      !(cTarget >= cBase) ||
-      !(cTarget <= cHigh)
-    ) {
-      return null;
-    }
-    // x = V * (cTarget - cBase) / (cHigh - cBase)   ·  swift:53
-    const x = (V * (cTarget - cBase)) / (cHigh - cBase);
-    // meqL(c) = c * 10000 / 58.44   ·  swift:54  (58.44 = PM NaCl)
-    // c en % (g/100 mL) → g/L (×10) → mg/L (×1000) → mEq/L Na⁺ (/58.44, valencia 1)
-    const meqL = (c: number): number => (c * 10000.0) / 58.44;
-    return {
-      volumeToRemove: x, // swift:56
-      volumeToAdd: x, // swift:56
-      volumeRemaining: V - x, // swift:57
-      mEqBaseRemaining: ((V - x) / 1000.0) * meqL(cBase), // swift:58
-      mEqHighAdded: (x / 1000.0) * meqL(cHigh), // swift:59
-      mEqTotalFinal: (V / 1000.0) * meqL(cTarget), // swift:60
-      mEqLFinal: meqL(cTarget), // swift:61
-      osmolarity: meqL(cTarget) * 2, // swift:62  (osmolaridad ≈ mEq/L × 2)
-    };
-  }, [V, cBase, cHigh, cTarget]);
+  const calculation = useMemo(() => calcular(V, cBase, cHigh, cTarget), [V, cBase, cHigh, cTarget]);
 
   // port de HypertonicSalineView.swift:66-73 (var validationError)
-  const validationError = useMemo<string | null>(() => {
-    if (cBase === null || cHigh === null || cTarget === null) return null;
-    if (cHigh <= cBase) return "Hipertónica debe ser > base";
-    if (cTarget < cBase || cTarget > cHigh) {
-      return "Objetivo debe estar entre base e hipertónica";
-    }
-    return null;
-  }, [cBase, cHigh, cTarget]);
+  const validationError = useMemo(() => errorDeMezcla(cBase, cHigh, cTarget), [cBase, cHigh, cTarget]);
 
   // port de HypertonicSalineView.swift:83-121 (var clinicalFindings)
-  const clinicalFindings = useMemo<ClinicalFinding[]>(() => {
-    const r = calculation;
-    if (r === null || cTarget === null) return [];
-    const f: ClinicalFinding[] = [];
-
-    // Vía por concentración de la mezcla (ENLS 2015): ≥7.5 % por CVC; por debajo,
-    // periférica en vena de gran calibre vigilando infiltración. Sin datos del
-    // paciente (1.4.2). (swift:87-101)
-    if (cTarget >= 7.5) {
-      f.push({
-        id: "osm",
-        title: "Vía central (CVC)",
-        icon: "exclamationmark.octagon.fill",
-        color: "red",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS: bolos de ≥7.5 % por catéter venoso central. En el código cerebral no se retrasan solo por no tener aún acceso central.`,
-      });
-    } else if (cTarget > 3) {
-      f.push({
-        id: "osm",
-        title: "Periférica aceptable, central preferible",
-        icon: "exclamationmark.triangle.fill",
-        color: "orange",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS admite vía periférica por debajo de 7.5 %: vena de gran calibre y vigilar infiltración. En el metaanálisis de Huang los estudios usan 2-3 % o 23.4 %, no esta concentración.`,
-      });
-    } else {
-      f.push({
-        id: "osm",
-        title: "Apta para vía periférica",
-        icon: "checkmark.circle.fill",
-        color: "green",
-        content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. Vena de gran calibre y vigilar infiltración (ENLS). Metaanálisis, casi todo con 3 %: flebitis 2.3 %, infiltración 2.1 %, trombosis 0.8 %, en su mayoría leves.`,
-      });
-    }
-
-    // Concentración objetivo → indicación clínica  (swift:103-112)
-    if (cTarget >= 20) {
-      f.push({
-        id: "conc",
-        title: "Concentración ultrahipertónica",
-        icon: "stethoscope",
-        color: "purple",
-        content:
-          "Herniación cerebral inminente. Bolo IV por CVC. NaCl 23.4% 30 mL ≈ NaCl 3% 250 mL.",
-      });
-    } else if (cTarget >= 5) {
-      f.push({
-        id: "conc",
-        title: "Hipertónica concentrada",
-        icon: "stethoscope",
-        color: "blue",
-        content:
-          "HIC y edema cerebral. CVC si ≥7.5 % (ENLS). Cook 2020 no fija volumen ni ritmo de bolo para estas concentraciones. Hiponatremia: usar la pauta de NaCl 3 %.",
-      });
-    } else if (cTarget >= 2) {
-      f.push({
-        id: "conc",
-        title: "Hipertónica estándar (3%)",
-        icon: "stethoscope",
-        color: "blue",
-        content:
-          "• HIC/edema cerebral: bolos guiados por síntomas en vez de un Na⁺ objetivo (HSA; en hemorragia intraparenquimatosa, cualquiera de las dos). Cook 2020 no fija volumen ni ritmo.\n• Hiponatremia sintomática: 100-150 mL en 10 min, repetir hasta 3 dosis.",
-      });
-    }
-
-    // Velocidad de corrección de Na⁺  (swift:112-115)
-    if (cTarget >= 2) {
-      f.push({
-        id: "rate",
-        title: "Velocidad de corrección Na⁺",
-        icon: "speedometer",
-        color: "orange",
-        content:
-          "MÁX 8-10 mEq/L en 24h. Riesgo de mielinolisis pontina central. Monitorizar Na⁺ c/2-4h.",
-      });
-    }
-
-    // Monitorización (siempre)  (swift:117-118)
-    f.push({
-      id: "monit",
-      title: "Monitorización",
-      icon: "waveform.path.ecg",
-      color: "teal",
-      content:
-        "• Na⁺ sérico c/2-4h\n• Estado neurológico\n• Volemia y diuresis\n• Función renal y K⁺\n• Sitio del catéter",
-    });
-
-    return f;
-  }, [calculation, cTarget]);
+  const clinicalFindings = useMemo(() => hallazgos(calculation, cTarget), [calculation, cTarget]);
 
   // port de HypertonicSalineView.swift:123-129 (clearAll)
   const clearAll = () => {

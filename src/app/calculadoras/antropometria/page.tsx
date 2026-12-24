@@ -227,6 +227,16 @@ const COHORT_RANGE: number[] = Array.from({ length: 40 - 10 + 1 }, (_, i) => 10 
 // ------------------------------------------------------------
 // Página
 // ------------------------------------------------------------
+const FUENTES = [
+  "IMC y clases de peso: World Health Organization. Obesity: preventing and managing the global epidemic. WHO Tech Rep Ser 2000;894:i-xii,1-253. PMID 11234459",
+  "Peso ideal a un IMC objetivo: Peterson CM, et al. Universal equation for estimating ideal body weight and body weight at any BMI. Am J Clin Nutr 2016;103(5):1197-1203. PMID 27030535 · doi:10.3945/ajcn.115.121178",
+  "Fe de erratas de Peterson 2016: Am J Clin Nutr 2017;105(3):772. PMID 28251943 · doi:10.3945/ajcn.116.151985",
+  "Masa magra (ecuaciones NHANES por sexo y etnia): Lee DH, et al. Br J Nutr 2017;118(10):858-866. PMID 29110742 · doi:10.1017/s0007114517002665",
+  "Peso ajustado (IBW + 0.4 × exceso): Bauer LA, et al. Eur J Clin Pharmacol 1983;24:643-647. PMID 6873144 · doi:10.1007/bf00542215",
+  "Volemia (IBW × 70 mL/kg <65 años, × 60 ≥65; o × 75/65 por sexo): Muraki R, et al. Interact Cardiovasc Thorac Surg 2018;27(6):802-807. PMID 29873728 · doi:10.1093/icvts/ivy173",
+  "Pérdida permisible: forma simplificada VSC × (Hcto − Hcto mínimo) / Hcto. Versión corregida por hemodilución: Gross JB. Anesthesiology 1983;58:277-280. PMID 6829965 · doi:10.1097/00000542-198303000-00016",
+];
+
 export default function AntropometriaPage() {
   // Peso/talla/edad/sexo viven en el PACIENTE ACTIVO (barra superior).
   // Antropometría es el punto de ENTRADA: lee y escribe bidireccional +
@@ -640,6 +650,11 @@ export default function AntropometriaPage() {
         >
           Limpiar campos
         </button>
+      </div>
+
+      <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+        <div style={{ color: "var(--text-1)", fontWeight: 600 }}>Fuentes</div>
+        {FUENTES.map((f) => <div key={f}>{f}</div>)}
       </div>
 
       {/* Disclaimer con humor negro */}

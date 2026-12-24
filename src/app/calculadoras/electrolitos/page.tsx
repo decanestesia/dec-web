@@ -1361,6 +1361,22 @@ const FIELD_TO_STATE: Record<FieldDef["key"], keyof State> = {
   fio2: "fio2Text",
 };
 
+const FUENTES = [
+  "Anion gap y sus límites: Kraut JA, Madias NE. Clin J Am Soc Nephrol 2007;2(1):162-74. PMID 17699401 · doi:10.2215/cjn.03020906",
+  "Anion gap corregido por albúmina (+2.5 por g/dL): Figge J, et al. Crit Care Med 1998;26(11):1807-10. PMID 9824071 · doi:10.1097/00003246-199811000-00019",
+  "Relación delta ΔAG/ΔHCO₃⁻ (media cercana a 1, pero con rango amplio: usar con cautela para diagnosticar trastornos mixtos en el paciente individual): Rastegar A. J Am Soc Nephrol 2007;18(9):2429-31. PMID 17656477 · doi:10.1681/asn.2006121408",
+  "PaCO₂ esperada, fórmula de Winter (1.5 × HCO₃⁻ + 8 ± 2): Albert MS, et al. Ann Intern Med 1967;66(2):312-22. PMID 6016545 · doi:10.7326/0003-4819-66-2-312",
+  "Na⁺ corregido por glucosa, 1.6 mEq/L por cada 100 mg/dL sobre 100 (valor usado para clasificar): Katz MA. N Engl J Med 1973;289(16):843-4. PMID 4763428 · doi:10.1056/nejm197310182891607",
+  "Na⁺ corregido, 2.4 mEq/L por 100 mg/dL como mejor estimación global (relación no lineal: hasta 400 mg/dL el 1.6 funcionó bien; por encima de 400 el descenso fue mayor y un factor de 4.0 se ajustó mejor): Hillier TA, et al. Am J Med 1999;106(4):399-403. PMID 10225241 · doi:10.1016/s0002-9343(99)00055-8",
+  "Ca²⁺ sin corregir por albúmina (se clasifica el Ca ionizado si se introduce; si no, el Ca total): en 6549 pacientes, ninguna fórmula de corrección por albúmina superó al Ca total sin corregir frente al Ca libre, y los autores proponen abandonarlas; si el Ca total no es fiable, medir Ca ionizado: Lian IA, et al. BMJ Open 2018;8(4):e017703. PMID 29627804 · doi:10.1136/bmjopen-2017-017703",
+  "Ca ionizado como referencia: en 5055 muestras, el Ca total y el corregido por albúmina clasificaron mal el estado del calcio, que además depende del pH; con albúmina baja o pH alterado, la fórmula de Payne puede sobrestimarlo hasta en el 80% de los casos: Pekar JD, et al. Clin Chem Lab Med 2020;58(2):222-231. PMID 31473684 · doi:10.1515/cclm-2019-0568",
+  "Osmolaridad calculada (2 Na⁺ + glucosa/18 + BUN/2.8), solo con los tres valores; de cinco fórmulas, la de tres términos fue la más cercana a la osmolalidad medida: Worthley LI, et al. Anaesth Intensive Care 1987;15(2):199-202. PMID 3605570 · doi:10.1177/0310057x8701500214",
+  "Si falta el BUN se muestra la tonicidad (osmolalidad efectiva, 2 Na⁺ + glucosa/18), clasificada con el rango 275-295 que da la fuente: Rasouli M. Clin Biochem 2016;49(12):936-41. PMID 27343561 · doi:10.1016/j.clinbiochem.2016.06.001",
+  "EHH: glucosa ≥600 mg/dL con osmolalidad efectiva >300 mOsm/kg u osmolalidad total >320 mOsm/kg; CAD: pH <7.3 y/o HCO₃⁻ <18 con cetosis (fig. 2): Umpierrez GE, et al. Diabetologia 2024;67(8):1455-1479. PMID 38907161 · doi:10.1007/s00125-024-06183-8",
+  "Hiponatremia: Adrogué HJ, Madias NE. N Engl J Med 2000;342(21):1581-9. PMID 10824078 · doi:10.1056/nejm200005253422107",
+  "Hipernatremia: Adrogué HJ, Madias NE. N Engl J Med 2000;342(20):1493-9. PMID 10816188 · doi:10.1056/nejm200005183422006",
+];
+
 export default function ElectrolitosPage() {
   const { active, setActive } = usePatient();
   const [s, setS] = useState<State>(EMPTY);
@@ -1755,6 +1771,11 @@ export default function ElectrolitosPage() {
       >
         Limpiar campos
       </button>
+
+      <div className="mono" style={{ color: "var(--text-2)", fontSize: "0.78rem", lineHeight: 1.7, marginBottom: "1rem" }}>
+        <div style={{ color: "var(--text-1)", fontWeight: 600 }}>Fuentes</div>
+        {FUENTES.map((f) => <div key={f}>{f}</div>)}
+      </div>
 
       {/* Disclaimer */}
       <p

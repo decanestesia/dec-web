@@ -459,7 +459,7 @@ export default function AnestesicosLocalesClient() {
                 {withEpi && agent.epiDebated ? (
                   <>
                     <br />
-                    {"Techo con epi discutido — se aplica el valor conservador de literatura"}
+                    {"Techo con epi discutido (2.5–3 mg/kg): aquí se aplica 3 mg/kg, el extremo alto"}
                   </>
                 ) : null}
               </div>

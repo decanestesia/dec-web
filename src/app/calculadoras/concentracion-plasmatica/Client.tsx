@@ -1119,18 +1119,13 @@ export default function ConcentracionPlasmaticaClient() {
             }}
           >
             <li style={{ marginBottom: "0.45rem" }}>
-              Estima la concentración <strong>plasmática</strong> (Cp), no la del
-              sitio efecto (Ce). La Ce va con retraso (histéresis, ke0) y suele
-              ser lo que mejor predice el efecto clínico — este módulo no la modela.
+              Estima la concentración <strong>plasmática</strong> (Cp) y, en los
+              modelos con ke0 publicado, la del sitio efecto (Ce), que va con
+              retraso (histéresis) y suele predecir mejor el efecto clínico.
             </li>
             <li style={{ marginBottom: "0.45rem" }}>
-              Modelos: propofol{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>Marsh</span>,
-              remifentanilo{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>Minto</span>,
-              fentanilo{" "}
-              <span className="mono" style={{ color: "var(--cyan)" }}>Shafer</span>,
-              midazolam bicompartimental (Greenblatt/Stoelting).
+              El modelo y su cita aparecen al elegir el fármaco. El de midazolam
+              es bicompartimental y aproximado (Greenblatt/Stoelting).
             </li>
             <li style={{ marginBottom: "0.45rem" }}>
               La caída tras el bolo es <strong>bi/triexponencial</strong>: primero
@@ -1144,9 +1139,8 @@ export default function ConcentracionPlasmaticaClient() {
               propofol/remifentanilo la Cp sube mucho más lento que ese Css.
             </li>
             <li>
-              Schnider (propofol) y modelos alométricos (Eleveld) existen y a
-              menudo se prefieren clínicamente; aquí usamos Marsh por simplicidad
-              y trazabilidad. No tomes la cifra como un objetivo de TCI.
+              Los modelos de un mismo fármaco dan cifras distintas (en propofol,
+              Marsh frente a Eleveld). No tomes la cifra como un objetivo de TCI.
             </li>
           </ul>
         </div>

@@ -806,7 +806,7 @@ export default function RotemTegPage() {
           <br />
           <span style={{ opacity: 0.6 }}>
             {/* humor negro — comentario médico-cínico */}
-            // el coágulo no miente; el paciente, a veces
+            {"// "}el coágulo no miente; el paciente, a veces
           </span>
         </p>
       </div>

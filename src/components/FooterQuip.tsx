@@ -32,7 +32,7 @@ export function FooterQuip() {
         color: "var(--text-3)",
       }}
     >
-      // {QUIPS[i]}
+      {"// "}{QUIPS[i]}
     </p>
   );
 }

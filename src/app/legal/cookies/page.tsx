@@ -329,7 +329,7 @@ export default function CookiesPage() {
         <p>
           Las cookies son fáciles de demonizar — pero sin las esenciales no hay sesión.<br />
           El banner cookie spam de internet existe porque la mayoría de sitios trackea agresivamente.<br />
-          // DEC se ahorra el banner porque se ahorra el tracking.
+          {"// "}DEC se ahorra el banner porque se ahorra el tracking.
         </p>
       </div>
     </LegalShell>

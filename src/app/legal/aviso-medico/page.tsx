@@ -126,7 +126,7 @@ export default function AvisoMedicoPage() {
           </li>
           <li>
             Reconocer que las recomendaciones de dosis varían entre fuentes
-            (UpToDate, Stoelting, Miller, Trissel's, fichas técnicas de la FDA,
+            (UpToDate, Stoelting, Miller, Trissel&apos;s, fichas técnicas de la FDA,
             EMA, Cofepris, AEMPS, MSP RD) y que DEC no puede contemplar todos
             los escenarios clínicos posibles.
           </li>
@@ -143,7 +143,7 @@ export default function AvisoMedicoPage() {
         <ul>
           <li>
             Las dosis se basan en rangos publicados en literatura clínica
-            estándar (UpToDate, Stoelting, Miller, Trissel's Handbook, etiquetas
+            estándar (UpToDate, Stoelting, Miller, Trissel&apos;s Handbook, etiquetas
             FDA y otras fuentes referenciadas en cada ficha).
           </li>
           <li>
@@ -193,7 +193,7 @@ export default function AvisoMedicoPage() {
         <ul>
           <li>
             Los modelos TCI son <strong>poblacionales y de lazo abierto</strong>:
-            describen a un paciente "promedio" con una variabilidad
+            describen a un paciente &quot;promedio&quot; con una variabilidad
             interindividual amplia. Tu paciente puede desviarse
             significativamente de la predicción.
           </li>
@@ -385,7 +385,7 @@ export default function AvisoMedicoPage() {
           <a href="mailto:legal@decanestesia.com">legal@decanestesia.com</a>
         </p>
         <p>
-          // DEC no reemplaza el criterio clínico — si lo hizo, busca otro proveedor.
+          DEC no reemplaza el criterio clínico.
           <br />
           Los pacientes leen menos los insertos que los anestesiólogos, pero los abogados los leen mucho.
           <br />

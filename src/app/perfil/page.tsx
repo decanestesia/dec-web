@@ -10,7 +10,6 @@ import { redirect } from "next/navigation";
 import {
   getUser,
   getProfile,
-  type SubscriptionTier,
 } from "@/lib/auth";
 import { ProfileForm } from "./ProfileForm";
 import { SignOutButton } from "./SignOutButton";

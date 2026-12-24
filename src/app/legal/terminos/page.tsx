@@ -77,33 +77,33 @@ export default function TerminosPage() {
       <LegalSection id="definiciones" number="2" title="Definiciones">
         <ul>
           <li>
-            <strong>"DEC"</strong>, <strong>"nosotros"</strong>, <strong>"nuestro"</strong>:
+            <strong>&quot;DEC&quot;</strong>, <strong>&quot;nosotros&quot;</strong>, <strong>&quot;nuestro&quot;</strong>:
             se refiere al servicio DEC (Diluciones, Dosis &amp; Cálculos Anestésicos)
             operado por el Dr. Jophiel Espaillat Caldentey desde la República Dominicana.
           </li>
           <li>
-            <strong>"Usuario"</strong>, <strong>"tú"</strong>: persona física
+            <strong>&quot;Usuario&quot;</strong>, <strong>&quot;tú&quot;</strong>: persona física
             que crea una cuenta y/o utiliza DEC.
           </li>
           <li>
-            <strong>"Servicios"</strong>: la aplicación web en{" "}
+            <strong>&quot;Servicios&quot;</strong>: la aplicación web en{" "}
             <code>decanestesia.com</code>, la aplicación iOS, y cualquier
             funcionalidad asociada.
           </li>
           <li>
-            <strong>"Contenido"</strong>: toda la información publicada en DEC
+            <strong>&quot;Contenido&quot;</strong>: toda la información publicada en DEC
             (fichas farmacológicas, calculadoras, textos, imágenes, código).
           </li>
           <li>
-            <strong>"Suscripción"</strong>: acceso de pago a DEC o a parte de sus
+            <strong>&quot;Suscripción&quot;</strong>: acceso de pago a DEC o a parte de sus
             funciones, si llegara a ofrecerse.
           </li>
           <li>
-            <strong>"Cupón"</strong>: código alfanumérico que otorga acceso
+            <strong>&quot;Cupón&quot;</strong>: código alfanumérico que otorga acceso
             gratuito o descuento.
           </li>
           <li>
-            <strong>"Procesador de Pagos"</strong>: empresa que gestionaría los
+            <strong>&quot;Procesador de Pagos&quot;</strong>: empresa que gestionaría los
             cobros si DEC llegara a ser de pago.
           </li>
         </ul>
@@ -166,8 +166,8 @@ export default function TerminosPage() {
           <li>Sincronización opcional entre dispositivos vía cuenta.</li>
         </ul>
         <p>
-          DEC se ofrece <strong>"tal cual" ("AS IS")</strong> y{" "}
-          <strong>"según disponibilidad" ("AS AVAILABLE")</strong>. Podemos
+          DEC se ofrece <strong>&quot;tal cual&quot; (&quot;AS IS&quot;)</strong> y{" "}
+          <strong>&quot;según disponibilidad&quot; (&quot;AS AVAILABLE&quot;)</strong>. Podemos
           modificar, suspender o discontinuar funcionalidades en cualquier
           momento, informando con razonable antelación cuando sea posible.
         </p>
@@ -348,7 +348,7 @@ export default function TerminosPage() {
         {/* [REVISIÓN DE ABOGADO] alcance de reutilización de datos compilados de obras comerciales — validar con abogado de PI */}
         <p>
           DEC referencia y cita fuentes médicas de terceros (UpToDate, Stoelting,
-          Miller, Trissel's Handbook, Lexicomp, etiquetas FDA, ficha técnica de la EMA, etc.).
+          Miller, Trissel&apos;s Handbook, Lexicomp, etiquetas FDA, ficha técnica de la EMA, etc.).
           Tales referencias son meramente educativas y no implican afiliación,
           patrocinio ni respaldo. Los derechos sobre dichas obras pertenecen
           a sus respectivos titulares. Los nombres comerciales de medicamentos
@@ -470,8 +470,8 @@ export default function TerminosPage() {
       <LegalSection id="terminacion" number="14" title="Terminación">
         <h3>14.1. Por parte del usuario</h3>
         <p>
-          Puedes terminar tu cuenta en cualquier momento desde la sección "Mi
-          cuenta" o solicitándolo a{" "}
+          Puedes terminar tu cuenta en cualquier momento desde la sección &quot;Mi
+          cuenta&quot; o solicitándolo a{" "}
           <a href="mailto:soporte@decanestesia.com">soporte@decanestesia.com</a>.
           La cancelación de suscripciones se rige por la cláusula 7.
         </p>
@@ -549,8 +549,8 @@ export default function TerminosPage() {
           Aplican las leyes federales y estatales pertinentes, incluyendo
           consumer protection acts estatales, la CCPA/CPRA en California, y
           equivalentes en otros estados. Para usuarios californianos, ver{" "}
-          <a href="/legal/privacidad">Política de Privacidad</a>, sección "Do
-          Not Sell My Personal Information".
+          <a href="/legal/privacidad">Política de Privacidad</a>, sección &quot;Do
+          Not Sell My Personal Information&quot;.
         </p>
 
         <h4>México</h4>

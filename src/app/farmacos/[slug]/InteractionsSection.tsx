@@ -116,7 +116,7 @@ export function InteractionsSection({ interactions, drugName }: Props) {
           lineHeight: 1.6,
         }}
       >
-        // {drugName} · interacciones críticas curadas para anestesia<br />
+        {"// "}{drugName} · interacciones críticas curadas para anestesia<br />
         No es una lista exhaustiva — el inserto siempre gana por puntos
       </p>
     </div>

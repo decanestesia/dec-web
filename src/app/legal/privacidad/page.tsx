@@ -184,7 +184,7 @@ export default function PrivacidadPage() {
           <li>Tu ubicación GPS precisa.</li>
           <li>Tu agenda, contactos o historial de navegación.</li>
           <li>Acceso a tu cámara, micrófono o sensores del dispositivo.</li>
-          <li>Datos sensibles tipo "categorías especiales" del GDPR (salud, orientación sexual, religión, etc.) salvo el email/nombre que tú voluntariamente proporciones.</li>
+          <li>Datos sensibles tipo &quot;categorías especiales&quot; del GDPR (salud, orientación sexual, religión, etc.) salvo el email/nombre que tú voluntariamente proporciones.</li>
           <li>Tu IDFA (Apple Identifier for Advertisers) salvo que actives publicidad personalizada y otorgues consentimiento ATT (no aplica hoy; aplicará si en el futuro incorporamos publicidad).</li>
         </ul>
 
@@ -452,7 +452,7 @@ export default function PrivacidadPage() {
           </li>
           <li>
             <strong>Supresión / Cancelación</strong>: solicitar el borrado de
-            tu cuenta y datos asociados ("derecho al olvido").
+            tu cuenta y datos asociados (&quot;derecho al olvido&quot;).
           </li>
           <li>
             <strong>Oposición</strong>: oponerte a tratamientos basados en
@@ -597,7 +597,7 @@ export default function PrivacidadPage() {
         </ul>
         <h4>Do Not Sell or Share My Personal Information</h4>
         <p>
-          <strong>DEC no vende ni "comparte" (en el sentido de la CPRA) tu
+          <strong>DEC no vende ni &quot;comparte&quot; (en el sentido de la CPRA) tu
           información personal con terceros para publicidad comportamental
           cross-context</strong>. Por tanto, no necesitas activar opción de
           opt-out. Si en el futuro esto cambia, te notificaremos previamente y
@@ -680,7 +680,7 @@ export default function PrivacidadPage() {
         <ul>
           <li>Email a la dirección registrada (con al menos 30 días de antelación cuando sea legalmente exigible).</li>
           <li>Notificación destacada en la aplicación.</li>
-          <li>Actualización de la fecha de "Vigencia" en la cabecera de este documento.</li>
+          <li>Actualización de la fecha de &quot;Vigencia&quot; en la cabecera de este documento.</li>
         </ul>
       </LegalSection>
 

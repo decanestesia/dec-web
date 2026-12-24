@@ -21,7 +21,7 @@
 // activo. El override de peso vive en estado local de la pantalla.
 // ============================================================
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePatient } from "@/lib/patient/PatientContext";
 import ClinicalConsentGate from "@/components/ClinicalConsentGate";
@@ -689,7 +689,6 @@ function CodeTimer() {
     playClick();
     const id = setInterval(playClick, Math.round(60000 / METRONOME_BPM));
     return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [running, metronomeOn]);
 
   function toggle() {

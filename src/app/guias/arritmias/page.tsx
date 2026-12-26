@@ -151,7 +151,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -179,7 +179,7 @@ export default function ArritmiasPage() {
         >
           bradi · bloqueo AV · TSV · FA · flutter · TV · torsades · paro · cardioversión · anestésico
           <br />
-          <span style={{ opacity: 0.6 }}>
+          <span style={{ color: "var(--text-3)" }}>
             {"Toda taquicardia de complejo ancho es TV hasta que se demuestre lo contrario"}
           </span>
         </p>

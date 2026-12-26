@@ -158,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -463,12 +463,12 @@ export default function CicoEfonaPage() {
           <br />
           {"Referencia educativa — no sustituye entrenamiento práctico, juicio clínico ni protocolo institucional"}
           <br />
-          {"El CICO no se lee, se entrena: el día que lo declares no habrá tiempo de abrir esta página"}
+          {"Entrena la técnica en simulación: durante un CICO no hay tiempo de leer esta página"}
           <br />
-          Dudar entre cortar y no cortar cuando ya no oxigena es la única decisión que aquí mata
+          Si ya no puedes oxigenar, no retrases el acceso frontal del cuello
         </p>
-        <Link href="/farmacos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
-          ← catálogo de fármacos
+        <Link href="/algoritmos" className="btn btn-outline btn-sm" style={{ marginTop: "1rem", textDecoration: "none" }}>
+          ‹ Algoritmos
         </Link>
       </footer>
     </div>

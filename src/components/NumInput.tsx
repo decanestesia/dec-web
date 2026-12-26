@@ -20,7 +20,7 @@ export function NumInput({ value, onValue, ...resto }: {
   // El valor cambió desde fuera (cargar paciente, «Nuevo»): se muestra ese.
   if (leerNumero(texto) !== v) setTexto(v == null ? "" : String(v));
   return (
-    <input {...resto} type="text" inputMode="decimal" autoComplete="off" value={texto}
+    <input {...resto} placeholder={pista(resto.placeholder)} type="text" inputMode="decimal" autoComplete="off" value={texto}
       onChange={(e) => {
         const t = e.target.value;
         if (!/^\d*[.,]?\d*$/.test(t)) return; // solo dígitos y un separador
@@ -29,6 +29,9 @@ export function NumInput({ value, onValue, ...resto }: {
       }} />
   );
 }
+
+/** «170» gris parece un dato ya escrito; «ej. 170» no. Los rangos quedan igual. */
+const pista = (p?: string) => (p && /^[\d.,]+$/.test(p) ? `ej. ${p}` : p);
 
 const aNumero = (v: unknown): number | null => {
   const s = String(v ?? "").trim().replace(",", ".");
@@ -44,7 +47,7 @@ export function InputDecimal({ value, onChange, min, max, step, type, ...resto }
   if (aNumero(texto) !== aNumero(value)) setTexto(String(value ?? ""));
   const patron = min != null && Number(min) >= 0 ? /^\d*[.,]?\d*$/ : /^-?\d*[.,]?\d*$/;
   return (
-    <input {...resto} type="text" inputMode="decimal" autoComplete="off" value={texto}
+    <input {...resto} placeholder={pista(resto.placeholder)} type="text" inputMode="decimal" autoComplete="off" value={texto}
       onChange={(e) => {
         if (!patron.test(e.target.value)) return;
         setTexto(e.target.value);

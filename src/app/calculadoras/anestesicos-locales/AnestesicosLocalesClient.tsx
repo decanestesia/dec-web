@@ -437,7 +437,7 @@ export default function AnestesicosLocalesClient() {
                     border: "none",
                     background:
                       opt.key === withEpi ? "var(--accent)" : "var(--bg-1)",
-                    color: opt.key === withEpi ? "#000" : "var(--text-2)",
+                    color: opt.key === withEpi ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >

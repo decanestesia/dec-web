@@ -5,13 +5,13 @@
 import { ALGORITMOS, CALCULADORAS, GUIAS } from "./herramientas";
 
 export const CIFRAS = {
-  farmacos: 1047,
+  farmacos: 1044,
   categorias: 57,
-  infusion: 96,
+  infusion: 94,
   calculadoras: CALCULADORAS.length,
   guias: GUIAS.length,
   algoritmos: ALGORITMOS.length,
 } as const;
 
-/** 1047 → "1,047" (formato dominicano). */
+/** 1044 → "1,044" (formato dominicano). */
 export const miles = (n: number) => n.toLocaleString("en-US");

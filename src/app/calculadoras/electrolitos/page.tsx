@@ -1433,11 +1433,6 @@ export default function ElectrolitosPage() {
         >
           Ingresa solo los valores disponibles. La app analiza cada parámetro y
           muestra alteraciones con indicaciones.
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {/* humor negro */}
-            {"El laboratorio ya te odia — al menos que sirva de algo"}
-          </span>
         </p>
       </div>
 
@@ -1509,7 +1504,7 @@ export default function ElectrolitosPage() {
                       fontSize: "0.82rem",
                       fontWeight: 600,
                       background: isActive ? "var(--accent)" : "var(--bg-1)",
-                      color: isActive ? "#000" : "var(--text-2)",
+                      color: isActive ? "var(--sobre-color)" : "var(--text-2)",
                       border: "1px solid",
                       borderColor: isActive ? "var(--accent)" : "var(--border)",
                       cursor: "pointer",
@@ -1754,11 +1749,6 @@ export default function ElectrolitosPage() {
           }}
         >
           Ingresa al menos un valor para comenzar el análisis.
-          <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
-            {/* humor negro */}
-            
-          </span>
         </div>
       )}
 

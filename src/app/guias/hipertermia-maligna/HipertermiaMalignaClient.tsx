@@ -432,7 +432,7 @@ export default function HipertermiaMalignaClient() {
                     border: "none",
                     background:
                       f === formulation ? "var(--accent)" : "var(--bg-1)",
-                    color: f === formulation ? "#000" : "var(--text-2)",
+                    color: f === formulation ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                     lineHeight: 1.3,
                   }}
@@ -564,7 +564,7 @@ export default function HipertermiaMalignaClient() {
         >
           Ingresa el peso (0–250 kg) para calcular el bolo de dantroleno.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Los pesos fuera de rango no se calculan"}
           </span>
         </div>

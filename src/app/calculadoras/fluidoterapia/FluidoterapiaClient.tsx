@@ -266,7 +266,7 @@ export default function FluidoterapiaClient() {
         >
           Ingresa el peso ({">"}0 kg) para calcular mantenimiento y déficit.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"%SCQ es opcional (solo para Parkland en quemados)"}
           </span>
         </div>

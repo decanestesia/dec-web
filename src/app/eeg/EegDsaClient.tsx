@@ -430,7 +430,7 @@ export default function EegDsaClient() {
                     cursor: "pointer",
                     border: "none",
                     background: active ? "var(--accent)" : "var(--bg-1)",
-                    color: active ? "#000" : "var(--text-2)",
+                    color: active ? "var(--sobre-color)" : "var(--text-2)",
                     fontWeight: active ? 700 : 500,
                     whiteSpace: "nowrap",
                     transition: "all 0.15s",

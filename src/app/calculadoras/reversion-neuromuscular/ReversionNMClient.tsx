@@ -455,7 +455,7 @@ export default function ReversionNMClient() {
                       border: "none",
                       textAlign: "left",
                       background: active ? "var(--accent)" : "var(--bg-1)",
-                      color: active ? "#000" : "var(--text-2)",
+                      color: active ? "var(--sobre-color)" : "var(--text-2)",
                       transition: "all 0.15s",
                     }}
                   >
@@ -511,7 +511,7 @@ export default function ReversionNMClient() {
                       border: "none",
                       textAlign: "left",
                       background: active ? "var(--accent)" : "var(--bg-1)",
-                      color: active ? "#000" : "var(--text-2)",
+                      color: active ? "var(--sobre-color)" : "var(--text-2)",
                       transition: "all 0.15s",
                     }}
                   >

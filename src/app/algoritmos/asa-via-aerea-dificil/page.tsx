@@ -158,7 +158,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -318,8 +318,8 @@ function DecisionInfographic() {
 export default function ViaAereaDificilPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -646,12 +646,12 @@ export default function ViaAereaDificilPage() {
           <br />
           {"Referencia educativa — no sustituye juicio clínico, entrenamiento en vía aérea ni protocolo institucional"}
           <br />
-          {"La cricotiroidotomía se ensaya en el maniquí, no se estrena en el CICO"}
+          {"Practica la cricotiroidotomía en simulación antes de necesitarla"}
           <br />
-          Si no hay onda de capno, no hay tubo — por muy bonita que se viera la glotis
+          Si no hay onda de capnografía, no hay tubo en la tráquea
         </p>
-        <Link href="/guias" className="miga">
-        ‹ Guías
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
       </footer>
     </div>

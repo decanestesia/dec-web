@@ -267,7 +267,7 @@ export default function StopBangClient() {
                       active ? "var(--accent)" : "var(--border-hi)"
                     }`,
                     background: active ? "var(--accent)" : "transparent",
-                    color: active ? "#000" : "var(--text-3)",
+                    color: active ? "var(--sobre-color)" : "var(--text-3)",
                     fontSize: "0.9rem",
                     fontWeight: 700,
                     lineHeight: 1,
@@ -669,8 +669,6 @@ export default function StopBangClient() {
         {"STOP-BANG — cribado de literatura aceptada, no diagnóstico de AOS"}
         <br />
         {"No sustituye el estudio del sueño ni el juicio clínico"}
-        <br />
-        El ronquido no avisa antes de la desaturación en recuperación
       </p>
 
       {/* Volver */}

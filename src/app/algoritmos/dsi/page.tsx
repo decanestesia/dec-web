@@ -159,7 +159,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -502,7 +502,7 @@ export default function DSIPage() {
           <br />
           {"La 'D' es de diferida, no de dormido: la ketamina calma, no ventila por él"}
           <br />
-          Prepara la RSI antes del bolo; el paciente decide cuándo se convierte
+          Ten la RSI preparada antes de empezar: puede hacer falta en cualquier momento
         </p>
         <Link href="/algoritmos" className="miga">
         ‹ Algoritmos

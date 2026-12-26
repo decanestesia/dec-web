@@ -203,7 +203,6 @@ function Src({ children }: { children: React.ReactNode }) {
         fontSize: "0.78rem",
         lineHeight: 1.65,
         margin: "-0.6rem 0 1.25rem",
-        opacity: 0.85,
       }}
     >
       {children}
@@ -275,8 +274,8 @@ export default function KobiPage() {
         margin: "0 auto",
       }}
     >
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -692,8 +691,8 @@ export default function KobiPage() {
           <br />
           Si el paciente deja de respirar, dejaste de hacer KOBI — actúa
         </p>
-        <Link href="/guias" className="miga">
-        ‹ Guías
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
       </footer>
     </div>

@@ -205,7 +205,6 @@ function Src({ children }: { children: React.ReactNode }) {
         fontSize: "0.78rem",
         lineHeight: 1.65,
         margin: "-0.6rem 0 1.25rem",
-        opacity: 0.85,
       }}
     >
       {children}

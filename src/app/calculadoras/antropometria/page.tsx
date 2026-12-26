@@ -26,11 +26,11 @@ const SEX_LABEL: Record<Sex, string> = {
 // port de CalculatorEngine.swift:14-21
 type Race = "white" | "mexican" | "hispanic" | "black" | "other";
 const RACE_LABEL: Record<Race, string> = {
-  white: "White/Caucasian",
-  mexican: "Mexican American",
-  hispanic: "Hispanic/Latin American",
-  black: "Non-Hispanic Black/African",
-  other: "Other",
+  white: "Blanca",
+  mexican: "Mexicoamericana",
+  hispanic: "Hispana / latinoamericana",
+  black: "Negra / afrodescendiente",
+  other: "Otra",
 };
 const RACE_ORDER: Race[] = ["white", "mexican", "hispanic", "black", "other"];
 
@@ -306,7 +306,7 @@ export default function AntropometriaPage() {
             lineHeight: 1.7,
           }}
         >
-          IBW · LBM · ABW · VSC · PSP · clasificación IMC
+          IMC · peso ideal, ajustado y magro · volumen sanguíneo · pérdida permisible
         </p>
       </div>
 
@@ -384,8 +384,8 @@ export default function AntropometriaPage() {
             <div>
               <label className="mono" style={labelStyle}>
                 Hcto (%){" "}
-                <span style={{ opacity: 0.5, textTransform: "none" }}>
-                  — opcional (PSP)
+                <span style={{ color: "var(--text-3)", textTransform: "none" }}>
+                  — opcional
                 </span>
               </label>
               <InputDecimal
@@ -403,7 +403,7 @@ export default function AntropometriaPage() {
             {/* BMI objetivo */}
             <div>
               <label className="mono" style={labelStyle}>
-                BMI objetivo
+                IMC objetivo
               </label>
               <InputDecimal
                 type="number"
@@ -443,7 +443,7 @@ export default function AntropometriaPage() {
                       cursor: "pointer",
                       border: "none",
                       background: s === active.sex ? "var(--accent)" : "var(--bg-1)",
-                      color: s === active.sex ? "#000" : "var(--text-2)",
+                      color: s === active.sex ? "var(--sobre-color)" : "var(--text-2)",
                       transition: "all 0.15s",
                     }}
                   >
@@ -465,9 +465,9 @@ export default function AntropometriaPage() {
           {/* Raza/Etnia — port de ContentView.swift:107-109 */}
           <div>
             <label className="mono" style={labelStyle}>
-              Raza/Etnia{" "}
-              <span style={{ opacity: 0.5, textTransform: "none" }}>
-                — ajuste LBM
+              Población{" "}
+              <span style={{ color: "var(--text-3)", textTransform: "none" }}>
+                — ajusta la masa magra
               </span>
             </label>
             <select
@@ -486,7 +486,7 @@ export default function AntropometriaPage() {
           {/* Método VSC — port de ContentView.swift:110-112 */}
           <div>
             <label className="mono" style={labelStyle}>
-              Método VSC
+              Volumen sanguíneo
             </label>
             <select
               className="calc-select mono"
@@ -501,10 +501,10 @@ export default function AntropometriaPage() {
             </select>
           </div>
 
-          {/* Hcto cohorte (PSP) — port de ContentView.swift:113-115 (rango 10...40) */}
+          {/* Hematocrito mínimo aceptado — port de ContentView.swift:113-115 (rango 10...40) */}
           <div>
             <label className="mono" style={labelStyle}>
-              Hcto cohorte (PSP)
+              Hematocrito mínimo aceptado
             </label>
             <select
               className="calc-select mono"
@@ -543,17 +543,17 @@ export default function AntropometriaPage() {
               </p>
             ) : null}
             {/* IBW — port de ContentView.swift:121 (%.1f kg) */}
-            <ResultRow title="IBW" value={`${outputs.ibw.toFixed(1)} kg`} />
+            <ResultRow title="Peso ideal" value={`${outputs.ibw.toFixed(1)} kg`} />
             {/* LBM — port de ContentView.swift:122 (%.1f kg) */}
-            <ResultRow title="LBM" value={`${outputs.lbm.toFixed(1)} kg`} />
+            <ResultRow title="Masa magra" value={`${outputs.lbm.toFixed(1)} kg`} />
             {/* ABW — port de ContentView.swift:123 (%.1f kg, badge "fentanilo") */}
             <ResultRow
-              title="ABW"
+              title="Peso ajustado"
               value={`${outputs.abw.toFixed(1)} kg`}
               badge="fentanilo"
             />
             {/* VSC — port de ContentView.swift:124 (%.0f mL) */}
-            <ResultRow title="VSC" value={`${outputs.tbvMl.toFixed(0)} mL`} />
+            <ResultRow title="Volumen sanguíneo" value={`${outputs.tbvMl.toFixed(0)} mL`} />
 
             {/* PSP — port de ContentView.swift:126-143 */}
             {outputs.pspMl !== null ? (
@@ -576,7 +576,7 @@ export default function AntropometriaPage() {
                     className="mono"
                     style={{ color: "var(--text-1)", fontSize: "0.9rem" }}
                   >
-                    PSP
+                    Pérdida permisible
                   </span>
                   {/* %.0f mL, en negrita, color acento */}
                   <span
@@ -599,7 +599,7 @@ export default function AntropometriaPage() {
                     marginTop: "0.2rem",
                   }}
                 >
-                  VSC × (Hcto − {cohortHct}) / Hcto
+                  volumen sanguíneo × (hematocrito − {cohortHct}) / hematocrito
                 </div>
               </div>
             ) : (
@@ -614,7 +614,7 @@ export default function AntropometriaPage() {
                   fontSize: "0.82rem",
                 }}
               >
-                PSP: ingresa hematocrito para calcular
+                Escribe el hematocrito para calcular la pérdida permisible
               </div>
             )}
           </div>
@@ -634,10 +634,6 @@ export default function AntropometriaPage() {
           }}
         >
           Ingresa talla, peso y edad para calcular.
-          <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
-            
-          </span>
         </div>
       )}
 
@@ -667,7 +663,7 @@ export default function AntropometriaPage() {
           lineHeight: 1.7,
         }}
       >
-        {"IBW/LBM/ABW/VSC/PSP — fórmulas de literatura aceptada"}
+        {"Fórmulas de literatura aceptada; las fuentes están arriba"}
         <br />
         {"Ajusta según respuesta clínica, comorbilidades y monitorización"}
         <br />

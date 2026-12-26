@@ -21,14 +21,16 @@
   --border: #232936;
   --border-hi: #3d4456;
   --radio: 10px;
+  --sobre-color: #000; /* texto sobre un botón o casilla de color */
   --barra: 56px;
 }
 [data-theme="light"] {
   --bg-0: #f8f9fb; --bg-1: #f0f1f4; --bg-2: #e8eaef; --bg-3: #ffffff;
   --bg-4: #f5f6f8; --bg-hover: #eceef2;
-  --text-0: #0a0c10; --text-1: #2f3440; --text-2: #4a5060; --text-3: #5f6675;
-  --accent: #047857; --accent-dim: #065f46;
-  --cyan: #0e7490; --red: #c81e1e; --amber: #a14907;
+  --text-0: #0a0c10; --text-1: #2f3440; --text-2: #4a5060; --text-3: #565d6b;
+  --accent: #046c4e; --accent-dim: #065f46;
+  --cyan: #0c6880; --red: #c81e1e; --amber: #934206;
+  --sobre-color: #fff;
   --accent-glow: rgba(5,150,105,0.08); --accent-border: rgba(5,150,105,0.2);
   --border: #d5d8e0; --border-hi: #cdd0d8;
 }
@@ -45,7 +47,7 @@ body {
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-hi); }
-::selection { background: var(--accent); color: #000; }
+::selection { background: var(--accent); color: var(--sobre-color); }
 
 /* Foco visible por teclado (a11y): solo en navegación con Tab, no en clicks de
    ratón. Outline accent que respeta la estética terminal/dark. Los inputs con

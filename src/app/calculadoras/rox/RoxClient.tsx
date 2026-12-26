@@ -300,7 +300,7 @@ export default function RoxClient() {
                     cursor: "pointer",
                     border: "none",
                     background: t === timepoint ? "var(--accent)" : "var(--bg-1)",
-                    color: t === timepoint ? "#000" : "var(--text-2)",
+                    color: t === timepoint ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -420,7 +420,7 @@ export default function RoxClient() {
         >
           Ingresa SpO₂ (1–100 %), FiO₂ (0.21–1.0) y FR ({">"}0 rpm) para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>

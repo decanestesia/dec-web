@@ -126,7 +126,7 @@ function hallazgos(r: HSCalc | null, cTarget: number | null): ClinicalFinding[] 
       title: "Vía central (CVC)",
       icon: "exclamationmark.octagon.fill",
       color: "red",
-      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS: bolos de ≥7.5 % por catéter venoso central. En el código cerebral no se retrasan solo por no tener aún acceso central.`,
+      content: `Osmolaridad ${Math.round(r.osmolarity)} mOsm/L. ENLS: bolos de ≥7.5 % por catéter venoso central. En el código cerebral no se retrasan solo por no tener aún acceso central.`,
     });
   } else if (cTarget > 3) {
     f.push({
@@ -134,7 +134,7 @@ function hallazgos(r: HSCalc | null, cTarget: number | null): ClinicalFinding[] 
       title: "Periférica aceptable, central preferible",
       icon: "exclamationmark.triangle.fill",
       color: "orange",
-      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. ENLS admite vía periférica por debajo de 7.5 %: vena de gran calibre y vigilar infiltración. En el metaanálisis de Huang los estudios usan 2-3 % o 23.4 %, no esta concentración.`,
+      content: `Osmolaridad ${Math.round(r.osmolarity)} mOsm/L. ENLS admite vía periférica por debajo de 7.5 %: vena de gran calibre y vigilar infiltración. En el metaanálisis de Huang los estudios usan 2-3 % o 23.4 %, no esta concentración.`,
     });
   } else {
     f.push({
@@ -142,7 +142,7 @@ function hallazgos(r: HSCalc | null, cTarget: number | null): ClinicalFinding[] 
       title: "Apta para vía periférica",
       icon: "checkmark.circle.fill",
       color: "green",
-      content: `Osmolaridad ${Math.trunc(r.osmolarity)} mOsm/L. Vena de gran calibre y vigilar infiltración (ENLS). Metaanálisis, casi todo con 3 %: flebitis 2.3 %, infiltración 2.1 %, trombosis 0.8 %, en su mayoría leves.`,
+      content: `Osmolaridad ${Math.round(r.osmolarity)} mOsm/L. Vena de gran calibre y vigilar infiltración (ENLS). Metaanálisis, casi todo con 3 %: flebitis 2.3 %, infiltración 2.1 %, trombosis 0.8 %, en su mayoría leves.`,
     });
   }
 
@@ -258,10 +258,6 @@ export default function SalinoHipertonicoPage() {
           }}
         >
           Preparación de NaCl 3% / 7.5% / 23.4% por mezcla.
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            El sodio no perdona errores de dilución — verifica cada mL
-          </span>
         </p>
       </div>
 
@@ -487,7 +483,7 @@ export default function SalinoHipertonicoPage() {
         >
           Completa volumen y concentraciones para calcular la mezcla.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             Volumen &gt; 0 · base &lt; objetivo &lt; hipertónica
           </span>
         </div>
@@ -554,7 +550,7 @@ export default function SalinoHipertonicoPage() {
         Dosis y osmolaridades de literatura aceptada · verifica con farmacia
         local
         <br />
-        Corrige el Na⁺ lento — la mielina no vuelve a crecer
+        Corrige el Na⁺ despacio: una corrección rápida puede causar desmielinización osmótica
         <br />
         <Link href="/calculadoras" className="miga">
         ‹ Calculadoras
@@ -622,7 +618,7 @@ function ChipButton({
         padding: "0.25rem 0.5rem",
         fontSize: "0.78rem",
         background: active ? "var(--accent)" : "var(--bg-1)",
-        color: active ? "#000" : "var(--text-2)",
+        color: active ? "var(--sobre-color)" : "var(--text-2)",
         border: "1px solid",
         borderColor: active ? "var(--accent)" : "var(--border)",
         cursor: "pointer",

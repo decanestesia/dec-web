@@ -320,7 +320,7 @@ export function renderMarkdown(md: string): ReactNode {
           {imgOnly[1] && (
             <figcaption
               className="mono"
-              style={{ color: COLOR.text3, fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
+              style={{ color: COLOR.text3, fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem" }}
             >
               {imgOnly[1]}
             </figcaption>

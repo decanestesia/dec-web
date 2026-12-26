@@ -209,7 +209,7 @@ export default function MacClient() {
                     border: "none",
                     background:
                       a.key === agentKey ? "var(--accent)" : "var(--bg-1)",
-                    color: a.key === agentKey ? "#000" : "var(--text-2)",
+                    color: a.key === agentKey ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >

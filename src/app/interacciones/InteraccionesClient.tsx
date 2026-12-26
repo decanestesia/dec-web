@@ -139,7 +139,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
           Selecciona 2 o más fármacos y revisa si la combinación está en la
           base.
           <br />
-          <span style={{ opacity: 0.6 }}>
+          <span style={{ color: "var(--text-3)" }}>
             Detecta lo crítico — para todo lo demás, sigue el inserto
           </span>
         </p>
@@ -169,7 +169,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
                 padding: "0.25rem 0.5rem",
                 fontSize: "0.82rem",
                 background: "var(--accent)",
-                color: "#000",
+                color: "var(--sobre-color)",
               }}
             >
               {d.name}
@@ -179,7 +179,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
                 style={{
                   background: "none",
                   border: "none",
-                  color: "#000",
+                  color: "var(--sobre-color)",
                   cursor: "pointer",
                   fontSize: "0.95rem",
                   lineHeight: 1,
@@ -300,7 +300,7 @@ export default function InteraccionesClient({ isPro = false }: { isPro?: boolean
         >
           Selecciona al menos un fármaco más para verificar interacciones.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             Un solo fármaco no interactúa consigo mismo (probablemente)
           </span>
         </div>

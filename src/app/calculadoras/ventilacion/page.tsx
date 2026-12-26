@@ -385,8 +385,8 @@ export default function VentilacionPage() {
             lineHeight: 1.7,
           }}
         >
-          Vt protector · ventilación minuto · TET · profundidad · LMA · hoja ·
-          adulto y pediátrico
+          volumen corriente protector · tubo y profundidad · mascarilla laríngea ·
+          pala · adulto y niño
         </p>
       </div>
 
@@ -439,7 +439,7 @@ export default function VentilacionPage() {
             <div>
               <label className="mono" style={labelStyle}>
                 Sexo{" "}
-                <span style={{ opacity: 0.5, textTransform: "none" }}>
+                <span style={{ color: "var(--text-3)", textTransform: "none" }}>
                   — TET/IBW adulto
                 </span>
               </label>
@@ -464,7 +464,7 @@ export default function VentilacionPage() {
                       cursor: "pointer",
                       border: "none",
                       background: s === sex ? "var(--accent)" : "var(--bg-1)",
-                      color: s === sex ? "#000" : "var(--text-2)",
+                      color: s === sex ? "var(--sobre-color)" : "var(--text-2)",
                       transition: "all 0.15s",
                     }}
                   >
@@ -478,7 +478,7 @@ export default function VentilacionPage() {
             <div>
               <label className="mono" style={labelStyle}>
                 Talla (cm){" "}
-                <span style={{ opacity: 0.5, textTransform: "none" }}>
+                <span style={{ color: "var(--text-3)", textTransform: "none" }}>
                   — IBW adulto
                 </span>
               </label>
@@ -500,7 +500,7 @@ export default function VentilacionPage() {
             <div>
               <label className="mono" style={labelStyle}>
                 Peso real (kg){" "}
-                <span style={{ opacity: 0.5, textTransform: "none" }}>
+                <span style={{ color: "var(--text-3)", textTransform: "none" }}>
                   — LMA / Vt pediátrico
                 </span>
               </label>
@@ -812,7 +812,7 @@ export default function VentilacionPage() {
         >
           Ingresa la edad para calcular (talla y peso afinan el resto).
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Ingresa la edad para ajustar los parámetros por rango etario"}
           </span>
         </div>
@@ -973,8 +973,6 @@ export default function VentilacionPage() {
         }}
       >
         {"Parámetros de literatura aceptada — no sustituyen monitorización ni juicio clínico"}
-        <br />
-        {"El paciente respira por su fisiología, no por tu fórmula"}
         <br />
         La responsabilidad clínica final es del profesional
       </p>

@@ -93,7 +93,7 @@ export function BlockView({ block }: { block: Block }) {
           {block.caption && (
             <figcaption
               className="mono"
-              style={{ color: "var(--text-3)", fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem", opacity: 0.85 }}
+              style={{ color: "var(--text-3)", fontSize: "0.82rem", lineHeight: 1.55, textAlign: "center", marginTop: "0.6rem" }}
             >
               {block.caption}
             </figcaption>

@@ -249,7 +249,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
           className="mono"
           style={{ color: "var(--text-3)", fontSize: "0.82rem", marginTop: "0.25rem", lineHeight: 1.7 }}
         >
-          scores de riesgo + hoja PDF · usa el paciente activo (barra superior)
+          riesgo cardíaco, pulmonar, de trombosis, de náusea y más, en una sola hoja
         </p>
       </div>
 
@@ -362,7 +362,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
                     alignItems: "center", justifyContent: "center",
                     border: `1px solid ${on ? "var(--accent)" : "var(--border-hi)"}`,
                     background: on ? "var(--accent)" : "transparent",
-                    color: on ? "#000" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
+                    color: on ? "var(--sobre-color)" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
                   }}
                 >
                   {on ? "✓" : ""}
@@ -613,7 +613,7 @@ export default function ValoracionClient({ isPro = false }: { isPro?: boolean })
 
       {/* Disclaimer con humor negro */}
       <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", textAlign: "center", lineHeight: 1.7 }}>
-        {"Valoración preanestésica — scores poblacionales de literatura aceptada, no destino"}
+        {"Valoración preanestésica — scores poblacionales de literatura aceptada; orientan, no predicen el caso individual"}
         <br />
         {"STOP-BANG es parcial (faltan ítems no recogidos); reestratifica con la escala completa si procede"}
         <br />
@@ -677,7 +677,7 @@ function Segment({ active, onClick, label }: { active: boolean; onClick: () => v
       style={{
         padding: "0.5rem 0.25rem", fontSize: "0.82rem", cursor: "pointer", border: "none",
         background: active ? "var(--accent)" : "var(--bg-1)",
-        color: active ? "#000" : "var(--text-2)", transition: "all 0.15s",
+        color: active ? "var(--sobre-color)" : "var(--text-2)", transition: "all 0.15s",
       }}
     >
       {label}
@@ -717,7 +717,7 @@ function Check({
           alignItems: "center", justifyContent: "center",
           border: `1px solid ${checked ? "var(--accent)" : "var(--border-hi)"}`,
           background: checked ? "var(--accent)" : "transparent",
-          color: checked ? "#000" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
+          color: checked ? "var(--sobre-color)" : "var(--text-3)", fontSize: "0.9rem", fontWeight: 700, lineHeight: 1,
         }}
       >
         {checked ? "✓" : ""}

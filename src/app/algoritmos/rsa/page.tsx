@@ -159,7 +159,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -172,8 +172,8 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function RSAPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -486,12 +486,10 @@ export default function RSAPage() {
           <br />
           {"Referencia educativa — no sustituye juicio clínico, capnografía ni protocolo institucional"}
           <br />
-          {"El DSG oxigena; el tubo tranquiliza. la RSA elige lo primero cuando el reloj no negocia"}
-          <br />
-          Si el paciente no cabe en el DSG, el plan era otro desde el principio
+        Prepara el plan alternativo antes de inducir
         </p>
-        <Link href="/guias" className="miga">
-        ‹ Guías
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
       </footer>
     </div>

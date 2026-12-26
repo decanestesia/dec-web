@@ -90,7 +90,7 @@ export default function ChecklistClient() {
 
         {/* Disclaimer sobrio */}
         <footer style={{ marginTop: "2.75rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, opacity: 0.85 }}>
+          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8 }}>
             Herramienta de apoyo. El checklist reproduce la lista de verificación de la seguridad quirúrgica de la
             OMS (2009) y no sustituye la implementación institucional ni la formación del equipo. Los intervalos de
             re-dosificación son valores de referencia para adultos con función renal normal (ASHP/IDSA/SIS/SHEA
@@ -300,7 +300,7 @@ function PhaseCard({
                   justifyContent: "center",
                   border: `1.5px solid ${isChecked ? "var(--accent)" : "var(--border-hi)"}`,
                   background: isChecked ? "var(--accent)" : "transparent",
-                  color: "#000",
+                  color: "var(--sobre-color)",
                   fontSize: "0.9rem",
                   fontWeight: 900,
                 }}
@@ -475,7 +475,7 @@ function RedoseSection() {
                 fontWeight: 800,
                 cursor: abxHasInterval ? "pointer" : "not-allowed",
                 background: abxHasInterval ? "var(--accent)" : "var(--bg-1)",
-                color: abxHasInterval ? "#000" : "var(--text-3)",
+                color: abxHasInterval ? "var(--sobre-color)" : "var(--text-3)",
                 border: `1px solid ${abxHasInterval ? "var(--accent)" : "var(--border-hi)"}`,
                 opacity: abxHasInterval ? 1 : 0.7,
               }}

@@ -803,11 +803,6 @@ export default function RotemTegPage() {
           }}
         >
           ROTEM · TEG — umbrales y árboles de decisión para hemoderivados.
-          <br />
-          <span style={{ opacity: 0.6 }}>
-            {/* humor negro — comentario médico-cínico */}
-            {"// "}el coágulo no miente; el paciente, a veces
-          </span>
         </p>
       </div>
 
@@ -835,7 +830,7 @@ export default function RotemTegPage() {
                 padding: "0.4rem 0.5rem",
                 fontSize: "0.82rem",
                 background: active ? "var(--accent)" : "transparent",
-                color: active ? "#000" : "var(--text-2)",
+                color: active ? "var(--sobre-color)" : "var(--text-2)",
                 border: "none",
                 cursor: "pointer",
                 transition: "all 0.15s",
@@ -924,10 +919,6 @@ export default function RotemTegPage() {
           }}
         >
           Ingresa al menos un valor para ver la interpretación.
-          <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
-            Sin datos no hay coágulo que interpretar
-          </span>
         </div>
       ) : (
         <>

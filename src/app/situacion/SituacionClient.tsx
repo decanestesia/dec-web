@@ -168,7 +168,7 @@ export default function SituacionClient() {
 
       {/* Disclaimer sobrio */}
       <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, opacity: 0.85 }}>
+        <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8 }}>
           Resumen de acción rápida con dosis de literatura aceptada, tomadas de las guías, algoritmos
           y protocolos de DEC (no inventadas). No sustituye la guía completa, la monitorización, el
           juicio clínico ni el protocolo institucional. Verifica dosis, dilución y vía antes de
@@ -208,7 +208,7 @@ function FilterChip({
         padding: "0.28rem 0.6rem",
         textTransform: "lowercase",
         background: active ? accent : "var(--bg-2)",
-        color: active ? "#000" : "var(--text-2)",
+        color: active ? "var(--sobre-color)" : "var(--text-2)",
         border: `1px solid ${active ? accent : "var(--border)"}`,
         fontWeight: active ? 700 : 500,
       }}
@@ -266,7 +266,7 @@ function SituationCard({ sit }: { sit: Situation }) {
                     alignItems: "center",
                     justifyContent: "center",
                     background: accent,
-                    color: "#000",
+                    color: "var(--sobre-color)",
                     fontSize: "0.9rem",
                     fontWeight: 800,
                   }}

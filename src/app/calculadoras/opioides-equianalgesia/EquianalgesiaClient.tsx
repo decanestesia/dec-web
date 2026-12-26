@@ -587,7 +587,7 @@ export default function EquianalgesiaClient() {
                     border: "none",
                     background:
                       opt.value === reduction ? "var(--accent)" : "var(--bg-1)",
-                    color: opt.value === reduction ? "#000" : "var(--text-2)",
+                    color: opt.value === reduction ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >

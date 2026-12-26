@@ -466,7 +466,7 @@ export default async function DrugDetailPage({ params }: Props) {
                       padding: "0.15rem 0.5rem",
                       fontWeight: 700,
                       fontSize: "0.82rem",
-                      color: "#000",
+                      color: "var(--sobre-color)",
                       background: pregnancyColor(
                         detail.pregnancy.fda_old_category
                       ),

@@ -495,7 +495,7 @@ export default function EmergenciaPediatricaClient() {
                     cursor: "pointer",
                     border: "none",
                     background: m === mode ? "var(--accent)" : "var(--bg-1)",
-                    color: m === mode ? "#000" : "var(--text-2)",
+                    color: m === mode ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >

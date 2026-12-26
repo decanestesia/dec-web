@@ -244,7 +244,7 @@ export default function MablClient() {
             lineHeight: 1.7,
           }}
         >
-          MABL — maximum allowable blood loss · VSE por peso y población
+          cuánta sangre puede perder antes de llegar al hematocrito mínimo (MABL)
         </p>
       </div>
 
@@ -282,7 +282,7 @@ export default function MablClient() {
                     border: "none",
                     background:
                       p.key === popKey ? "var(--accent)" : "var(--bg-1)",
-                    color: p.key === popKey ? "#000" : "var(--text-2)",
+                    color: p.key === popKey ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -513,7 +513,7 @@ export default function MablClient() {
               {mablAvg !== null ? (
                 <>
                   <br />
-                  <span style={{ opacity: 0.75 }}>
+                  <span style={{ color: "var(--text-3)" }}>
                     {`variante con Hct promedio en denominador ≈ ${Math.round(mablAvg)} mL`}
                   </span>
                 </>
@@ -595,7 +595,7 @@ export default function MablClient() {
         >
           Ingresa peso ({">"}0 kg), Hct inicial y Hct mínimo (con Hct mín {"<"} Hct inicial).
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>

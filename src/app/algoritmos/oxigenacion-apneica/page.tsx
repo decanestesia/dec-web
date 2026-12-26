@@ -161,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -559,7 +559,7 @@ export default function OxigenacionApneicaPage() {
           <br />
           {"La oxigenación apneica compra tiempo de O₂, no de CO₂: el reloj de la hipercapnia sigue corriendo"}
           <br />
-          EtO₂ no lo mide el optimismo del anestesiólogo: sella la mascarilla
+          Sella bien la mascarilla y confirma la preoxigenación con la EtO₂
         </p>
         <Link href="/algoritmos" className="miga">
         ‹ Algoritmos

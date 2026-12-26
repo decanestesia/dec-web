@@ -321,7 +321,7 @@ export default function RiesgoCardiacoClient() {
                       active ? "var(--accent)" : "var(--border-hi)"
                     }`,
                     background: active ? "var(--accent)" : "transparent",
-                    color: active ? "#000" : "var(--text-3)",
+                    color: active ? "var(--sobre-color)" : "var(--text-3)",
                     fontSize: "0.9rem",
                     fontWeight: 700,
                     lineHeight: 1,

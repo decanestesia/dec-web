@@ -381,7 +381,7 @@ export default function CrClClient() {
                     cursor: "pointer",
                     border: "none",
                     background: s === sex ? "var(--accent)" : "var(--bg-1)",
-                    color: s === sex ? "#000" : "var(--text-2)",
+                    color: s === sex ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -473,7 +473,7 @@ export default function CrClClient() {
                     cursor: "pointer",
                     border: "none",
                     background: m === weightMode ? "var(--accent)" : "var(--bg-1)",
-                    color: m === weightMode ? "#000" : "var(--text-2)",
+                    color: m === weightMode ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -698,7 +698,7 @@ export default function CrClClient() {
           Ingresa edad (18–120 a), peso ({">"}0 kg), Cr sérica ({">"}0 mg/dL)
           {needsHeight ? " y talla (120–230 cm)" : ""} para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>

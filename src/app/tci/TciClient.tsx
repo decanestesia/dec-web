@@ -338,7 +338,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                   style={{
                     flex: 1, padding: "0.45rem", fontSize: "0.82rem", cursor: "pointer",
                     background: sex === s ? "var(--accent)" : "var(--bg-1)",
-                    color: sex === s ? "#000" : "var(--text-2)",
+                    color: sex === s ? "var(--sobre-color)" : "var(--text-2)",
                     border: `1px solid ${sex === s ? "var(--accent)" : "var(--border)"}`,
                   }}
                 >
@@ -381,7 +381,7 @@ export default function TciClient({ isPro = false }: { isPro?: boolean }) {
                       border: "none",
                       opacity: disabled ? 0.4 : 1,
                       background: activeMode ? "var(--accent)" : "var(--bg-1)",
-                      color: activeMode ? "#000" : "var(--text-2)",
+                      color: activeMode ? "var(--sobre-color)" : "var(--text-2)",
                     }}
                   >
                     {m === "plasma" ? "plasma (Cp)" : "sitio efecto (Ce)"}

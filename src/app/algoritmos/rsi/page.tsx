@@ -161,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -220,8 +220,8 @@ function Step({
 export default function RSIPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -579,12 +579,10 @@ export default function RSIPage() {
           <br />
           {"Referencia educativa — no sustituye juicio clínico, monitorización ni protocolo institucional"}
           <br />
-          {"Preoxigenar bien es aburrido; explicar una intubación esofágica no confirmada, mucho menos"}
-          <br />
-          La capnografía no opina: si no hay onda, no hay tubo en tráquea
+          Si no hay onda de capnografía, no hay tubo en la tráquea
         </p>
-        <Link href="/guias" className="miga">
-        ‹ Guías
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
       </footer>
     </div>

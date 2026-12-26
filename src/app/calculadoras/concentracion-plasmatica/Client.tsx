@@ -755,7 +755,7 @@ export default function ConcentracionPlasmaticaClient() {
                   style={{
                     flex: 1, padding: "0.45rem", fontSize: "0.82rem", cursor: "pointer",
                     background: sex === s ? "var(--accent)" : "var(--bg-1)",
-                    color: sex === s ? "#000" : "var(--text-2)",
+                    color: sex === s ? "var(--sobre-color)" : "var(--text-2)",
                     border: `1px solid ${sex === s ? "var(--accent)" : "var(--border)"}`,
                   }}
                 >
@@ -881,7 +881,7 @@ export default function ConcentracionPlasmaticaClient() {
                       border: "none",
                       background:
                         u === infusionRateUnit ? "var(--accent)" : "var(--bg-1)",
-                      color: u === infusionRateUnit ? "#000" : "var(--text-2)",
+                      color: u === infusionRateUnit ? "var(--sobre-color)" : "var(--text-2)",
                       transition: "all 0.15s",
                     }}
                   >

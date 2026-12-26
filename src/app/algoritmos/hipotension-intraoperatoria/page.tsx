@@ -161,7 +161,7 @@ function Src({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="mono"
-      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem", opacity: 0.85 }}
+      style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.65, margin: "-0.6rem 0 1.25rem" }}
     >
       {children}
     </p>
@@ -174,8 +174,8 @@ function Src({ children }: { children: React.ReactNode }) {
 export default function HipotensionIntraoperatoriaPage() {
   return (
     <div className="wrap" style={{ paddingTop: "1.5rem", paddingBottom: "3rem", maxWidth: 820, margin: "0 auto" }}>
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -588,10 +588,10 @@ export default function HipotensionIntraoperatoriaPage() {
           <br />
           {"Taquicárdico → fenilefrina; bradicárdico → efedrina; vasoplejia/sostenida → noradrenalina"}
           <br />
-          Si no responde a fluidos ni presores, sospecha causa obstructiva y coge la sonda ya
+          Si no responde a fluidos ni presores, sospecha causa obstructiva y haz ecografía
         </p>
-        <Link href="/guias" className="miga">
-        ‹ Guías
+        <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
       </footer>
     </div>

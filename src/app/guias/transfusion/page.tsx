@@ -774,8 +774,8 @@ export default function TransfusionPage() {
           Verifica siempre identidad paciente-unidad: el error de identificación es el que mata
         </p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
-          <Link href="/farmacos" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
-            ← catálogo de fármacos
+          <Link href="/guias" className="btn btn-outline btn-sm" style={{ textDecoration: "none" }}>
+            ‹ Guías
           </Link>
         </div>
       </footer>

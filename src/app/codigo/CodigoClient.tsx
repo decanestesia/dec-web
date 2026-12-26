@@ -428,7 +428,7 @@ export default function CodigoClient({ isPro = false }: { isPro?: boolean }) {
 
         {/* Disclaimer sobrio (sin humor negro — es una crisis) */}
         <footer style={{ marginTop: "2.5rem", paddingTop: "1.25rem", borderTop: "1px solid var(--border)" }}>
-          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8, opacity: 0.85 }}>
+          <p className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", lineHeight: 1.8 }}>
             Dosis de literatura aceptada (AHA 2025 · ASRA 2020 · MHAUS · EMHG 2024 · BJA 2019). Ayuda cognitiva de apoyo:
             no sustituye ACLS certificado, monitorización, juicio clínico ni el protocolo institucional.
             Verifica dosis, dilución y vía antes de administrar — el peso escala las dosis por kg y aplica
@@ -570,7 +570,7 @@ function WeightPanel({
                 fontWeight: 700,
                 cursor: "pointer",
                 background: activePreset ? "var(--accent)" : "var(--bg-1)",
-                color: activePreset ? "#000" : "var(--text-1)",
+                color: activePreset ? "var(--sobre-color)" : "var(--text-1)",
                 border: `1px solid ${activePreset ? "var(--accent)" : "var(--border-hi)"}`,
               }}
             >
@@ -938,7 +938,7 @@ function DrugCard({
           {drug.indication}
         </span>
         {isPerKg && (
-          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem", opacity: 0.8 }}>
+          <span className="mono" style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {drug.perKg} {drug.unit}/kg{drug.maxDose != null ? ` · máx ${trimNumber(drug.maxDose)} ${drug.unit}` : ""}
           </span>
         )}
@@ -1128,7 +1128,7 @@ function ProtocolItem({
                   alignItems: "center",
                   justifyContent: "center",
                   background: proto.accent,
-                  color: "#000",
+                  color: "var(--sobre-color)",
                   fontSize: "0.9rem",
                   fontWeight: 800,
                 }}

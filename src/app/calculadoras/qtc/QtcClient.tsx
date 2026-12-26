@@ -356,7 +356,7 @@ export default function QtcClient() {
                     cursor: "pointer",
                     border: "none",
                     background: s === sex ? "var(--accent)" : "var(--bg-1)",
-                    color: s === sex ? "#000" : "var(--text-2)",
+                    color: s === sex ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -435,7 +435,7 @@ export default function QtcClient() {
                     cursor: "pointer",
                     border: "none",
                     background: m === rateMode ? "var(--accent)" : "var(--bg-1)",
-                    color: m === rateMode ? "#000" : "var(--text-2)",
+                    color: m === rateMode ? "var(--sobre-color)" : "var(--text-2)",
                     transition: "all 0.15s",
                   }}
                 >
@@ -619,7 +619,7 @@ export default function QtcClient() {
         >
           Ingresa QT medido (200–800 ms) y {rateMode === "hr" ? "FC (20–240 lpm)" : "RR (0.25–3 s)"} para calcular.
           <br />
-          <span style={{ opacity: 0.5, fontSize: "0.78rem" }}>
+          <span style={{ color: "var(--text-3)", fontSize: "0.78rem" }}>
             {"Los datos fuera del rango fisiológico no se calculan"}
           </span>
         </div>
@@ -844,8 +844,6 @@ export default function QtcClient() {
         {"QTc — fórmulas y umbrales de literatura aceptada, no reglas absolutas"}
         <br />
         {"Mide el QT manualmente en la derivación con mayor T; no confíes ciego en el monitor"}
-        <br />
-        La torsades no negocia con el sesgo de anclaje del anestesiólogo
       </p>
 
       {/* Volver */}

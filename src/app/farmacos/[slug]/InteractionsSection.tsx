@@ -144,7 +144,7 @@ function FilterChip({
         padding: "0.25rem 0.55rem",
         fontSize: "0.78rem",
         background: active ? c : "var(--bg-1)",
-        color: active ? "#000" : "var(--text-2)",
+        color: active ? "var(--sobre-color)" : "var(--text-2)",
         border: "1px solid",
         borderColor: active ? c : "var(--border)",
         cursor: "pointer",

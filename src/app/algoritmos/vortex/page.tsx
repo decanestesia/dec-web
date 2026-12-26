@@ -241,8 +241,8 @@ export default function VortexPage() {
       style={{ paddingTop: "1.75rem", paddingBottom: "3rem", maxWidth: 860, margin: "0 auto" }}
     >
       {/* Migas */}
-      <Link href="/guias" className="miga">
-        ‹ Guías
+      <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
 
       {/* Header estándar */}
@@ -624,11 +624,11 @@ export default function VortexPage() {
           <br />
           {"Ayuda cognitiva educativa — no sustituye entrenamiento, simulacro ni protocolo institucional"}
           <br />
-          El eFONA se aprende con las manos antes de necesitarlo, no leyendo esto a las 3am
+          Practica el eFONA en simulación antes de necesitarlo
         </p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: "1rem" }}>
-          <Link href="/guias" className="miga">
-        ‹ Guías
+          <Link href="/algoritmos" className="miga">
+        ‹ Algoritmos
       </Link>
         </div>
       </footer>

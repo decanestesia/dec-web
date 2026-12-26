@@ -38,7 +38,8 @@ export default async function SignupPage({
           </Link>
           .
           <br />
-          {"Los leemos por ti — pero te conviene mirarlos"}
+          DEC es un trabajo en progreso y puede contener errores: usa tu juicio
+          clínico. La decisión y su responsabilidad son de quien la usa.
         </>
       }
     >

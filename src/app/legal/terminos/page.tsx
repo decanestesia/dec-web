@@ -38,8 +38,8 @@ export default function TerminosPage() {
       eyebrow="Documento legal"
       title="Términos y Condiciones"
       subtitle="Contrato entre tú y DEC Anestesia. Léelos con la misma atención que dedicarías a una valoración preanestésica."
-      effectiveDate="24 de diciembre de 2026"
-      version="1.1"
+      effectiveDate="26 de diciembre de 2026"
+      version="1.2"
       toc={toc}
       relatedPages={[
         { href: "/legal/privacidad", label: "Política de Privacidad" },
@@ -368,7 +368,8 @@ export default function TerminosPage() {
       <LegalSection id="disclaimer" number="10" title="Aviso médico">
         <Callout variant="medical" label="Cláusula esencial">
           DEC es una herramienta de referencia. <strong>NO reemplaza el
-          criterio clínico</strong>. El uso de DEC para decisiones sobre
+          criterio clínico</strong>. Es un trabajo en progreso y puede contener
+          errores. El uso de DEC para decisiones sobre
           pacientes reales requiere verificación independiente y es responsabilidad
           exclusiva del profesional usuario.
         </Callout>

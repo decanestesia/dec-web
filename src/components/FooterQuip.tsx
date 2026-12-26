@@ -8,7 +8,6 @@
 import { useEffect, useState } from "react";
 
 const QUIPS = [
-  "herramienta de apoyo · no sustituye el juicio profesional · si algo sale mal, la culpa no es del app",
   "la app hace las cuentas; tú firmas la hoja · verifica antes de empujar el émbolo",
   "entre “más o menos 2 cc” y una mañana muy larga hay una calculadora",
   "la norepinefrina no es un Pokémon · dilúyela con respeto",

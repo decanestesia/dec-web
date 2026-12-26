@@ -15,6 +15,8 @@ const SUPABASE_URL = "https://smaazlgvonzcajjvbefk.supabase.co";
 const SUPABASE_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtYWF6bGd2b256Y2FqanZiZWZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1MDIyOTUsImV4cCI6MjA5MjA3ODI5NX0.LVVuXue2FljP0mvINWV84NbFaLNbgoXr8Lbg8oiiMK4";
 
+const CLAVE = { drug_category_map: "drug_id.asc,category_id.asc" };
+
 async function fetchAll(table, params = {}) {
   const all = [];
   let offset = 0;
@@ -22,6 +24,9 @@ async function fetchAll(table, params = {}) {
   while (true) {
     const url = new URL(`${SUPABASE_URL}/rest/v1/${table}`);
     for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    // Orden único: sin él, paginar puede repetir filas y perder otras.
+    const clave = CLAVE[table] ?? "id.asc";
+    url.searchParams.set("order", params.order ? `${params.order},${clave}` : clave);
     const res = await fetch(url, {
       headers: {
         apikey: SUPABASE_KEY,

@@ -34,8 +34,8 @@ export default function AvisoMedicoPage() {
       eyebrow="Documento médico-legal"
       title="Aviso Médico"
       subtitle="DEC (Diluciones, Dosis & Cálculos Anestésicos) es una herramienta de referencia clínica. Léelo con la misma atención que prestarías a un inserto farmacéutico."
-      effectiveDate="12 de mayo de 2026"
-      version="1.0"
+      effectiveDate="26 de diciembre de 2026"
+      version="1.1"
       toc={toc}
       relatedPages={[
         { href: "/legal/terminos", label: "Términos y Condiciones" },
@@ -46,7 +46,9 @@ export default function AvisoMedicoPage() {
       <Callout variant="medical" label="Punto crítico">
         DEC es una herramienta de referencia para profesionales de la salud.{" "}
         <strong>No reemplaza el criterio clínico</strong>, la formación médica,
-        ni la verificación independiente de cada decisión terapéutica. El uso
+        ni la verificación independiente de cada decisión terapéutica. DEC es un{" "}
+        <strong>trabajo en progreso</strong>: puede contener errores, omisiones o
+        datos sin actualizar. Piensa y verifica antes de decidir. El uso
         de DEC es bajo tu exclusiva responsabilidad profesional.
       </Callout>
 
@@ -351,7 +353,13 @@ export default function AvisoMedicoPage() {
             sustituto de tu juicio clínico, formación o experiencia.
           </li>
           <li>
-            Asumes la responsabilidad final de cada decisión clínica que tomes,
+            Sabes que DEC es un trabajo en progreso, que su contenido cambia y
+            puede contener errores, y que debes aplicar tu propio juicio y
+            verificar cada dato antes de tomar una decisión.
+          </li>
+          <li>
+            Seas anestesiólogo, médico u otro usuario, asumes la
+            responsabilidad final de cada decisión clínica que tomes,
             independientemente de la información consultada en DEC.
           </li>
           <li>

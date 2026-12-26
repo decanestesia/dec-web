@@ -19,10 +19,17 @@ const COLUMNAS: { titulo: string; enlaces: [string, string][] }[] = [
 export function Footer() {
   return (
     <footer className="pie no-print">
+      <div className="wrap">
+        <p className="aviso">
+          <strong>DEC Anestesia es un trabajo en progreso.</strong> Puede contener errores u omisiones. Antes de decidir,
+          usa tu juicio clínico y verifica cada dato. La decisión y su responsabilidad son del anestesiólogo, el médico
+          o quien la use. <Link href="/legal/aviso-medico" style={{ color: "var(--accent)" }}>Aviso médico</Link>
+        </p>
+      </div>
       <div className="wrap pie-columnas">
         <div className="pie-marca">
           <strong>DEC</strong>
-          <p>Diluciones, Dosis &amp; Cálculos Anestésicos. Referencia de apoyo para profesionales de la salud; no sustituye el juicio clínico.</p>
+          <p>Diluciones, Dosis &amp; Cálculos Anestésicos. Referencia de apoyo para profesionales de la salud.</p>
           <p>© 2026 Dr. Jophiel Espaillat Caldentey</p>
         </div>
         {COLUMNAS.map((c) => (

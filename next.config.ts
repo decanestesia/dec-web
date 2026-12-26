@@ -42,6 +42,14 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   // Enable static export for hosting anywhere
   // output: "export",  // Uncomment this when deploying to static hosting
+  // Fichas repetidas que se unificaron: los enlaces viejos llevan a la que queda.
+  async redirects() {
+    return [
+      { source: "/farmacos/andexanet-alfa-uso-toxicologico", destination: "/farmacos/andexanet-alfa", permanent: true },
+      { source: "/farmacos/mononitrato-de-isosorbida", destination: "/farmacos/isosorbida-mononitrato", permanent: true },
+      { source: "/farmacos/nadroparina", destination: "/farmacos/nadroparina-calcica", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
